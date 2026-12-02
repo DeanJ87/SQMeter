@@ -25,7 +25,8 @@ def sources():
     files = set()
     for pattern in patterns:
         files.update(glob.glob(os.path.join(ROOT, pattern)))
-    return sorted(os.path.relpath(f, ROOT) for f in files)
+    # Forward slashes on every OS: the paths go into the hash, and CI hashes on Linux.
+    return sorted(os.path.relpath(f, ROOT).replace(os.sep, "/") for f in files)
 
 
 def digest():
