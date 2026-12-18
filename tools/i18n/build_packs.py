@@ -51,7 +51,7 @@ def main() -> int:
     args = parser.parse_args()
     manifest = build(args.version.removeprefix("v"), args.out)
     for entry in manifest["languages"]:
-        print(f'{entry["file"]}: {entry["size"]} bytes')
+        print(f"{entry['file']}: {entry['size']} bytes")
     return 0
 
 

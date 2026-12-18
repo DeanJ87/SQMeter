@@ -5,6 +5,13 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # Preact 11 changes the hook and JSX types (no MutableRef, refs typed
+      # RefObject<T | null>, stricter input `type` unions): 7 type errors in the UI,
+      # and it is a runtime major for the UI every device serves. Upgrade it in its
+      # own PR with a device test, not in a dependency sweep.
+      - dependency-name: "preact"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "pip"
     directories:
       - "/"

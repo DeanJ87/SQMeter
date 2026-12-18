@@ -10,42 +10,47 @@ namespace SQM
         namespace
         {
             // Same codes, texts and fix targets as catalogue.json (a native
-            // test compares them).
-            const std::vector<Reason> REASONS = {
-                {"alerts-off", "Alerts are off", "alerts#alerts"},
-                {"mqtt-off", "MQTT is off", "network#mqtt"},
-                {"mqtt-disconnected", "Broker not connected", "network#mqtt"},
-                {"wifi-disconnected", "Not connected to WiFi", "network#wifi"},
-                {"rain-off", "Rain sensor is off", "sensors#rain"},
-                {"wind-off", "Anemometer is off", "sensors#wind"},
-                {"gps-off", "GPS is off", "time#time-sources"},
-                {"gps-restart", "GPS starts after a restart", "restart"},
-                {"gps-no-fix", "No GPS fix - using the location in Settings", "time#location"},
-                {"light-missing", "Light sensor not detected", "sensors#sky-sensors"},
-                {"sqm-missing", "SQM not detected", "sensors#sky-sensors"},
-                {"sky-single", "SQM and SQM-L must both be on", "sensors#sky-sensors"},
-                {"sqml-missing", "SQM-L not detected", "sensors#sky-sensors"},
-                {"i2c2-unset", "Second I2C bus pins not set", "sensors#sky-sensors"},
-                {"infrared-missing", "IR sky sensor not detected", "sensors#sky-sensors"},
-                {"environment-missing", "Environment sensor not detected", "sensors#sky-sensors"},
-                {"location-unknown", "Needs your location", "time#location"},
-                {"alpaca-off", "Alpaca is off", "safety#alpaca"},
-                {"ble-build", "Needs the Bluetooth firmware build", "device#ble"},
-                {"ble-off", "Bluetooth is off", "device#ble"},
-                {"ble-restart", "Bluetooth starts after a restart", "restart"},
-                {"no-passkey", "No pairing passkey set", "device#ble"},
-                {"no-phones", "No phone paired", "device#ble"},
-                {"clock-unset", "The device doesn't know the time yet", "time#time-sources"},
-                {"ota-no-password", "Set an upload password", "device#security"},
-                {"language-offline", "Needs WiFi to download - or upload the file", "network#wifi"},
-                {"display-missing", "No display detected", "device#display"},
-                {"battery-missing", "No battery gauge detected", "device#battery"},
-                {"no-web-password", "Set a device password", "device#security"},
-            };
+            // test compares them). Built on first use rather than during static
+            // initialisation, where nothing could handle a failed allocation.
+            const std::vector<Reason> &reasonTable()
+            {
+                static const std::vector<Reason> TABLE = {
+                    {"alerts-off", "Alerts are off", "alerts#alerts"},
+                    {"mqtt-off", "MQTT is off", "network#mqtt"},
+                    {"mqtt-disconnected", "Broker not connected", "network#mqtt"},
+                    {"wifi-disconnected", "Not connected to WiFi", "network#wifi"},
+                    {"rain-off", "Rain sensor is off", "sensors#rain"},
+                    {"wind-off", "Anemometer is off", "sensors#wind"},
+                    {"gps-off", "GPS is off", "time#time-sources"},
+                    {"gps-restart", "GPS starts after a restart", "restart"},
+                    {"gps-no-fix", "No GPS fix - using the location in Settings", "time#location"},
+                    {"light-missing", "Light sensor not detected", "sensors#sky-sensors"},
+                    {"sqm-missing", "SQM not detected", "sensors#sky-sensors"},
+                    {"sky-single", "SQM and SQM-L must both be on", "sensors#sky-sensors"},
+                    {"sqml-missing", "SQM-L not detected", "sensors#sky-sensors"},
+                    {"i2c2-unset", "Second I2C bus pins not set", "sensors#sky-sensors"},
+                    {"infrared-missing", "IR sky sensor not detected", "sensors#sky-sensors"},
+                    {"environment-missing", "Environment sensor not detected", "sensors#sky-sensors"},
+                    {"location-unknown", "Needs your location", "time#location"},
+                    {"alpaca-off", "Alpaca is off", "safety#alpaca"},
+                    {"ble-build", "Needs the Bluetooth firmware build", "device#ble"},
+                    {"ble-off", "Bluetooth is off", "device#ble"},
+                    {"ble-restart", "Bluetooth starts after a restart", "restart"},
+                    {"no-passkey", "No pairing passkey set", "device#ble"},
+                    {"no-phones", "No phone paired", "device#ble"},
+                    {"clock-unset", "The device doesn't know the time yet", "time#time-sources"},
+                    {"ota-no-password", "Set an upload password", "device#security"},
+                    {"language-offline", "Needs WiFi to download - or upload the file", "network#wifi"},
+                    {"display-missing", "No display detected", "device#display"},
+                    {"battery-missing", "No battery gauge detected", "device#battery"},
+                    {"no-web-password", "Set a device password", "device#security"},
+                };
+                return TABLE;
+            }
 
             const Reason *reason(const char *code)
             {
-                for (const Reason &r : REASONS)
+                for (const Reason &r : reasonTable())
                     if (std::strcmp(r.code, code) == 0)
                         return &r;
                 return nullptr;
@@ -436,7 +441,7 @@ namespace SQM
 
         const std::vector<Reason> &reasons()
         {
-            return REASONS;
+            return reasonTable();
         }
 
         std::vector<std::string> rulesNotInEffect(const Config &cfg)

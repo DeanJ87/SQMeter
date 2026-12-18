@@ -130,7 +130,7 @@ namespace SQM
             for (const std::string &reason : reasons)
             {
                 if (!out.empty())
-                    out += "\n";
+                    out += '\n';
                 out += "\u2022 " + reason;
             }
             return out;

@@ -152,7 +152,7 @@ class BuildPacksTest(unittest.TestCase):
             self.assertLessEqual(len(data), build_packs.MAX_FILE_BYTES)
             body = json.loads(gzip.decompress(data))
             self.assertEqual((body["lang"], body["version"]), (entry["code"], "1.2.3"))
-            digest, size = (self.out / f'{entry["file"]}.sha256').read_text().split()
+            digest, size = (self.out / f"{entry['file']}.sha256").read_text().split()
             self.assertEqual((digest, int(size)), (hashlib.sha256(data).hexdigest(), len(data)))
 
     def test_output_is_reproducible(self):
