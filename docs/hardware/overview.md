@@ -65,6 +65,9 @@ A dedicated hardware repository is planned for all PCB design files, gerbers, sc
 
 ## What you can build today
 
+The through-hole **ETH-THT rev A** board can be ordered and hand-soldered now: see
+[Build & order](build-and-order.md).
+
 The current software is fully functional with off-the-shelf breakout boards wired over I2C. See [Hardware Setup](../getting-started/hardware.md) for wiring details.
 
 No custom PCB is required to get started.

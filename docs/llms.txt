@@ -30,6 +30,7 @@ Other facts, to avoid common mistakes:
 ## Hardware
 
 - [Hardware overview](https://sqmeter.dev/hardware/overview/): ESP32 board and sensors
+- [Build & order](https://sqmeter.dev/hardware/build-and-order/): ETH-THT rev A board Gerbers and BOM, JLCPCB ordering, parts, enclosure
 - [RG-15 rain sensor](https://sqmeter.dev/hardware/rg15/)
 - [Wind (anemometer and vane)](https://sqmeter.dev/hardware/wind/)
 

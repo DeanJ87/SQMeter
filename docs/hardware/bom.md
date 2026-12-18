@@ -1,5 +1,9 @@
 # Bill of Materials
 
+!!! tip "ETH-THT rev A board"
+    The hand-assembly BOM for the through-hole ETH-THT rev A board, with a parts basket, is on
+    [Build & order](build-and-order.md).
+
 !!! note "Coming soon"
     A machine-generated BOM will be published here from the SQMeter-Hardware repository. The BOM will be exported from KiCad and published as a CSV (and optionally as a human-readable HTML page) via the hardware repo's CI pipeline. It will not be manually maintained here.
 

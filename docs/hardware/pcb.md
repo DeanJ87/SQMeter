@@ -1,7 +1,8 @@
 # PCB
 
-!!! note "Coming soon"
-    A custom PCB design is in progress. Gerbers, drill files, pick-and-place files, and PCB renders will be published from the SQMeter-Hardware repository. This page will link to those assets once available.
+!!! tip "Order the through-hole board"
+    The Gerbers for the hand-soldered **ETH-THT rev A** board (140 x 100 mm) are published: see
+    [Build & order](build-and-order.md) to order it from JLCPCB. The other boards' files will follow.
 
 ---
 

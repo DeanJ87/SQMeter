@@ -1,7 +1,10 @@
 # Enclosure
 
-!!! note "Coming soon — Printables"
-    A 3D-printed enclosure is planned. Print files will be published on **Printables** rather than stored in this software repo. This page will link to the Printables model once it is available.
+!!! tip "On Printables"
+    The Stevenson-screen enclosure is on Printables:
+    [SQMeter v2 sky quality meter Stevenson screen enclosure](https://www.printables.com/model/1964155-sqmeter-v2-sky-quality-meter-stevenson-screen-encl)
+    (CC BY-NC-SA 4.0). For the ETH-THT rev A board, print the THT box, lid and lid gasket; see
+    [Build & order](build-and-order.md) for the hardware it needs.
 
 ---
 
