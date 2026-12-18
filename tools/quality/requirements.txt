@@ -3,5 +3,5 @@
 clang-format==19.1.7
 clang-tidy==19.1.0
 lizard==1.17.13
-ruff==0.7.4
+ruff==0.17.7
 openapi-spec-validator==0.9.0
