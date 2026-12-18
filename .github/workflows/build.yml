@@ -440,7 +440,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Download artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
 
       # The language files the device downloads for this firmware version
       # (specs/023-i18n): sqmeter-i18n-<code>.json.gz, its .sha256 and the manifest.
