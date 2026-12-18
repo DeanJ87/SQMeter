@@ -97,7 +97,7 @@ jobs:
           python-version: '3.12'
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
 
@@ -356,7 +356,7 @@ jobs:
           key: ${{ runner.os }}-pio3-${{ matrix.board }}-${{ hashFiles('platformio.ini') }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
 
@@ -460,7 +460,7 @@ jobs:
       # (tools/release/notes.mjs): fails here, before anything is published, if
       # the changelog PR hasn't been merged. The banner is rendered with the
       # project's own fonts in Chromium (Playwright, already a web dependency).
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
