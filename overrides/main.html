@@ -69,4 +69,11 @@
   <script src="{{ 'assets/javascripts/vendor/scalar.js' | url }}"></script>
   <script src="{{ 'assets/javascripts/api-reference.js' | url }}"></script>
   {%- endif %}
+  {#- The enclosure's 3D viewer: the pinned <model-viewer> build the site
+      serves itself (web/scripts/vendor-model-viewer.mjs), only on pages
+      that show a model. -#}
+  {%- if page and page.content and '<model-viewer' in page.content %}
+  <script type="module" src="{{ 'assets/javascripts/vendor/model-viewer.min.js' | url }}"></script>
+  <script src="{{ 'assets/javascripts/enclosure-viewer.js' | url }}"></script>
+  {%- endif %}
 {% endblock %}
