@@ -47,7 +47,7 @@
     "msw": "^2.3.0",
     "postcss": "^8.5.25",
     "prettier": "^3.9.9",
-    "terser": "^5.46.1",
+    "terser": "^5.51.4",
     "typescript": "^5.3.3",
     "typescript-eslint": "^8.71.1",
     "vite": "8.3.4",
