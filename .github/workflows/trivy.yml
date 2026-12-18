@@ -45,6 +45,7 @@ jobs:
       - name: Summary
         if: always()
         run: |
+          cat trivy.txt 2>/dev/null || true   # in the log too: the job summary is not readable through the API
           { echo '### Trivy (HIGH/CRITICAL, fixable)'; echo '```'; cat trivy.txt 2>/dev/null || echo 'no output'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Trivy SARIF (Security tab)
