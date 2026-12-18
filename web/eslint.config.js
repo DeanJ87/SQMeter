@@ -17,7 +17,11 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.browser } },
     plugins: { 'react-hooks': reactHooks },
     rules: {
-      ...reactHooks.configs.recommended.rules,
+      // The hooks rules (eslint-plugin-react-hooks v5's recommended set). v7's recommended set adds
+      // React Compiler checks (immutability, purity, refs...) that assume React's own useRef and the
+      // compiler's memoisation; this is Preact without the compiler, so they misread its refs.
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       // EXC-01: a suppression says why.
       '@eslint-community/eslint-comments/require-description': ['error', { ignore: [] }],
       '@eslint-community/eslint-comments/no-unlimited-disable': 'error',

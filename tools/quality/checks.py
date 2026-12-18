@@ -150,16 +150,21 @@ def check_prettier(fix: bool) -> list[Finding]:
     return [Finding("FMT-01", rel(p, WEB), 1, "not formatted by Prettier") for p in out.stdout.split()]
 
 
-def check_ruff_format(fix: bool) -> list[Finding]:
+def check_ruff_format(fix: bool, target: str = "tools") -> list[Finding]:
     exe = tool("ruff")
     if fix:
-        run([exe, "format", "--quiet", "tools"])
+        run([exe, "format", "--quiet", target])
         return []
-    out = run([exe, "format", "--check", "tools"])
-    return [
-        Finding("FMT-01", m.group(1).strip(), 1, "not formatted by ruff format")
-        for m in re.finditer(r"^Would reformat: (.+)$", out.stdout, re.MULTILINE)
-    ]
+    results = ruff_json([exe, "format", "--check", "--output-format", "json", target])  # its text changes between versions
+    return [Finding("FMT-01", rel(r["filename"]), 1, "not formatted by ruff format") for r in results]
+
+
+def ruff_json(cmd: list[str]) -> list[dict]:
+    out = run(cmd)
+    try:
+        return json.loads(out.stdout or "[]")
+    except json.JSONDecodeError:
+        sys.exit(f"check.py: ruff failed:\n{out.stderr}")
 
 
 # --- linters -----------------------------------------------------------------
@@ -264,11 +269,7 @@ def ruff_rule(code: str) -> str:
 
 def check_ruff(fix: bool, target: str = "tools") -> list[Finding]:
     exe = tool("ruff")
-    out = run([exe, "check", "--output-format", "json", target] + (["--fix"] if fix else []))
-    try:
-        results = json.loads(out.stdout or "[]")
-    except json.JSONDecodeError:
-        sys.exit(f"check.py: ruff failed:\n{out.stderr}")
+    results = ruff_json([exe, "check", "--output-format", "json", target] + (["--fix"] if fix else []))
     return [Finding(ruff_rule(r["code"]), rel(r["filename"]), r["location"]["row"], f"{r['message']} [{r['code']}]") for r in results]
 
 

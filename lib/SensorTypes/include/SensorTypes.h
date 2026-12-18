@@ -163,8 +163,9 @@ namespace SQM
             status = SensorStatus::NotInitialized;
         }
 
-        // Validate all readings are within reasonable bounds
-        bool isValid() const
+        // All readings within the BME280's range (not SensorReading::isValid,
+        // which only checks the status).
+        bool inRange() const
         {
             return !std::isnan(temperature) && !std::isnan(humidity) && !std::isnan(pressure) && !std::isnan(dewpoint) &&
                    temperature >= -40.0f && temperature <= 85.0f && // BME280 valid range

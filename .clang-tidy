@@ -1,6 +1,9 @@
 # C++ lint for the portable code in lib/ (coding standard NAME-01..03, LINT-01).
 # src/ needs the ESP32 toolchain headers; it's covered by -Werror builds,
 # the limits and structure checks in tools/quality/check.py, and convergence.
+# bugprone-signed-bitwise (new in clang-tidy 23) is off: it flags every uint8_t
+# mask and shift, which C++ promotes to int, e.g. `status & 0x20`. Our bit work
+# is on unsigned bytes and stays in range, so it found nothing to fix (121 hits).
 Checks: >
   -*,
   readability-identifier-naming,
@@ -9,6 +12,7 @@ Checks: >
   -bugprone-narrowing-conversions,
   -bugprone-implicit-widening-of-multiplication-result,
   -bugprone-branch-clone,
+  -bugprone-signed-bitwise,
   performance-*,
   -performance-enum-size,
   -performance-avoid-endl,
