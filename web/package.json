@@ -42,7 +42,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "esp-web-tools": "10.4.0",
-    "globals": "^15.15.0",
+    "globals": "^17.15.0",
     "jsdom": "^30.0.1",
     "mermaid": "11.17.2",
     "msw": "^2.3.0",
