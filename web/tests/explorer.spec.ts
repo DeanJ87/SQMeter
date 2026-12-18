@@ -62,7 +62,8 @@ test.describe('API explorer', () => {
       for (const path of paths) out[path] = (await fetch(path)).status;
       return out;
     }, gets);
-    for (const path of gets) expect([200, 202], path).toContain(answers[path]);
+    // /api/secrets refuses (403) until password sharing is turned on (spec 037).
+    for (const path of gets) expect(path === '/api/secrets' ? [403] : [200, 202], path).toContain(answers[path]);
     expect(outside).toEqual([]);
   });
 
