@@ -193,10 +193,10 @@ the web: print from the Printables files, not these.
 <div class="sqm-model">
 <model-viewer src="../models/enclosure-box-tht.glb" alt="3D model of the THT box: an open-topped box with a screw flange round the rim" camera-controls auto-rotate rotation-per-second="20deg" camera-orbit="30deg 60deg auto" shadow-intensity="0.8" exposure="0.9" interaction-prompt="none" loading="lazy"></model-viewer>
 <div class="sqm-model-parts" role="group" aria-label="Part to show">
-<button type="button" aria-pressed="true" data-src="../models/enclosure-box-tht.glb" data-alt="3D model of the THT box: an open-topped box with a screw flange round the rim">Box (THT)</button>
-<button type="button" aria-pressed="false" data-src="../models/enclosure-lid-2lens-tht.glb" data-alt="3D model of the 2-lens THT lid: a flat plate with two lens sockets and eight screw holes">Lid (2-lens, THT)</button>
-<button type="button" aria-pressed="false" data-src="../models/enclosure-louvre.glb" data-alt="3D model of one louvre: a sloped rectangular ring with four holes for the rods">Louvre</button>
-<button type="button" aria-pressed="false" data-src="../models/enclosure-base.glb" data-alt="3D model of the base: a plate with holes for the field connectors and a socket underneath for the pole">Base</button>
+<button type="button" aria-pressed="true" data-part="box" data-alt="3D model of the THT box: an open-topped box with a screw flange round the rim">Box (THT)</button>
+<button type="button" aria-pressed="false" data-part="lid" data-alt="3D model of the 2-lens THT lid: a flat plate with two lens sockets and eight screw holes">Lid (2-lens, THT)</button>
+<button type="button" aria-pressed="false" data-part="louvre" data-alt="3D model of one louvre: a sloped rectangular ring with four holes for the rods">Louvre</button>
+<button type="button" aria-pressed="false" data-part="base" data-alt="3D model of the base: a plate with holes for the field connectors and a socket underneath for the pole">Base</button>
 </div>
 <p>Files: <a href="../models/enclosure-box-tht.glb">box</a>, <a href="../models/enclosure-lid-2lens-tht.glb">lid</a>, <a href="../models/enclosure-louvre.glb">louvre</a>, <a href="../models/enclosure-base.glb">base</a> (GLB). The print files are on <a href="https://www.printables.com/model/1964155-sqmeter-v2-sky-quality-meter-stevenson-screen-encl">Printables</a>.</p>
 </div>
