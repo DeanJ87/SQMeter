@@ -99,6 +99,7 @@ nav:
   - Hardware:
     - Overview: hardware/overview.md
     - Build & order: hardware/build-and-order.md
+    - Field connectors: hardware/field-connectors.md
     - RG-15 Rain Sensor: hardware/rg15.md
     - Wind (anemometer): hardware/wind.md
     - Schematic: hardware/schematic.md

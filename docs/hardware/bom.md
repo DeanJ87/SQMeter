@@ -9,9 +9,11 @@
 
 ---
 
-## Key components
+## Key components (classic breadboard build)
 
-This is a rough component list for planning purposes — not a complete BOM. Quantities and exact part numbers will be in the generated BOM.
+A rough component list for the **classic ESP32 DevKit breadboard build** ([Hardware Setup](../getting-started/hardware.md)),
+not a complete BOM. For the ETH-THT rev A board use its [hand BOM and parts basket](build-and-order.md#2-buy-the-parts),
+and for the enclosure hardware the [enclosure parts list](build-and-order.md#enclosure-parts-list).
 
 | Component | Description | Notes |
 |-----------|-------------|-------|
@@ -20,9 +22,6 @@ This is a rough component list for planning purposes — not a complete BOM. Qua
 | BME280 | Temperature / humidity / pressure breakout | 3.3 V version |
 | MLX90614 | IR thermometer breakout | GY-906 or equivalent |
 | GPS module | u-blox NEO-6M or compatible | Optional |
-| Enclosure | 3D-printed — see [Enclosure](enclosure.md) | PETG or ASA |
-| M3 heat-set inserts | Lid fasteners | 4× |
-| M3×8 screws | Lid screws | 4× |
 
 ---
 

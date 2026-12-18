@@ -1,7 +1,11 @@
 # Assembly
 
+!!! tip "ETH-THT rev A board"
+    The assembly sequence for the through-hole ETH-THT board (soldering order, module orientation,
+    jumpers, first power checks) and the enclosure is on [Build & order](build-and-order.md#5-solder-the-board).
+
 !!! note "Coming soon"
-    Full assembly instructions with photos will be published here once the PCB and enclosure designs are finalised. This page will cover PCB assembly, sensor mounting, enclosure fit, and first power-on.
+    A fuller assembly guide with photos will be published here.
 
 ---
 
@@ -9,7 +13,7 @@
 
 The assembly guide will cover:
 
-- **PCB assembly** — SMT component placement and soldering notes (or ordering pre-assembled from a fab)
+- **PCB assembly** — soldering notes with photos
 - **Through-hole and headers** — GPS header, programming header, sensor connectors
 - **Enclosure assembly** — heat-set insert installation, PCB mounting, lid closure
 - **Cable routing** — power input, GPS antenna (if used)
@@ -19,7 +23,7 @@ The assembly guide will cover:
 
 ## Building today (breadboard)
 
-You can use SQMeter right now without the custom PCB. Wire the sensors to your ESP32 dev board over I2C:
+You can use SQMeter without a PCB. Wire the sensors to a classic ESP32 dev board over I2C (these GPIO numbers are for the classic board, not the ETH-THT board):
 
 | Sensor | SDA | SCL | VCC | GND |
 |--------|-----|-----|-----|-----|

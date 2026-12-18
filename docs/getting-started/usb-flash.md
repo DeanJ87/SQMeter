@@ -8,6 +8,12 @@ SQMeter v0.3 moves to a new partition layout that uses the whole 4 MB flash: two
 
 **Your settings are kept**, WiFi included. They live in a part of the flash this doesn't write.
 
+!!! info "Classic ESP32 only"
+    This page and its browser flasher are for the classic ESP32 boards. The ETH-THT board's
+    **ESP32-S3-ETH** module takes different files and offsets: flash it with `esptool` as described in
+    [Flashing → ESP32-S3-ETH](flashing.md#esp32-s3-eth-eth-tht-board). Never connect a computer to its
+    USB-C while PoE is live.
+
 You need a computer with Chrome or Edge (for the browser flasher) or Python (for `esptool`), and a USB data cable.
 
 ---
