@@ -18,7 +18,7 @@ async function startEmulatedDevice() {
   const { worker } = await import('../browser');
   await worker.start({
     serviceWorker: { url: import.meta.env.BASE_URL + 'mockServiceWorker.js' },
-    onUnhandledRequest: 'bypass',
+    onUnhandledFrame: 'bypass',
     quiet: true,
   });
 }

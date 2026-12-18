@@ -16,7 +16,7 @@ async function init() {
         serviceWorker: {
           url: import.meta.env.BASE_URL + 'mockServiceWorker.js',
         },
-        onUnhandledRequest: 'bypass',
+        onUnhandledFrame: 'bypass',
       });
     } catch (e) {
       console.warn('[Demo] MSW failed to start:', e);
