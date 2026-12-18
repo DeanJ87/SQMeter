@@ -47,7 +47,7 @@ jobs:
       - name: Notes and banner for the newest version
         run: node tools/release/notes.mjs --latest --out release-notes --dry-run
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: release-notes-preview
           path: release-notes/

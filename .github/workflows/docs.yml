@@ -102,7 +102,7 @@ jobs:
       # run's screenshots.
       - name: Language screenshots
         if: failure()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: i18n-screenshots
           path: web/test-results/i18n-*/*.png
