@@ -34,7 +34,7 @@
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/preact": "^3.2.4",
     "@types/node": "^20.10.6",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "ajv": "^8.20.0",
     "autoprefixer": "^10.4.16",
     "eslint": "^9.39.5",
