@@ -103,8 +103,7 @@ class SampleTest(unittest.TestCase):
 
     def test_unformatted_python(self):
         self.write(SAMPLES, "fmt.py", "x=( 1,2 )\n")
-        out = checks.run([checks.tool("ruff"), "format", "--check", str(SAMPLES)])
-        self.assertIn("Would reformat", out.stdout)
+        self.assertEqual(rules(checks.check_ruff_format(False, str(SAMPLES))), {"FMT-01"})
 
     # STRUCT-01
     def test_lib_includes_hardware_header(self):
