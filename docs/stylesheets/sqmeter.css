@@ -390,3 +390,80 @@
   font-size: 0.68rem;
   font-style: normal;
 }
+
+/* Hardware pictures (Build & order, Overview): renders side by side, one
+   column on a phone. */
+.md-typeset .sqm-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 1.5em 0;
+}
+
+.md-typeset .sqm-gallery figure {
+  margin: 0;
+}
+
+.md-typeset .sqm-gallery img {
+  border: 1px solid var(--sqm-line-soft);
+  border-radius: 0.6rem;
+}
+
+.md-typeset .sqm-gallery figcaption {
+  max-width: none;
+  margin: 0.5em 0 0;
+  color: var(--sqm-muted);
+  font-size: 0.68rem;
+  font-style: normal;
+}
+
+/* The enclosure's 3D viewer (assets/javascripts/enclosure-viewer.js). */
+.md-typeset .sqm-model {
+  margin: 1.5em 0;
+  padding: 1rem;
+  border: 1px solid var(--sqm-line-soft);
+  border-radius: 0.6rem;
+  background: var(--sqm-panel-3);
+}
+
+.md-typeset .sqm-model model-viewer {
+  display: block;
+  width: 100%;
+  height: 26rem;
+  max-height: 70vh;
+  --poster-color: transparent;
+}
+
+.md-typeset .sqm-model-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.md-typeset .sqm-model-parts button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--sqm-line);
+  border-radius: 999px;
+  background: var(--sqm-panel);
+  color: var(--sqm-text);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.md-typeset .sqm-model-parts button[aria-pressed="true"] {
+  border-color: var(--sqm-cyan);
+  color: var(--sqm-cyan);
+}
+
+.md-typeset .sqm-model-parts button:focus-visible {
+  outline: 2px solid var(--sqm-cyan);
+  outline-offset: 2px;
+}
+
+.md-typeset .sqm-model p {
+  margin: 0.75em 0 0;
+  color: var(--sqm-muted);
+  font-size: 0.68rem;
+}

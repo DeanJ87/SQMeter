@@ -11,6 +11,17 @@ SQMeter is built around an ESP32 and a small set of I2C sensors. There are two w
 - a **classic ESP32 dev board** with breakout sensors on a breadboard or perfboard: see
   [Hardware Setup](../getting-started/hardware.md).
 
+<div class="sqm-gallery" markdown>
+<figure markdown="span">
+  [![3D render of the ETH-THT rev A board from an angle: through-hole parts, white JST-XH sensor ports along two edges and green screw terminals along the front](images/eth-tht-reva-angle.webp){ loading=lazy }](build-and-order.md#what-it-looks-like)
+  <figcaption>The ETH-THT rev A board</figcaption>
+</figure>
+<figure markdown="span">
+  [![Render of the assembled Stevenson-screen enclosure: a box with a two-lens lid on top, four louvres below and a base plate](images/enclosure-assembled.webp){ loading=lazy }](build-and-order.md#3-print-the-enclosure)
+  <figcaption>The 3D-printed enclosure</figcaption>
+</figure>
+</div>
+
 ---
 
 ## Components

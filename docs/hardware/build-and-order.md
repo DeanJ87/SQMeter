@@ -31,12 +31,38 @@ from **12 V**.
 
 ---
 
+## What it looks like
+
+The bare board, rendered from the KiCad design. The ESP32-S3-ETH module plugs into the two long sockets
+on the left, and the sensor ports run down the right-hand edge. KiCad has no 3D model for a few parts
+(U9, the PTC fuses and the status LED), so the renders show only their outlines.
+
+<div class="sqm-gallery" markdown>
+<figure markdown="span">
+  ![3D render of the top of the ETH-THT rev A board: two 1x20 sockets for the ESP32 module at top left, seven white JST-XH sensor ports along the top and right edges, green screw terminals for 12 V, RG-15 and wind along the bottom edge, and the through-hole resistors, diodes and capacitors in between, each labelled on the silkscreen](images/eth-tht-reva-top.webp){ loading=lazy }
+  <figcaption>Top: every part solders on this side</figcaption>
+</figure>
+<figure markdown="span">
+  ![3D render of the bottom of the ETH-THT rev A board: only solder joints, traces and a few wide power traces, no parts](images/eth-tht-reva-bottom.webp){ loading=lazy }
+  <figcaption>Bottom: solder joints only</figcaption>
+</figure>
+</div>
+
+The **[Interactive BOM / placement guide (open while soldering)](files/SQMeter-Hardware-ETH-THT-revA-ibom.html)**
+shows the board with every part listed by value. Click a line to see where those parts go, and tick them
+off as you solder. It works offline once it has loaded, and remembers your ticks in that browser.
+
+The enclosure and a 3D viewer of its parts are in [Print the enclosure](#3-print-the-enclosure).
+
+---
+
 ## Downloads
 
 | File | What it's for |
 |---|---|
 | [SQMeter-Hardware-ETH-THT-revA-gerbers.zip](files/SQMeter-Hardware-ETH-THT-revA-gerbers.zip) | Gerbers and drill files: upload this zip, as it is, to the PCB maker |
 | [SQMeter-Hardware-ETH-THT-revA-hand-bom.csv](files/SQMeter-Hardware-ETH-THT-revA-hand-bom.csv) | Hand-assembly bill of materials: every part with its reference, value, package and notes, a **Qty to buy** column with spares, and the plugs, crimps, standoffs, screws and jumpers that go with the board |
+| [Interactive BOM / placement guide (open while soldering)](files/SQMeter-Hardware-ETH-THT-revA-ibom.html) | One HTML page: the board drawing and the parts grouped by value. Hover or click a line to light up where those parts go; tick boxes track what you've placed |
 
 ---
 
@@ -140,6 +166,41 @@ are shared with the other boards. Print the rigid parts in PETG or ASA and the g
 grommets in TPU (85-95A). If you have an RG-15, print the **RG-15 pole clamp** from the same listing too.
 The listing has the print settings.
 
+<div class="sqm-gallery" markdown>
+<figure markdown="span">
+  ![Render of the assembled enclosure: a rectangular box with a lid on top holding two blue lens caps, four stacked louvres below it and a base plate at the bottom with a pole socket](images/enclosure-assembled.webp){ loading=lazy }
+  <figcaption>Assembled, with the 2-lens lid</figcaption>
+</figure>
+<figure markdown="span">
+  ![Exploded render of the enclosure, top to bottom: two lens caps, their washers and lenses, the lid, the lid gasket with the sensor sleds, the box with the board inside, four louvres and the base](images/enclosure-exploded.webp){ loading=lazy }
+  <figcaption>Exploded: lens caps, lid, gasket, box, louvres, base</figcaption>
+</figure>
+<figure markdown="span">
+  ![Cross-section render of the enclosure: the board sits on posts inside the box, the sensors are under the lid, the four louvres are held on threaded rods between the box floor and the base, and the pole socket is under the base](images/enclosure-section.webp){ loading=lazy }
+  <figcaption>Section: board in the box, louvres on the rods</figcaption>
+</figure>
+<figure markdown="span">
+  ![Render of the THT box on its own, from above: the lid flange with eight screw holes and a gasket groove, two board posts and a BME280 post inside, and three grommet holes in the floor](images/enclosure-box-tht.webp){ loading=lazy }
+  <figcaption>The THT box, sized for the 140 x 100 mm board</figcaption>
+</figure>
+</div>
+
+### The parts in 3D
+
+Drag to turn a part, scroll or pinch to zoom. These are the same parts as on Printables, converted for
+the web: print from the Printables files, not these.
+
+<div class="sqm-model">
+<model-viewer src="../models/enclosure-box-tht.glb" alt="3D model of the THT box: an open-topped box with a screw flange round the rim" camera-controls auto-rotate rotation-per-second="20deg" camera-orbit="30deg 60deg auto" shadow-intensity="0.8" exposure="0.9" interaction-prompt="none" loading="lazy"></model-viewer>
+<div class="sqm-model-parts" role="group" aria-label="Part to show">
+<button type="button" aria-pressed="true" data-part="box" data-alt="3D model of the THT box: an open-topped box with a screw flange round the rim">Box (THT)</button>
+<button type="button" aria-pressed="false" data-part="lid" data-alt="3D model of the 2-lens THT lid: a flat plate with two lens sockets and eight screw holes">Lid (2-lens, THT)</button>
+<button type="button" aria-pressed="false" data-part="louvre" data-alt="3D model of one louvre: a sloped rectangular ring with four holes for the rods">Louvre</button>
+<button type="button" aria-pressed="false" data-part="base" data-alt="3D model of the base: a plate with holes for the field connectors and a socket underneath for the pole">Base</button>
+</div>
+<p>Files: <a href="../models/enclosure-box-tht.glb">box</a>, <a href="../models/enclosure-lid-2lens-tht.glb">lid</a>, <a href="../models/enclosure-louvre.glb">louvre</a>, <a href="../models/enclosure-base.glb">base</a> (GLB). The print files are on <a href="https://www.printables.com/model/1964155-sqmeter-v2-sky-quality-meter-stevenson-screen-encl">Printables</a>.</p>
+</div>
+
 ### Enclosure parts list
 
 Brass heat-set inserts and metal screws throughout (never nylon). Quantities are for the **2-lens** lid
@@ -192,7 +253,9 @@ See [Enclosure](enclosure.md).
 
 ## 5. Solder the board
 
-The silkscreen marks polarity and pin 1 on every part. In this order:
+The silkscreen marks polarity and pin 1 on every part. Keep the
+[Interactive BOM / placement guide](files/SQMeter-Hardware-ETH-THT-revA-ibom.html) open while you
+work: it shows where each value goes and marks pin 1 on every part. In this order:
 
 1. **D20, the SMD status LED, first**, while nothing taller is in the way. Its cut corner (pin 3, VSS)
    goes on the cut corner of the silk outline; pin 1 (VDD) is top-left at the silk dot. Tack one pad,
