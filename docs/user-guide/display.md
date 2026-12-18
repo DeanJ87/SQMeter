@@ -16,7 +16,7 @@ the sky at the pier without a phone. It is optional: without one, nothing change
 The display goes on the **main I2C bus** with the other sensors, at address **`0x3C`**
 (see [Hardware Setup](../getting-started/hardware.md#oled-display-optional)): VCC to 3.3 V, GND,
 SDA and SCL in parallel with the TSL2591, BME280 and MLX90614. On the Rev A boards it plugs into
-the OLED port (J6).
+J6, the spare I2C port (silk `I2C SPARE`; `I2C OLED` on the travel board).
 
 !!! note "Address 0x3C"
     Another device answering at `0x3C` on the same bus would look like a display. SQMeter's own

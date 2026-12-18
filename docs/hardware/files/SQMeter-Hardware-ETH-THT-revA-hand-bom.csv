@@ -1,0 +1,58 @@
+Qty,Qty to buy,References,Part,Value,MPN,Package,KiCad footprint,Notes
+1,2,C1,Electrolytic capacitor,100u 35V,,"Radial electrolytic, 8.0 mm dia, 3.50 mm pitch",CP_Radial_D8.0mm_P3.50mm,"Aluminium electrolytic, radial 8 mm, 3.5 mm pitch, low ESR 105 C"
+2,4,C2 C12,Ceramic capacitor,10u 50V,TDK FG26X5R1H106KRT06,"Radial ceramic (MLCC/disc), 5 mm lead pitch",C_Disc_D6.0mm_W4.4mm_P5.00mm,
+1,2,C5,Electrolytic capacitor,22u 16V,,"Radial electrolytic, 5.0 mm dia, 2.00 mm pitch",CP_Radial_D5.0mm_P2.00mm,"Aluminium electrolytic, radial 5 mm, 2 mm pitch (regulator output cap)"
+3,5,C10 C25 C26,Ceramic capacitor,100n 50V,KEMET C322C104K5R5TA,"Radial ceramic (MLCC/disc), 5 mm lead pitch",C_Disc_D6.0mm_W4.4mm_P5.00mm,
+1,2,C19,Electrolytic capacitor,22u 50V,Rubycon 50YXS22MEFC5X11,"Radial electrolytic, 5.0 mm dia, 2.00 mm pitch",CP_Radial_D5.0mm_P2.00mm,"Aluminium electrolytic, radial 5 mm, 2 mm pitch, 50 V (RG-15 feed filter)"
+1,3,C20,Ceramic capacitor,10u 50V,TDK FG26X5R1H106KRT06,C_Rect_L7.0mm_W3.5mm_P5.00mm,C_Rect_L7.0mm_W3.5mm_P5.00mm,
+1,3,C23,Ceramic capacitor,1u 50V,,C_Rect_L7.0mm_W3.5mm_P5.00mm,C_Rect_L7.0mm_W3.5mm_P5.00mm,
+1,2,C24,Electrolytic capacitor,47u 25V,Panasonic EEU-FR1E470,"Radial electrolytic, 5.0 mm dia, 2.00 mm pitch",CP_Radial_D5.0mm_P2.00mm,"Aluminium electrolytic, low ESR, radial 5 x 11 mm, 2 mm pitch, 25 V: VSYS bulk"
+1,2,D1,TVS diode,P6KE18CA,,DO-15 axial diode,D_DO-15_P10.16mm_Horizontal,"600 W bidirectional TVS, DO-15: 15.3 V standoff, 25.2 V max clamp (keeps the R-78E under its 28 V limit)"
+1,3,D2,Schottky diode,1N5822,Vishay 1N5822-E3/54,DO-201AD axial diode,D_DO-201AD_P15.24mm_Horizontal,"3 A 40 V Schottky, DO-201AD: reverse-polarity protection (replaces the AO3401A P-FET)"
+4,6,D3 D5 D6 D17,Schottky diode,1N5819,Vishay 1N5819-E3/54,DO-41 axial diode,D_DO-41_SOD81_P10.16mm_Horizontal,
+11,14,D7 D8 D9 D10 D11 D12 D13 D14 D15 D16 D19,Schottky diode,BAT85,Vishay BAT85S-TAP,DO-35 axial diode,D_DO-35_SOD27_P7.62mm_Horizontal,
+1,2,D18,TVS diode,P6KE18A,,DO-15 axial diode,D_DO-15_P10.16mm_Horizontal,"600 W unidirectional TVS, DO-15, 15.3 V standoff, 25.2 V clamp: RG-15 supply at the terminal (after F2)"
+1,1,D20,Addressable RGB LED,WS2812B-B/W,Worldsemi WS2812B-B/W (LCSC C114586),5050 PLCC4 SMD (hand-solder pads),LED_WS2812B-V5_PLCC4_5.0x5.0mm_HandSolder,"5050 SMD addressable RGB LED (Worldsemi WS2812B-B/W): 1 VDD, 2 DOUT, 3 VSS, 4 DIN; cut corner = pin 3 (VSS)"
+1,2,F1,PTC resettable fuse,1.6A 72V,Littelfuse RXEF160,"Radial PTC, 5.1 mm lead pitch",PTC_Radial_L16.5mm_W3.5mm_P5.10mm,"PTC resettable fuse, radial 5.1 mm, 1.6 A hold / 3.2 A trip, 72 V, 16.3 x 3.0 mm disc, 0.81 mm leads"
+2,3,F2 F3,PTC resettable fuse,0.1A 60V,,"Radial PTC, 5.1 mm lead pitch",PTC_Radial_L12.0mm_W4.0mm_P5.10mm,"PTC resettable fuse, radial 5.1 mm, 0.1 A hold, 60 V (Bourns MF-R010). F2 RG-15 supply; F3 wind head 3V3 (AS5600 + hall, ~15 mA)"
+1,2,F4,PTC resettable fuse,1.1A 30V,,"Radial PTC, 5.1 mm lead pitch",PTC_Radial_L12.0mm_W4.0mm_P5.10mm,"PTC resettable fuse, radial 5.1 mm, 1.1 A hold, 30 V (Bourns MF-R110): TMR 0512 input fuse"
+1,1,J1,Connector,12V IN,,"Phoenix MSTBA 2,5/2-G-5,08 (1757242) right-angle PCB header (plug: separate line)","PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal","Pluggable 5.08 mm screw terminal (Phoenix MSTBA 2.5/2-G-5.08 + MSTB plug): 1 = +12 V, 2 = GND"
+1,1,J3,Connector,I2C TSL2591 #1,,JST-XH 4-pin vertical PCB header B4B-XH-A (housing + crimps: separate lines),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"JST-XH: 1 GND, 2 3V3, 3 SDA, 4 SCL"
+1,1,J4,Connector,I2C MLX90614,,JST-XH 4-pin vertical PCB header B4B-XH-A (housing + crimps: separate lines),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"JST-XH: 1 GND, 2 3V3, 3 SDA, 4 SCL"
+1,1,J5,Connector,I2C BME280,,JST-XH 4-pin vertical PCB header B4B-XH-A (housing + crimps: separate lines),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"JST-XH: 1 GND, 2 3V3, 3 SDA, 4 SCL"
+1,1,J6,Connector,I2C SPARE,,JST-XH 4-pin vertical PCB header B4B-XH-A (housing + crimps: separate lines),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"JST-XH: 1 GND, 2 3V3, 3 SDA, 4 SCL"
+1,1,J7,Connector,GPS,,JST-XH 4-pin vertical PCB header B4B-XH-A (housing + crimps: separate lines),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"JST-XH: 1 GND, 2 3V3, 3 GPS TX (to ESP RX), 4 GPS RX"
+1,1,J8,Connector,RG-15,,"Phoenix MC 1,5/4-G-3,5 (1844236) right-angle PCB header (plug: separate line)","PhoenixContact_MC_1,5_4-G-3.5_1x04_P3.50mm_Horizontal","Pluggable 3.5 mm (15EDGRC): 1 GND, 2 V+ (12 V), 3 RG TX, 4 RG RX"
+1,1,J9,Connector,WIND,,"Phoenix MC 1,5/5-G-3,5 (1844249) right-angle PCB header (plug: separate line)","PhoenixContact_MC_1,5_5-G-3.5_1x05_P3.50mm_Horizontal","Pluggable 3.5 mm screw terminal (Phoenix MC 1.5/5-G-3.5 + plug), GX16-5 order: 1 3V3, 2 GND, 3 SPD, 4 SDA, 5 SCL"
+1,1,J10,Connector,AUX,,JST-XH 4-pin vertical PCB header B4B-XH-A (housing + crimps: separate lines),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"JST-XH: 1 GND, 2 3V3, 3 IO39, 4 IO40"
+1,1,J11,Connector,S3-ETH 1-20,,"1x20 female header, 2.54 mm, standard 8.5 mm body",PinSocket_1x20_P2.54mm_Vertical,Female 1x20 socket: ESP32-S3-ETH pins 1-20 (GPIO20 ... GPIO33)
+1,1,J12,Connector,S3-ETH 21-40,,"1x20 female header, 2.54 mm, standard 8.5 mm body",PinSocket_1x20_P2.54mm_Vertical,Female 1x20 socket: ESP32-S3-ETH pins 21-40 (GPIO43 ... VBUS); socket pin n = header pin 20+n
+1,1,J13,Connector,I2C-2 TSL2591 #2,,JST-XH 4-pin vertical PCB header B4B-XH-A (housing + crimps: separate lines),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"JST-XH, second I2C bus (GPIO41/42): 1 GND, 2 3V3, 3 SDA, 4 SCL"
+1,1,J14,Connector,UART0,,1x5 male pin header 2.54 mm (fitted; cut from the 1x40 strip),PinHeader_1x05_P2.54mm_Vertical,"1x5 male header 2.54 mm (fitted): ESP32 UART0 TX (GPIO43), RX (GPIO44), EN, IO0, GND for a serial adapter"
+1,0,J15,Connector,RG-15 UART,,"Test pads, 2.54 mm pitch: optional 1x3 male pin header",PinHeader_1x03_P2.54mm_Vertical,"Test pads, 2.54 mm: RG-15 TX (into GPIO16), RG-15 RX (from GPIO15), GND, ESP side of the 100 R. Optional 1x3 male header"
+1,0,J16,Connector,I2C,,"Test pads, 2.54 mm pitch: optional 1x3 male pin header",PinHeader_1x03_P2.54mm_Vertical,"Test pads, 2.54 mm: main I2C bus SDA, SCL, GND. Optional 1x3 male header"
+1,1,JP1,Connector,WIND SDA BUS,,1x3 male pin header 2.54 mm (cut from the 1x40 strip) + jumper cap,PinHeader_1x03_P2.54mm_Vertical,"1x3 male header 2.54 mm + jumper cap: wind SDA to BUS1 (pins 1-2, default) or BUS2 (pins 2-3)"
+1,1,JP2,Connector,WIND SCL BUS,,1x3 male pin header 2.54 mm (cut from the 1x40 strip) + jumper cap,PinHeader_1x03_P2.54mm_Vertical,"1x3 male header 2.54 mm + jumper cap: wind SCL to BUS1 (pins 1-2, default) or BUS2 (pins 2-3)"
+1,2,L3,Inductor,47u 340mA,,"Axial RF choke, body up to 12 x 5 mm, 15.24 mm hole pitch",L_Axial_L12.0mm_D5.0mm_P15.24mm_Horizontal_Fastron_MISC,"Axial choke 47 uH 340 mA 1.3 ohm max, 4.0 x 10.4 mm body: Bourns 77F470J-TR-RC (active; cut tape). Alternate: TDK B78108S1473J000 (47 uH 450 mA 1.1 ohm, 4 x 11.5 mm; withdrawn, old stock only)"
+4,6,R7 R8 R20 R21,Resistor,4.7k,,"Axial resistor, DIN0207 (6.3 x 2.5 mm body), 10.16 mm hole pitch",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
+6,8,R9 R10 R11 R12 R15 R16,Resistor,100,,"Axial resistor, DIN0207 (6.3 x 2.5 mm body), 10.16 mm hole pitch",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
+2,4,R13 R19,Resistor,10k,,"Axial resistor, DIN0207 (6.3 x 2.5 mm body), 10.16 mm hole pitch",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
+1,3,R14,Resistor,1k,,"Axial resistor, DIN0207 (6.3 x 2.5 mm body), 10.16 mm hole pitch",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
+1,3,R17,Resistor,2R2 1W,,"Axial resistor, 1 W, body up to 9 x 3.2 mm, 12.70 mm hole pitch",R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal,"2.2 ohm 1 W metal film, not fusible (e.g. Vishay PR01000102208JR500): RG-15 filter damping"
+1,3,R18,Resistor,330,,"Axial resistor, DIN0207 (6.3 x 2.5 mm body), 10.16 mm hole pitch",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
+1,1,SW1,Tactile switch,BOOT,Omron B3F-1000,6 x 6 mm THT tactile switch,SW_PUSH_6mm,"6 x 6 mm THT tactile switch (Omron B3F-1000): IO0 to GND, hold while resetting to flash"
+1,1,SW2,Tactile switch,RESET,Omron B3F-1000,6 x 6 mm THT tactile switch,SW_PUSH_6mm,6 x 6 mm THT tactile switch (Omron B3F-1000): EN (RUN) to GND
+7,9,TP1 TP2 TP3 TP4 TP5 TP6 TP7,Test point,Keystone 5010 red,,"THT test loop, 1.6 mm hole (Keystone 5010-5014 family)",TestPoint_Keystone_5010-5014_Multipurpose,"Mouser 534-5010, DigiKey 36-5010-ND (also Farnell / RS). TP1 3V3 (ETH board regulator); TP2 VBUS: PoE / USB 5 V; TP3 +5V: R-78E output, before D3; TP4 TMR 0512 output, before D5; TP5 RG-15 feed after F2; TP6 12 V after F1 / D1 / D2; TP7 12 V raw, terminal side of F1"
+2,4,TP8 TP9,Test point,Keystone 5011 black,,"THT test loop, 1.6 mm hole (Keystone 5010-5014 family)",TestPoint_Keystone_5010-5014_Multipurpose,"Mouser 534-5011, DigiKey 36-5011-ND (also Farnell / RS). TP8 GND, power section; TP9 GND, sensor side"
+1,1,U1,Switching regulator,R-78E5.0-1.0,,SIP-3 (7805 footprint),Converter_DCDC_RECOM_R-78E-0.5_THT,"5 V 1 A switching regulator, 7805 footprint (SIP-3, 8-28 V in). Traco TSR 1-2450 fits the same holes"
+1,1,U9,Isolated DC-DC converter,TMR 0512,Traco TMR 0512 (Mouser 495-TMR-0512),"SIP-8 (7 pins, 2.54 mm; pin 4 absent), 21.8 x 9.2 x 11.1 mm",Converter_DCDC_TRACO_TEC2-12xxWI_24xxWI_48xxWI_THT,"Traco TMR 0512 (TMR 2 series, also sold as TMR 2-0512; not the -0512E): 2 W regulated isolated DC-DC, SIP-8, 4.5-9 V in, 12 V 167 mA out. RS 433-8220 / Farnell 1205063 / Mouser 495-TMR-0512"
+1,1,,Module,Waveshare ESP32-S3-POE-ETH-M,,,,SKU 34884: ESP32-S3-ETH with headers pre-soldered + PoE module (B). Plugs into J11/J12
+1,1,,Connector plug,"Phoenix MSTB 2,5/2-ST-5,08 (1757019)",,,,Mates J1 (12 V in)
+1,1,,Connector plug,"Phoenix MC 1,5/4-ST-3,5 (1840382)",,,,Mates J8 (RG-15)
+1,1,,Connector plug,"Phoenix MC 1,5/5-ST-3,5 (1840395)",,,,Mates J9 (wind head)
+7,9,,Connector housing,JST XHP-4,,,,"Mates the B4B-XH-A headers (J3-J7, J10, J13)"
+28,40,,Crimp contact,JST SXH-001T-P0.6,,,,"22-28 AWG, for XHP housings (spares for bad crimps)"
+4,4,,Standoff,"M3 x 10 mm, brass, F-F (or M-F); never nylon",,,,"Board mounting, H1-H4"
+8,10,,Screw,M3 x 6 mm pan head,,,,Two per standoff (or 4 + 4 nuts with M-F standoffs)
+1,1,,Pin header,"2.54 mm male, 1x40 breakaway",,,,"JP1, JP2 (1x3) and J14 (1x5) fitted; optional J15, J16 (1x3) for clips"
+2,4,,Jumper cap,"2.54 mm shunt, closed top",,,,JP1/JP2 on the BUS1 side (default). Outdoor box: fix with a dab of hot glue or nail varnish once set

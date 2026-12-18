@@ -57,7 +57,7 @@ sequenceDiagram
 
 ## Step 1 — Power On
 
-Connect the ESP32 to USB or a 5V supply. Within a few seconds it broadcasts:
+Connect the ESP32 to USB or a 5V supply (on the ETH-THT board: PoE, or 12 V into J1; never a computer on the module's USB-C while PoE is live). The ETH-THT board joins your network over WiFi too: its wired Ethernet isn't used yet. Within a few seconds it broadcasts:
 
 ```
 SSID:     SQM-Setup
@@ -150,5 +150,7 @@ To force the hotspot again (reset WiFi config):
 ```bash
 esptool.py --chip esp32 --port PORT erase_flash
 ```
+
+(`--chip esp32s3` on the ETH-THT board's ESP32-S3-ETH.)
 
 Then re-flash from the release binaries.

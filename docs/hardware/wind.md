@@ -8,6 +8,9 @@ SQMeter can read a standard reed-switch cup anemometer (the type sold as the Mis
 
 ## Wiring
 
+The table below is for a classic ESP32 dev board (breadboard build). For the ETH-THT board, see
+[ETH-THT rev A board](#eth-tht-rev-a-board).
+
 | Signal | ESP32 | Notes |
 |---|---|---|
 | Anemometer (2 wires) | GPIO 27 and GND (default pin) | The reed switch closes once per revolution (Misol: per ~2.4 km/h). Internal pull-up is enabled; a 100 nF capacitor from the pin to GND helps on long cables |
@@ -17,7 +20,22 @@ Keep the anemometer pin clear of I2C (21/22), GPS (16/17) and the RG-15 (18/19);
 
 The vane shares the I²C bus with the sky sensors, so keep its cable short (a metre or two), run SDA and SCL on separate pairs, each twisted with GND or 3.3 V, and keep the bus at 100 kHz. A damaged vane cable can stop the whole bus.
 
-Mount the magnet (diametrically magnetised, such as the 4 × 2 mm disc sold with AS5600 boards) on the vane's axis, 0.5 to 3 mm above the chip.
+### ETH-THT rev A board
+
+The [ETH-THT board](build-and-order.md) has a 5-way pluggable wind terminal, **J9**, in the pin order of
+the GX16-5 wind head: **1 3V3, 2 GND, 3 SPD, 4 SDA, 5 SCL**. In the enclosure it comes in through a GX16
+5-pin connector on the base, wired 1:1 ([Field connectors](field-connectors.md)).
+
+- **SPD** (the anemometer's pulse) goes to **GPIO2**, with a 10 k pull-up to 3.3 V on the board and a
+  1 k + 100 nF filter. A fresh ESP32-S3-ETH firmware already uses GPIO2.
+- **SDA/SCL** reach the ESP32 through the jumpers **JP1 and JP2**: both caps must be on the **BUS1** side
+  (the default), which puts the AS5600 vane on the main I2C bus (GPIO 17/18) at `0x36`. That is the only
+  bus the current firmware reads the vane on; BUS2 needs a firmware change that hasn't been made.
+- The wind head's 3.3 V is fused (F3) and its lines have 100 R series resistors and clamp diodes against
+  surges. On BUS1 a shorted vane cable can still hold down the I2C bus the sky sensors share, so keep the
+  cable in good order.
+
+, such as the 4 × 2 mm disc sold with AS5600 boards) on the vane's axis, 0.5 to 3 mm above the chip.
 
 ## Settings
 

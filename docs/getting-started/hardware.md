@@ -4,6 +4,11 @@ description: "Wire an SQMeter: ESP32 dev board, TSL2591, MLX90614 and BME280 on 
 
 # Hardware Setup
 
+!!! info "Classic ESP32 board"
+    This page covers the **classic ESP32 DevKit** build on a breadboard or perfboard; its GPIO numbers
+    don't apply to the **ETH-THT rev A** board. For that board, the assembly order, first power checks,
+    wiring and pinouts are on [Build & order](../hardware/build-and-order.md).
+
 SQMeter runs on any standard ESP32 dev board. The three core sensors share the I²C bus; the optional GPS, RG-15 rain gauge and anemometer have their own pins, and the optional wind vane (AS5600) joins the I²C bus.
 
 <!-- diagram: DIA-13
@@ -26,7 +31,7 @@ flowchart LR
     end
     ESP["<b>ESP32</b><br/>SDA GPIO 21, SCL GPIO 22<br/>GPS: RX 17, TX 16<br/>RG-15: RX 18, TX 19<br/>Anemometer: GPIO 27"]
     GPS["GPS - optional<br/>its TX to GPIO 17,<br/>its RX to GPIO 16"]
-    RG15["RG-15 - optional<br/>J2 pin 4 to GPIO 18,<br/>J2 pin 5 to GPIO 19,<br/>V+ from 5 V"]
+    RG15["RG-15 - optional<br/>J2 pin 4 to GPIO 18,<br/>J2 pin 5 to GPIO 19,<br/>V+ from 5 V (or 12 V)"]
     ANEMO["Anemometer - optional<br/>reed switch: GPIO 27 and GND,<br/>internal pull-up"]
     i2c ---|SDA, SCL, 3.3 V, GND| ESP
     GPS ---|UART| ESP
@@ -41,7 +46,7 @@ flowchart LR
 
     - **I²C bus** (3.3 V, GND, SDA on GPIO 21, SCL on GPIO 22): TSL2591 at `0x29`, BME280 at `0x76`, MLX90614 at `0x5A`, and the optional AS5600 wind vane at `0x36` (its DIR pin to GND), wired in parallel.
     - **GPS** (optional, UART): the GPS's TX to GPIO 17 (ESP32 RX), its RX to GPIO 16 (ESP32 TX).
-    - **RG-15** (optional, UART): J2 pin 4 (sensor TX) to GPIO 18, J2 pin 5 (sensor RX) to GPIO 19, V+ from 5 V. See [RG-15](../hardware/rg15.md) for its connector and signal levels.
+    - **RG-15** (optional, UART): J2 pin 4 (sensor TX) to GPIO 18, J2 pin 5 (sensor RX) to GPIO 19, V+ from 5 V or 12 V on this classic build (the ETH-THT board feeds it 12 V). See [RG-15](../hardware/rg15.md) for its connector and signal levels.
     - **Anemometer** (optional): the reed switch between GPIO 27 and GND; the internal pull-up is used.
     - **Wind vane** (optional): an AS5600 on the I²C bus. See [Wind](../hardware/wind.md).
     - All pins can be changed in settings; settings reject pins that clash.
@@ -72,8 +77,8 @@ ESP32          TSL2591     BME280      MLX90614
 ### OLED display (optional)
 
 A 0.96" **SSD1306 128 × 64 I2C OLED** at `0x3C` goes on the same bus, in parallel with the
-sensors: VCC to 3.3 V, GND, SDA to GPIO 21 and SCL to GPIO 22. On the Rev A boards it plugs into the
-OLED port (J6). An optional **wake button** goes from any free GPIO to GND (the internal pull-up is
+sensors: VCC to 3.3 V, GND, SDA to GPIO 21 and SCL to GPIO 22. On the Rev A boards it plugs into J6, the
+spare I2C port (`I2C SPARE`; `I2C OLED` on the travel board). An optional **wake button** goes from any free GPIO to GND (the internal pull-up is
 used); the AUX pins on Rev A are free for it. Then turn it on in **Settings → Device → Display**; see
 [OLED display](../user-guide/display.md).
 
