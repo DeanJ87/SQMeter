@@ -32,7 +32,7 @@
     "@playwright/test": "^1.44.0",
     "@preact/preset-vite": "^2.7.0",
     "@scalar/api-reference": "1.77.0",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/preact": "^3.2.4",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
