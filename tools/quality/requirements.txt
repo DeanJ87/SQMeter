@@ -1,7 +1,7 @@
 # Pinned so CI and local runs agree (spec 017). Install into a venv:
 #   python3 -m venv .venv-quality && .venv-quality/bin/pip install -r tools/quality/requirements.txt
-clang-format==23.1.5
+clang-format==23.1.8
 clang-tidy==23.1.7
-lizard==1.17.13
+lizard==1.26.1
 ruff==0.17.7
 openapi-spec-validator==0.9.0

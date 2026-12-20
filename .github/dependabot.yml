@@ -1,16 +1,31 @@
 version: 2
+# One grouped PR per ecosystem per week (and one per ecosystem for security
+# fixes) instead of a PR per package: CODEOWNERS asks for a review on every
+# PR, so each one is an email.
 updates:
   - package-ecosystem: "npm"
     directory: "/web"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
+    groups:
+      web:
+        applies-to: version-updates
+        patterns: ["*"]
+      web-security:
+        applies-to: security-updates
+        patterns: ["*"]
     ignore:
       # Preact 11 changes the hook and JSX types (no MutableRef, refs typed
       # RefObject<T | null>, stricter input `type` unions): 7 type errors in the UI,
       # and it is a runtime major for the UI every device serves. Upgrade it in its
       # own PR with a device test, not in a dependency sweep.
       - dependency-name: "preact"
+        update-types: ["version-update:semver-major"]
+      # The types follow the Node the tooling runs on (24 in every workflow);
+      # newer types would let code use APIs Node 24 doesn't have. Bump them
+      # together with the workflows' node-version.
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "pip"
     directories:
@@ -19,8 +34,19 @@ updates:
       - "/tools/quality"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
+    groups:
+      python:
+        applies-to: version-updates
+        patterns: ["*"]
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ["*"]
