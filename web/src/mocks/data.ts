@@ -192,6 +192,10 @@ export const mockStatus: SystemStatus = {
     { stage: 'setup complete', free: 190660, largest: 110580 },
   ],
   cpuFreqMHz: 240,
+  chipModel: 'ESP32',
+  chipRevision: 3,
+  psramSize: 0,
+  freePsram: 0,
   flashSize: 4194304,
   // The l2 layout (spec 027): two 1.75 MB app slots, 448 KB LittleFS.
   sketchSize: 1529280,

@@ -234,6 +234,11 @@ namespace SQM
             doc["maxAllocHeap"] = ESP.getMaxAllocHeap();
             doc["heapSize"] = ESP.getHeapSize();
             doc["cpuFreqMHz"] = ESP.getCpuFreqMHz();
+            doc["chipModel"] = ESP.getChipModel(); // a string literal: stored by reference
+            doc["chipRevision"] = ESP.getChipRevision();
+            // 0 on boards without PSRAM; the UI shows the row only when there is some.
+            doc["psramSize"] = ESP.getPsramSize();
+            doc["freePsram"] = ESP.getFreePsram();
             doc["flashSize"] = ESP.getFlashChipSize();
             doc["sketchSize"] = ESP.getSketchSize();
             doc["freeSketchSpace"] = ESP.getFreeSketchSpace();

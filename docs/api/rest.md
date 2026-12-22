@@ -76,6 +76,8 @@ The rest of the document, for diagnostics:
 | `freeHeap`, `minFreeHeap`, `maxAllocHeap`, `heapSize` | Free heap now, its lowest since the restart, the largest block that can be allocated, and the heap's size (bytes) |
 | `heapStages` | Free heap (`free`) and largest block (`largest`) at each start-up `stage` (`config loaded`, `wifi`, ... `setup complete`) |
 | `stackFree` | Stack never used (bytes) by the web server task (`asyncTcp`) and the main `loop` |
+| `chipModel`, `chipRevision` | The chip (`ESP32`, `ESP32-S3`) and its revision |
+| `psramSize`, `freePsram` | PSRAM size and free PSRAM (bytes); 0 on boards without PSRAM |
 | `cpuFreqMHz`, `flashSize`, `sketchSize`, `freeSketchSpace` | CPU clock, flash chip size, the running firmware's size and the space for the next one (bytes) |
 | `fsTotal`, `fsUsed` | The web UI filesystem (LittleFS), bytes |
 | `partitions` | `runningSlot`, `runningAddress`, `runningSize`, `bootSlot` (the slot the next boot uses), `nextSlot`, `nextSize` (where an update goes), `fsAddress`, `fsSize`, and `nvs` (settings storage: `usedEntries`, `freeEntries`, `totalEntries`, `namespaceCount`) |
