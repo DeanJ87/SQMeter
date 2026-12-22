@@ -89,7 +89,10 @@ namespace SQM
                 lastKnownTime = currentTime;
                 Logger::info(TAG, "Time sync successful via %s", activeSource == ActiveTimeSource::NTP ? "NTP" : "GPS");
             }
-            else if (now - lastSyncAttempt > 30000) // 30 second timeout
+            // millis() again, not `now`: syncTime() above may have stamped
+            // lastSyncAttempt after `now`, and the unsigned difference would
+            // wrap, time the attempt out at once and retry every loop.
+            else if (millis() - lastSyncAttempt > 30000) // 30 second timeout
             {
                 syncStatus = NTPSyncStatus::FAILED;
                 activeSource = ActiveTimeSource::NONE;
