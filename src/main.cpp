@@ -375,12 +375,23 @@ static void feedDisplay()
 }
 
 // Time (GPS/NTP priority), MQTT, then the web server, which needs them all.
+// NTP needs its servers set once a network is up. At boot that's usually
+// done here; a network that comes up later (a cable's DHCP lease, WiFi
+// joining late) starts it from the loop instead.
+static bool timeStarted = false;
+void startTimeOnceOnline()
+{
+    if (timeStarted || !timeManager || !wifiManager->isConnected())
+        return;
+    timeManager->begin();
+    timeStarted = true;
+}
+
 void startServices()
 {
     timeManager =
         std::make_unique<TimeManager>(config.ntp, config.gps, config.primaryTimeSource, config.secondaryTimeSource, gpsSensor.get());
-    if (wifiManager->isConnected())
-        timeManager->begin();
+    startTimeOnceOnline();
     HeapTrace::mark("ota + time");
 
     mqttClient = std::make_unique<MQTTClient>(config.mqtt);
@@ -491,6 +502,7 @@ void loop()
     // Handle time manager
     if (timeManager)
     {
+        startTimeOnceOnline();
         timeManager->handle();
     }
 

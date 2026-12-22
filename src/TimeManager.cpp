@@ -35,6 +35,9 @@ namespace SQM
         if (ntpConfig.enabled)
         {
             Logger::info(TAG, "Configuring NTP: %s / %s", ntpConfig.server1.c_str(), ntpConfig.server2.c_str());
+            // lwIP asserts (abort) if the mode is set while SNTP runs, and the
+            // retry in handle() may have started it before a network came up.
+            esp_sntp_stop();
             sntp_setoperatingmode(SNTP_OPMODE_POLL);
             sntp_setservername(0, ntpConfig.server1.c_str());
             if (!ntpConfig.server2.empty())

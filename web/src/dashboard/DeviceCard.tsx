@@ -88,40 +88,58 @@ const Ipv6Rows: FunctionalComponent<{ ipv6: NonNullable<SystemStatus['wifi']['ip
 };
 
 type Wifi = SystemStatus['wifi'] | undefined;
+type Ethernet = SystemStatus['ethernet'];
 
-const WifiTiles: FunctionalComponent<{ wifi: Wifi; uptime?: number }> = ({ wifi, uptime }) => {
-  const rssi = rssiTone(wifi?.rssi);
-  return (
-    <div class="tile-grid two">
+// The connection tile: the cable while it has an address (spec 039), else
+// WiFi's signal, else "Disconnected" (not a strength for a link that isn't there).
+const LinkTile: FunctionalComponent<{ wifi: Wifi; ethernet: Ethernet }> = ({ wifi, ethernet }) => {
+  if (ethernet?.connected)
+    return (
+      <div class="metric-tile left">
+        <div class="metric-label">{t('system.ethernet')}</div>
+        <Pill tone="pill-green">{t('system.linkSpeedValue', { speed: ethernet.speedMbps })}</Pill>
+        {wifi?.connected && <div class="metric-sub">{`${t('dashboard.wifi')}: ${wifi.ssid}`}</div>}
+      </div>
+    );
+  if (!wifi?.connected)
+    return (
       <div class="metric-tile left">
         <div class="metric-label">{t('dashboard.wifi')}</div>
-        <Pill tone={rssi.tone}>{rssi.label}</Pill>
-        <div class="metric-sub mono">{wifi?.rssi ?? '--'} dBm</div>
-        <div class="metric-sub">{wifi?.ssid ?? '--'}</div>
+        <Pill tone="pill-dim">{t('system.disconnected')}</Pill>
       </div>
-      <div class="metric-tile left">
-        <div class="metric-label">{t('dashboard.uptime')}</div>
-        <div class="metric-value small">{formatUptime(uptime)}</div>
-      </div>
+    );
+  const rssi = rssiTone(wifi.rssi);
+  return (
+    <div class="metric-tile left">
+      <div class="metric-label">{t('dashboard.wifi')}</div>
+      <Pill tone={rssi.tone}>{rssi.label}</Pill>
+      <div class="metric-sub mono">{wifi.rssi} dBm</div>
+      <div class="metric-sub">{wifi.ssid}</div>
     </div>
   );
 };
 
+const LinkTiles: FunctionalComponent<{ wifi: Wifi; ethernet: Ethernet; uptime?: number }> = ({ wifi, ethernet, uptime }) => (
+  <div class="tile-grid two">
+    <LinkTile wifi={wifi} ethernet={ethernet} />
+    <div class="metric-tile left">
+      <div class="metric-label">{t('dashboard.uptime')}</div>
+      <div class="metric-value small">{formatUptime(uptime)}</div>
+    </div>
+  </div>
+);
+
 // The device's address: the cable's while it has one (spec 039), else Wi-Fi's.
 const ipv4 = (status: SystemStatus | null) => (status?.ethernet?.connected ? status.ethernet.ip : status?.wifi?.ip) ?? '--';
 
-// Wired Ethernet (spec 039): while it has an address it is the device's address above.
-const EthernetRow: FunctionalComponent<{ ethernet: NonNullable<SystemStatus['ethernet']> }> = ({ ethernet }) => (
-  <Row label={t('system.ethernet')}>
-    <Pill tone={ethernet.connected ? 'pill-green' : 'pill-amber'}>
-      {ethernet.connected
-        ? t('system.linkSpeedValue', { speed: ethernet.speedMbps })
-        : ethernet.link
-          ? t('system.gettingAddress')
-          : t('system.noCable')}
-    </Pill>
-  </Row>
-);
+// Wired Ethernet without an address (no cable, or waiting for DHCP); once it
+// has one, the link tile shows it (spec 039).
+const EthernetRow: FunctionalComponent<{ ethernet: Ethernet }> = ({ ethernet }) =>
+  ethernet?.present && !ethernet.connected ? (
+    <Row label={t('system.ethernet')}>
+      <Pill tone="pill-amber">{ethernet.link ? t('system.gettingAddress') : t('system.noCable')}</Pill>
+    </Row>
+  ) : null;
 
 const LocalName: FunctionalComponent<{ wifi: Wifi }> = ({ wifi }) =>
   wifi?.mdns && wifi.hostname ? <Row label={t('glance.localName')} inventory="mdns" value={`${wifi.hostname}.local`} mono /> : null;
@@ -156,9 +174,9 @@ const FirmwareRow: FunctionalComponent<{ version?: string }> = ({ version }) => 
 
 const DeviceCard: FunctionalComponent<{ status: SystemStatus | null }> = ({ status }) => (
   <Card title={t('dashboard.deviceNetwork')} icon="wifi" tone="cyan">
-    <WifiTiles wifi={status?.wifi} uptime={status?.uptime} />
+    <LinkTiles wifi={status?.wifi} ethernet={status?.ethernet} uptime={status?.uptime} />
     <div class="device-rows">
-      {status?.ethernet?.present && <EthernetRow ethernet={status.ethernet} />}
+      <EthernetRow ethernet={status?.ethernet} />
       <Row label={t('glance.ipv4')} value={ipv4(status)} mono />
       {status?.wifi?.ipv6?.enabled && <Ipv6Rows ipv6={status.wifi.ipv6} />}
       <LocalName wifi={status?.wifi} />
