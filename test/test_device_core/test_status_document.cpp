@@ -176,6 +176,13 @@ namespace
             entry["scope"] = "global";
         }
 
+        JsonObject ethernet = doc.createNestedObject("ethernet"); // spec 039
+        for (const char *key : {"present", "link", "connected", "fullDuplex"})
+            ethernet[key] = true;
+        ethernet["speedMbps"] = 65535;
+        ethernet["ip"] = std::string("255.255.255.255");
+        ethernet["mac"] = std::string("AA:BB:CC:DD:EE:FF");
+
         JsonObject mqtt = doc.createNestedObject("mqtt");
         for (const char *key : {"enabled", "connected", "state", "lastPublish", "lastReconnectAttempt", "port"})
             mqtt[key] = 4294967295U;

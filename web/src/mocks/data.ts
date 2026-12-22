@@ -255,6 +255,7 @@ export const mockStatus: SystemStatus = {
       ],
     },
   },
+  ethernet: { present: false, link: false, connected: false, ip: '', mac: '', speedMbps: 0, fullDuplex: false },
   mqtt: {
     enabled: true,
     connected: true,

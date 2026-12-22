@@ -43,6 +43,7 @@ curl http://sqmeter.local/api/status
   "firmware": { "name": "SQMeter", "version": "0.3.0", "buildDate": "Oct  8 2026", "buildTime": "12:00:00", "variant": "standard", "layout": "l2" },
   "time": { "epoch": 1791494565, "iso": "2026-10-08T22:22:45+0100", "timezone": "GMT0BST,M3.5.0/1,M10.5.0" },
   "wifi": { "connected": true, "ssid": "MyNetwork", "ip": "192.168.1.42", "rssi": -62, "mac": "AA:BB:CC:DD:EE:FF", "connectPending": false, "apMode": false, "hostname": "sqmeter", "mdns": true, "ipv6": { "enabled": true, "addresses": [{ "address": "fe80::a00:27ff:fe4e:66a1", "scope": "link-local" }, { "address": "2a02:8010:abcd:1:a00:27ff:fe4e:66a1", "scope": "global" }] } },
+  "ethernet": { "present": true, "link": true, "connected": true, "ip": "192.168.1.43", "mac": "1A:29:04:21:3A:E5", "speedMbps": 100, "fullDuplex": true },
   "sky": { "locationSource": "manual", "nightKnown": true, "latitude": 51.4779, "longitude": -0.0015, "isNight": false, "sunAltitudeDeg": 19.4 },
   "alerts": { "armed": true, "armWithAlpaca": true, "mode": "whileConnected", "reason": "client-connected", "since": "2026-10-08T20:58:02Z", "sinceAgeMs": 412000, "recentRevision": 7 },
   "alpaca": {
@@ -76,6 +77,7 @@ The rest of the document, for diagnostics:
 | `freeHeap`, `minFreeHeap`, `maxAllocHeap`, `heapSize` | Free heap now, its lowest since the restart, the largest block that can be allocated, and the heap's size (bytes) |
 | `heapStages` | Free heap (`free`) and largest block (`largest`) at each start-up `stage` (`config loaded`, `wifi`, ... `setup complete`) |
 | `stackFree` | Stack never used (bytes) by the web server task (`asyncTcp`) and the main `loop` |
+| `ethernet` | Wired Ethernet on boards that have it (ESP32-S3-ETH): `present` (the chip answered), `link` (cable to a live port), `connected` (with an address), `ip`, `mac`, `speedMbps`, `fullDuplex`. `present` is `false` on other boards |
 | `chipModel`, `chipRevision` | The chip (`ESP32`, `ESP32-S3`) and its revision |
 | `psramSize`, `freePsram` | PSRAM size and free PSRAM (bytes); 0 on boards without PSRAM |
 | `cpuFreqMHz`, `flashSize`, `sketchSize`, `freeSketchSpace` | CPU clock, flash chip size, the running firmware's size and the space for the next one (bytes) |

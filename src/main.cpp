@@ -24,6 +24,7 @@
 #include "FirmwareMarker.h"
 #include "OledDisplay.h"
 #include "PowerManager.h"
+#include "EthernetLink.h"
 
 using namespace SQM;
 
@@ -270,6 +271,10 @@ void startWifi()
         delay(500);
         attempts++;
     }
+    // A cable that has a link gets a few seconds for its DHCP address, so
+    // time, OTA and mDNS start on it at boot.
+    for (int wait = 0; wait < 20 && EthernetLink::linkUp() && !EthernetLink::online(); ++wait)
+        delay(250);
     if (!wifiManager->isConnected() && !wifiManager->isInAPMode())
         Logger::warn("Main", "WiFi not joined yet; still trying");
     wifiManager->startMdns();
@@ -423,6 +428,8 @@ void setup()
     setupI2C();
     // After a battery sleep woken by the hourly timer: back to sleep if still empty (spec 032).
     PowerManager::bootCheck(Wire, config.battery);
+    // Before the sensors, so the cable's link negotiates while they start.
+    EthernetLink::begin(config.wifi.hostname);
     setupSensors();
     setupBattery();
     setupDisplay();

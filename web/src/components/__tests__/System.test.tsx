@@ -132,4 +132,44 @@ describe('System - battery rows (spec 032)', () => {
     expect(screen.getByText('PSRAM')).toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: 'Free PSRAM' })).toBeInTheDocument();
   });
+
+  it('shows Ethernet only on boards that have it (spec 039)', () => {
+    vi.mocked(useWebSocket<SystemStatus>).mockReturnValue({ data: mockStatus, connected: true, lastMessageAt: Date.now() });
+    const { unmount } = render(<System />);
+    expect(screen.queryByText('Ethernet')).not.toBeInTheDocument();
+    unmount();
+
+    vi.mocked(useWebSocket<SystemStatus>).mockReturnValue({
+      data: {
+        ...mockStatus,
+        ethernet: {
+          present: true,
+          link: true,
+          connected: true,
+          ip: '192.168.1.43',
+          mac: '1A:29:04:21:3A:E5',
+          speedMbps: 100,
+          fullDuplex: true,
+        },
+      },
+      connected: true,
+      lastMessageAt: Date.now(),
+    });
+    const second = render(<System />);
+    expect(screen.getByText('Ethernet')).toBeInTheDocument();
+    expect(screen.getByText('192.168.1.43')).toBeInTheDocument();
+    expect(screen.getByText('100 Mbit/s')).toBeInTheDocument();
+    second.unmount();
+
+    vi.mocked(useWebSocket<SystemStatus>).mockReturnValue({
+      data: {
+        ...mockStatus,
+        ethernet: { present: true, link: false, connected: false, ip: '', mac: '1A:29:04:21:3A:E5', speedMbps: 0, fullDuplex: false },
+      },
+      connected: true,
+      lastMessageAt: Date.now(),
+    });
+    render(<System />);
+    expect(screen.getByText('No cable')).toBeInTheDocument();
+  });
 });

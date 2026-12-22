@@ -547,6 +547,12 @@
         "status.wifi.ip",
         "status.wifi.connected",
         "status.wifi",
+        "status.ethernet",
+        "status.ethernet.present",
+        "status.ethernet.link",
+        "status.ethernet.connected",
+        "status.ethernet.ip",
+        "status.ethernet.speedMbps",
         "status.firmware.version",
         "status.firmware",
         "status.uptime"
@@ -678,6 +684,16 @@
     },
     {
       "match": "status.fsUsed",
+      "reason": "Device internals for troubleshooting",
+      "shownOn": "System"
+    },
+    {
+      "match": "status.ethernet.mac",
+      "reason": "Device internals for troubleshooting",
+      "shownOn": "System"
+    },
+    {
+      "match": "status.ethernet.fullDuplex",
       "reason": "Device internals for troubleshooting",
       "shownOn": "System"
     },

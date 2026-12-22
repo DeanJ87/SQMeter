@@ -107,6 +107,22 @@ const WifiTiles: FunctionalComponent<{ wifi: Wifi; uptime?: number }> = ({ wifi,
   );
 };
 
+// The device's address: the cable's while it has one (spec 039), else Wi-Fi's.
+const ipv4 = (status: SystemStatus | null) => (status?.ethernet?.connected ? status.ethernet.ip : status?.wifi?.ip) ?? '--';
+
+// Wired Ethernet (spec 039): while it has an address it is the device's address above.
+const EthernetRow: FunctionalComponent<{ ethernet: NonNullable<SystemStatus['ethernet']> }> = ({ ethernet }) => (
+  <Row label={t('system.ethernet')}>
+    <Pill tone={ethernet.connected ? 'pill-green' : 'pill-amber'}>
+      {ethernet.connected
+        ? t('system.linkSpeedValue', { speed: ethernet.speedMbps })
+        : ethernet.link
+          ? t('system.gettingAddress')
+          : t('system.noCable')}
+    </Pill>
+  </Row>
+);
+
 const LocalName: FunctionalComponent<{ wifi: Wifi }> = ({ wifi }) =>
   wifi?.mdns && wifi.hostname ? <Row label={t('glance.localName')} inventory="mdns" value={`${wifi.hostname}.local`} mono /> : null;
 
@@ -142,7 +158,8 @@ const DeviceCard: FunctionalComponent<{ status: SystemStatus | null }> = ({ stat
   <Card title={t('dashboard.deviceNetwork')} icon="wifi" tone="cyan">
     <WifiTiles wifi={status?.wifi} uptime={status?.uptime} />
     <div class="device-rows">
-      <Row label={t('glance.ipv4')} value={status?.wifi?.ip ?? '--'} mono />
+      {status?.ethernet?.present && <EthernetRow ethernet={status.ethernet} />}
+      <Row label={t('glance.ipv4')} value={ipv4(status)} mono />
       {status?.wifi?.ipv6?.enabled && <Ipv6Rows ipv6={status.wifi.ipv6} />}
       <LocalName wifi={status?.wifi} />
       <MqttRow mqtt={status?.mqtt} />

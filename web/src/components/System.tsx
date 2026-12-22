@@ -318,6 +318,21 @@ const WifiCard: FunctionalComponent<{ wifi: Status['wifi'] }> = ({ wifi }) => (
   </Card>
 );
 
+// Wired Ethernet (spec 039), on boards that have it.
+const EthernetCard: FunctionalComponent<{ ethernet: NonNullable<Status['ethernet']> }> = ({ ethernet }) => {
+  const state = ethernet.connected ? t('system.connected') : ethernet.link ? t('system.gettingAddress') : t('system.noCable');
+  return (
+    <Card title={t('system.ethernet')} icon="wifi" tone="cyan">
+      <div class="system-list">
+        <InfoRow label={t('system.status')} value={state} tone={ethernet.connected ? 'tone-green' : 'tone-amber'} />
+        {ethernet.connected && <InfoRow label={t('system.ipAddress')} value={ethernet.ip} tone="tone-cyan" />}
+        {ethernet.link && <InfoRow label={t('system.linkSpeed')} value={t('system.linkSpeedValue', { speed: ethernet.speedMbps })} />}
+        <InfoRow label={t('system.macAddress')} value={ethernet.mac} />
+      </div>
+    </Card>
+  );
+};
+
 const ActionsCard: FunctionalComponent<{ confirming: boolean; setConfirming: (confirming: boolean) => void }> = ({
   confirming,
   setConfirming,
@@ -374,6 +389,7 @@ const System: FunctionalComponent = () => {
       {status.ntp && <NtpCard ntp={status.ntp} />}
       {status.ntp && status.ntp.gpsEnabled && <GpsTimeCard ntp={status.ntp} />}
       {status.mqtt && <MqttCard mqtt={status.mqtt} />}
+      {status.ethernet?.present && <EthernetCard ethernet={status.ethernet} />}
       <WifiCard wifi={status.wifi} />
       <ActionsCard confirming={confirmRestart} setConfirming={setConfirmRestart} />
     </div>

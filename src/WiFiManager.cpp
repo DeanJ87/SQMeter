@@ -3,6 +3,7 @@
 #include <WiFi.h>
 #include <ESPmDNS.h>
 #include "CaptiveDns.h"
+#include "EthernetLink.h"
 #include <esp_netif.h>
 
 namespace SQM
@@ -49,14 +50,28 @@ namespace SQM
     {
         const bool connected = isConnected();
         if (connected)
+            startMdns();
+        if (WiFi.status() == WL_CONNECTED)
         {
             if (stationConnectedAt == 0)
                 stationConnectedAt = millis() | 1;
-            startMdns();
         }
         else
         {
             stationConnectedAt = 0;
+        }
+
+        // While the cable has an address the device is reachable: Wi-Fi
+        // recovery stands down (no stack resets or restarts for Wi-Fi) and an
+        // unused setup hotspot closes. It resumes if the cable goes.
+        if (EthernetLink::online())
+        {
+            if (apMode && WiFi.softAPgetStationNum() == 0 && !retryPaused)
+            {
+                Logger::info(TAG, "Ethernet connected; closing the setup hotspot");
+                stopCaptivePortal();
+            }
+            return;
         }
 
         noteRange();
@@ -131,9 +146,10 @@ namespace SQM
         }
     }
 
+    // Joined a network by Wi-Fi or Ethernet: what MQTT, time, mDNS and OTA need.
     bool WiFiManager::isConnected() const
     {
-        return WiFi.status() == WL_CONNECTED;
+        return networkOnline();
     }
 
     bool WiFiManager::isInAPMode() const
@@ -143,6 +159,8 @@ namespace SQM
 
     std::string WiFiManager::getIPAddress() const
     {
+        if (EthernetLink::online())
+            return EthernetLink::ip();
         if (apMode)
         {
             return WiFi.softAPIP().toString().c_str();
@@ -172,7 +190,7 @@ namespace SQM
 
     bool WiFiManager::connectedFromHotspotFor(uint32_t ms) const
     {
-        return apMode && stationConnectedAt != 0 && isConnected() && millis() - stationConnectedAt >= ms;
+        return apMode && stationConnectedAt != 0 && WiFi.status() == WL_CONNECTED && millis() - stationConnectedAt >= ms;
     }
 
     void WiFiManager::startMdns()
@@ -218,7 +236,7 @@ namespace SQM
             Logger::error(TAG, "Captive DNS failed to start");
         }
 
-        Logger::info(TAG, "Captive portal started at %s", getIPAddress().c_str());
+        Logger::info(TAG, "Captive portal started at %s", WiFi.softAPIP().toString().c_str());
     }
 
     void WiFiManager::stopCaptivePortal()

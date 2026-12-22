@@ -8,6 +8,7 @@
 #include "WebServer.h"
 
 #include <WiFi.h>
+#include "EthernetLink.h"
 
 #include <ESPAsyncWebServer.h>
 #include <cstdio>
@@ -208,7 +209,7 @@ namespace SQM
             changePending = false;
             onLanguageChanged(language());
         }
-        if (restoreChecked || WiFi.status() != WL_CONNECTED || (WiFi.getMode() & WIFI_AP) != 0)
+        if (restoreChecked || !networkOnline() || ((WiFi.getMode() & WIFI_AP) != 0 && !EthernetLink::online()))
             return;
         restoreChecked = true;
         const std::string code = language();

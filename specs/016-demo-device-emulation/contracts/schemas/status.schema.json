@@ -440,6 +440,43 @@
       ],
       "additionalProperties": false
     },
+    "ethernet": {
+      "type": "object",
+      "description": "Wired Ethernet (spec 039). present is false on boards without it.",
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "link": {
+          "type": "boolean"
+        },
+        "connected": {
+          "type": "boolean"
+        },
+        "ip": {
+          "type": "string"
+        },
+        "mac": {
+          "type": "string"
+        },
+        "speedMbps": {
+          "type": "number"
+        },
+        "fullDuplex": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "present",
+        "link",
+        "connected",
+        "ip",
+        "mac",
+        "speedMbps",
+        "fullDuplex"
+      ],
+      "additionalProperties": false
+    },
     "firmware": {
       "type": "object",
       "properties": {
@@ -1527,6 +1564,7 @@
     "chipRevision",
     "cpuFreqMHz",
     "diagnostics",
+    "ethernet",
     "firmware",
     "flashSize",
     "freeHeap",

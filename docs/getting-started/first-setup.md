@@ -57,7 +57,7 @@ sequenceDiagram
 
 ## Step 1 — Power On
 
-Connect the ESP32 to USB or a 5V supply (on the ETH-THT board: PoE, or 12 V into J1; never a computer on the module's USB-C while PoE is live). The ETH-THT board joins your network over WiFi too: its wired Ethernet isn't used yet. Within a few seconds it broadcasts:
+Connect the ESP32 to USB or a 5V supply (on the ETH-THT board: PoE, or 12 V into J1; never a computer on the module's USB-C while PoE is live). On the ETH-THT board you can skip WiFi: plug in a network cable and open `http://sqmeter.local` (see [Wired Ethernet](#wired-ethernet-eth-tht-board) below). Without a cable, within a few seconds it broadcasts:
 
 ```
 SSID:     SQM-Setup
@@ -154,3 +154,15 @@ esptool.py --chip esp32 --port PORT erase_flash
 (`--chip esp32s3` on the ETH-THT board's ESP32-S3-ETH.)
 
 Then re-flash from the release binaries.
+
+## Wired Ethernet (ETH-THT board)
+
+The ESP32-S3-ETH firmware uses the board's Ethernet port. There is nothing to set:
+
+- **With a cable** to a live port, the device takes an address by DHCP under its hostname (`http://sqmeter.local` with mDNS on), and that becomes its main address: alerts, MQTT, time sync, Alpaca discovery and updates use it. A PoE port powers the board through the same cable.
+- **WiFi is the fallback.** A saved network is still joined; while the cable has an address the device doesn't restart or reset WiFi to rejoin it, and the setup hotspot closes when nobody is using it. If the cable goes, WiFi recovery carries on as before.
+- **No saved network and a cable:** the setup hotspot opens at start-up and closes once the cable has an address, so set the device up over the cable.
+- **System** shows an Ethernet card (status, address, link speed, MAC), and the dashboard's Device & Network card shows the link and uses the cable's address.
+
+!!! warning "PoE and USB-C"
+    The module's USB-C 5 V and the PoE 5 V are joined on the board with nothing between them. Don't plug a computer into USB-C while PoE is live: use a data-only (power-blocking) USB adapter, or a non-PoE port for the cable while on USB.

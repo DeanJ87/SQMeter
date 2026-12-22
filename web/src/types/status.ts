@@ -197,6 +197,16 @@ export interface SystemStatus {
     // spec 015: the setting the device is running with and its current addresses
     ipv6?: { enabled: boolean; addresses: { address: string; scope: 'link-local' | 'unique-local' | 'global' }[] };
   };
+  /** Wired Ethernet (spec 039); present is false on boards without it. */
+  ethernet?: {
+    present: boolean;
+    link: boolean;
+    connected: boolean;
+    ip: string;
+    mac: string;
+    speedMbps: number;
+    fullDuplex: boolean;
+  };
   mqtt?: {
     enabled: boolean;
     connected: boolean;
