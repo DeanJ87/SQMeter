@@ -206,6 +206,24 @@
     "chipModel": {
       "type": "string"
     },
+    "board": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": ["esp32dev", "esp32s3-eth", "esp32s3-zero"]
+        },
+        "gpios": {
+          "type": "string",
+          "pattern": "^([0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*)?$"
+        },
+        "wakeGpios": {
+          "type": "string",
+          "pattern": "^([0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*)?$"
+        }
+      },
+      "required": ["id", "gpios", "wakeGpios"]
+    },
     "chipRevision": {
       "type": "number"
     },
@@ -1561,6 +1579,7 @@
     "ble",
     "bootCount",
     "chipModel",
+    "board",
     "chipRevision",
     "cpuFreqMHz",
     "diagnostics",

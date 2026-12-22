@@ -1061,6 +1061,26 @@
       "shownOn": "Alerts bell"
     },
     {
+      "match": "status.board",
+      "reason": "The board and its pins: the settings page checks pins against them",
+      "shownOn": "Settings"
+    },
+    {
+      "match": "status.board.gpios",
+      "reason": "Which pins the settings page accepts for sensors",
+      "shownOn": "Settings"
+    },
+    {
+      "match": "status.board.id",
+      "reason": "The board the firmware is built for; the settings page checks its pins",
+      "shownOn": "Settings"
+    },
+    {
+      "match": "status.board.wakeGpios",
+      "reason": "Which pins the settings page accepts for the charger power-good line",
+      "shownOn": "Settings"
+    },
+    {
       "match": "status.configRevision",
       "reason": "Change counter: tells the page when to reload the settings",
       "shownOn": "Dashboard, Settings"

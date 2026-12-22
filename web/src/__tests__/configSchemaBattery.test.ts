@@ -1,17 +1,21 @@
 import { describe, it, expect } from 'vitest';
 import { getConfigValidationErrors } from '../validation/configSchema';
 import { mockConfig } from '../mocks/data';
+import { CLASSIC_GPIOS, CLASSIC_WAKE_GPIOS } from '../validation/gpio';
+
+// The mock is a classic ESP32: check pins against that board's lists.
+const classic = { board: { gpios: CLASSIC_GPIOS, wakeGpios: CLASSIC_WAKE_GPIOS } };
 import type { BatteryConfig, Config } from '../types';
 
 // Spec 032: the battery settings, with the device's messages (D-51 for the pins).
 describe('battery settings', () => {
   const withBattery = (battery: Partial<BatteryConfig>, extra: Partial<Config> = {}) =>
-    getConfigValidationErrors({ ...mockConfig, ...extra, battery: { ...mockConfig.battery!, ...battery } });
+    getConfigValidationErrors({ ...mockConfig, ...extra, battery: { ...mockConfig.battery!, ...battery } }, classic);
 
   it('accepts the defaults and a config without a battery section', () => {
     expect(withBattery({})).toEqual({});
     const { battery: _battery, ...older } = mockConfig;
-    expect(getConfigValidationErrors(older as Config)).toEqual({});
+    expect(getConfigValidationErrors(older as Config, classic)).toEqual({});
   });
   it('keeps low > critical > shutdown', () => {
     expect(withBattery({ criticalPercent: 20 })['battery.criticalPercent']).toBe('2 to 25%, below the low level');
@@ -37,7 +41,9 @@ describe('battery settings', () => {
   });
   it('safety battery limit is 2 to 50%', () => {
     expect(
-      getConfigValidationErrors({ ...mockConfig, alpaca: { ...mockConfig.alpaca!, batteryMinPercent: 1 } })['alpaca.batteryMinPercent'],
+      getConfigValidationErrors({ ...mockConfig, alpaca: { ...mockConfig.alpaca!, batteryMinPercent: 1 } }, classic)[
+        'alpaca.batteryMinPercent'
+      ],
     ).toBe('2 to 50%');
   });
 });

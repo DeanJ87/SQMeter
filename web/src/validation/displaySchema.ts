@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { t } from '../i18n';
-import { validGPIOs } from './gpio';
+import { isValidGpio } from './gpio';
 
 // The OLED display (spec 031, contracts/config.md); the wake button's pin
 // clash is checked on the whole config below (D-45).
@@ -28,7 +28,7 @@ export const displayConfigSchema = z.object({
   buttonPin: z
     .number()
     .int()
-    .refine((pin) => pin === DISPLAY_BUTTON_UNSET || validGPIOs.includes(pin), t('validation.configSchema.wakeButtonPinIsNotAValidGpio')),
+    .refine((pin) => pin === DISPLAY_BUTTON_UNSET || isValidGpio(pin), t('validation.configSchema.wakeButtonPinIsNotAValidGpio')),
 });
 
 // D-45: while the display is on, its wake button can't share a pin with

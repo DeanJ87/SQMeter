@@ -7,6 +7,7 @@
 #include "version.h"
 #include <WiFi.h>
 #include "EthernetLink.h"
+#include "BoardProfile.h"
 #include <Update.h>
 #include <ArduinoJson.h>
 #include <LittleFS.h>
@@ -237,6 +238,12 @@ namespace SQM
             doc["cpuFreqMHz"] = ESP.getCpuFreqMHz();
             doc["chipModel"] = ESP.getChipModel(); // a string literal: stored by reference
             doc["chipRevision"] = ESP.getChipRevision();
+            // The settings page checks pins against this list, not a fixed
+            // classic-ESP32 one, so an S3 board's defaults save.
+            JsonObject board = doc.createNestedObject("board");
+            board["id"] = boardId(BUILD_BOARD);
+            board["gpios"] = pinRanges(boardProfile(BUILD_BOARD).validGpios);
+            board["wakeGpios"] = pinRanges(boardProfile(BUILD_BOARD).rtcGpios);
             // 0 on boards without PSRAM; the UI shows the row only when there is some.
             doc["psramSize"] = ESP.getPsramSize();
             doc["freePsram"] = ESP.getFreePsram();

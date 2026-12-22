@@ -2,6 +2,7 @@
 
 #include <ArduinoJson.h>
 
+#include "BoardProfile.h"
 #include "DeviceCore.h"
 
 #include <cstdio>
@@ -92,6 +93,15 @@ namespace
         return c;
     }
 
+    // The board pins as range text; the classic ESP32 has the most ranges.
+    void addBoard(JsonDocument &doc)
+    {
+        JsonObject board = doc.createNestedObject("board");
+        board["id"] = "esp32s3-zero";                             // boardId(): a literal, referenced
+        board["gpios"] = pinRanges(ESP32_DEV_PROFILE.validGpios); // the longest text: copied
+        board["wakeGpios"] = pinRanges(ESP32_DEV_PROFILE.rtcGpios);
+    }
+
     // src/WebServerStatus.cpp appendFirmware, appendRuntime, appendMemory,
     // appendPartitions, appendTime, appendWifi (with Ipv6Network::appendStatus),
     // appendMqttStatus and appendConnections. A std::string or String value is
@@ -138,6 +148,7 @@ namespace
             doc[key] = 4294967295U;
 
         doc["chipModel"] = "ESP32-S3"; // ESP.getChipModel(): a literal, referenced
+        addBoard(doc);
 
         JsonObject partitions = doc.createNestedObject("partitions");
         for (const char *key : {"runningSlot", "bootSlot", "nextSlot"})

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { t } from '../i18n';
-import { validGPIOs } from './gpio';
+import { isValidGpio } from './gpio';
 
 // The second I2C bus and the SQM-L (spec 030, D-42): both pins unset (255),
 // or two different valid GPIOs no other bus uses; the SQM-L needs them. The
@@ -22,7 +22,7 @@ const secondI2cPinsInUse = (data: SecondI2cInput, sda: number, scl: number) => {
   return used.includes(sda) || used.includes(scl);
 };
 const secondI2cIssue = (data: SecondI2cInput, sda: number, scl: number) => {
-  if (!validGPIOs.includes(sda) || !validGPIOs.includes(scl) || sda === scl) return t('validation.configSchema.secondI2cBusPinsAreInvalid');
+  if (!isValidGpio(sda) || !isValidGpio(scl) || sda === scl) return t('validation.configSchema.secondI2cBusPinsAreInvalid');
   return secondI2cPinsInUse(data, sda, scl) ? t('validation.configSchema.secondI2cBusPinsAreInUse') : null;
 };
 export const checkSecondI2c = (data: SecondI2cInput, ctx: z.RefinementCtx) => {
