@@ -209,6 +209,12 @@ describe('frontend settings validation', () => {
     }
   });
 
+  it('allows a blank network while none is saved, as the device does (wired board, spec 011 FR-009)', () => {
+    const blank = setPath(mockConfig, 'wifi.ssid', '');
+    expect(getConfigValidationErrors(blank, { savedSsid: '' })).toEqual({});
+    expect(getConfigValidationErrors(blank, { savedSsid: 'home' })['wifi.ssid']).toBe('WiFi SSID is required');
+  });
+
   it('reports one actionable error when both NTP and GPS are disabled', () => {
     const candidate = structuredClone(mockConfig);
     candidate.ntp.enabled = false;

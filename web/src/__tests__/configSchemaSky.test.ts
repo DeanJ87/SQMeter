@@ -1,17 +1,24 @@
 import { describe, it, expect } from 'vitest';
 import { getConfigValidationErrors } from '../validation/configSchema';
 import { mockConfig } from '../mocks/data';
+import { CLASSIC_GPIOS, CLASSIC_WAKE_GPIOS } from '../validation/gpio';
+
+// The mock is a classic ESP32: check pins against that board's lists.
+const classic = { board: { gpios: CLASSIC_GPIOS, wakeGpios: CLASSIC_WAKE_GPIOS } };
 import type { Config } from '../types';
 
 // Spec 030 D-42: the second I2C bus and the SQM-L, with the device's messages.
 describe('second I2C bus and SQM-L', () => {
   const withSky = (sensor: Partial<Config['sensor']>, sqmlEnabled = false, extra: Partial<Config> = {}) =>
-    getConfigValidationErrors({
-      ...mockConfig,
-      ...extra,
-      sensor: { ...mockConfig.sensor, ...sensor },
-      sky: { sqmEnabled: true, sqmlEnabled, authoritative: 'sqm', showOther: true },
-    });
+    getConfigValidationErrors(
+      {
+        ...mockConfig,
+        ...extra,
+        sensor: { ...mockConfig.sensor, ...sensor },
+        sky: { sqmEnabled: true, sqmlEnabled, authoritative: 'sqm', showOther: true },
+      },
+      classic,
+    );
 
   it('accepts both pins unset or two free pins', () => {
     expect(withSky({ i2c2SDA: 255, i2c2SCL: 255 })).toEqual({});

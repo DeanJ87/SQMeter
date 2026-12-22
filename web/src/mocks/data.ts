@@ -1,5 +1,6 @@
 import type { SensorData, SystemStatus, GithubRelease, AlpacaConfiguredDevice, AlertRecord, WiFiNetwork } from '../types';
 import { mockBatteryDiagnostics, mockBatteryPresent } from './battery';
+import { CLASSIC_GPIOS, CLASSIC_WAKE_GPIOS } from '../validation/gpio';
 
 export { mockConfig } from './config';
 
@@ -194,6 +195,7 @@ export const mockStatus: SystemStatus = {
   cpuFreqMHz: 240,
   chipModel: 'ESP32',
   chipRevision: 3,
+  board: { id: 'esp32dev', gpios: CLASSIC_GPIOS, wakeGpios: CLASSIC_WAKE_GPIOS },
   psramSize: 0,
   freePsram: 0,
   flashSize: 4194304,

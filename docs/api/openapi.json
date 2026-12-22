@@ -198,6 +198,11 @@
                   "cpuFreqMHz": 240,
                   "chipModel": "ESP32",
                   "chipRevision": 3,
+                  "board": {
+                    "id": "esp32dev",
+                    "gpios": "0-5,12-19,21-23,25-27,32-36,39",
+                    "wakeGpios": "0,2,4,12-15,25-27,32-39"
+                  },
                   "psramSize": 0,
                   "freePsram": 0,
                   "flashSize": 4194304,
@@ -6817,6 +6822,32 @@
           "chipModel": {
             "type": "string"
           },
+          "board": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "esp32dev",
+                  "esp32s3-eth",
+                  "esp32s3-zero"
+                ]
+              },
+              "gpios": {
+                "type": "string",
+                "pattern": "^([0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*)?$"
+              },
+              "wakeGpios": {
+                "type": "string",
+                "pattern": "^([0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*)?$"
+              }
+            },
+            "required": [
+              "id",
+              "gpios",
+              "wakeGpios"
+            ]
+          },
           "chipRevision": {
             "type": "number"
           },
@@ -8178,6 +8209,7 @@
           "ble",
           "bootCount",
           "chipModel",
+          "board",
           "chipRevision",
           "cpuFreqMHz",
           "diagnostics",

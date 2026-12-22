@@ -6,7 +6,7 @@ import { isIpv6Literal, ntpIpv6Text, parseHost } from '../lib/netAddress';
 import { checkDisplayButton, displayConfigSchema } from './displaySchema';
 import { checkSecondI2c } from './i2cSchema';
 import { batteryConfigSchema, batteryRuleFields, checkBatteryPins } from './batterySchema';
-import { validGPIOs } from './gpio';
+import { isValidGpio, validGpioText, withBoardPins, type BoardPins } from './gpio';
 
 export const wifiConfigSchema = z.object({
   // The device refuses a blank network while one is saved (spec 011 FR-009).
@@ -119,14 +119,14 @@ export const gpsConfigSchema = z
     rxPin: z
       .number()
       .int()
-      .refine((val) => validGPIOs.includes(val), {
-        message: t('validation.configSchema.rxPinMustBeA', { join: validGPIOs.join(', ') }),
+      .refine((val) => isValidGpio(val), {
+        error: () => t('validation.configSchema.rxPinMustBeA', { join: validGpioText() }),
       }),
     txPin: z
       .number()
       .int()
-      .refine((val) => validGPIOs.includes(val), {
-        message: t('validation.configSchema.txPinMustBeA', { join: validGPIOs.join(', ') }),
+      .refine((val) => isValidGpio(val), {
+        error: () => t('validation.configSchema.txPinMustBeA', { join: validGpioText() }),
       }),
     baudRate: z
       .number()
@@ -150,14 +150,14 @@ export const sensorConfigSchema = z
     i2cSDA: z
       .number()
       .int()
-      .refine((val) => validGPIOs.includes(val), {
-        message: t('validation.configSchema.sdaPinMustBeA', { join: validGPIOs.join(', ') }),
+      .refine((val) => isValidGpio(val), {
+        error: () => t('validation.configSchema.sdaPinMustBeA', { join: validGpioText() }),
       }),
     i2cSCL: z
       .number()
       .int()
-      .refine((val) => validGPIOs.includes(val), {
-        message: t('validation.configSchema.sclPinMustBeA', { join: validGPIOs.join(', ') }),
+      .refine((val) => isValidGpio(val), {
+        error: () => t('validation.configSchema.sclPinMustBeA', { join: validGpioText() }),
       }),
     i2cFrequency: z
       .number()
@@ -244,7 +244,7 @@ export const windConfigSchema = z.object({
   speedPin: z
     .number()
     .int()
-    .refine((pin) => validGPIOs.includes(pin), { message: t('validation.configSchema.mustBeAValidGpio') }),
+    .refine((pin) => isValidGpio(pin), { message: t('validation.configSchema.mustBeAValidGpio') }),
   directionEnabled: z.boolean(),
   kmhPerHz: z.number().gt(0).max(20),
   directionOffsetDeg: z.number().min(-360).max(360),
@@ -256,14 +256,14 @@ export const rainSensorConfigSchema = z
     rxPin: z
       .number()
       .int()
-      .refine((val) => validGPIOs.includes(val), {
-        message: t('validation.configSchema.rxPinMustBeA', { join: validGPIOs.join(', ') }),
+      .refine((val) => isValidGpio(val), {
+        error: () => t('validation.configSchema.rxPinMustBeA', { join: validGpioText() }),
       }),
     txPin: z
       .number()
       .int()
-      .refine((val) => validGPIOs.includes(val), {
-        message: t('validation.configSchema.txPinMustBeA', { join: validGPIOs.join(', ') }),
+      .refine((val) => isValidGpio(val), {
+        error: () => t('validation.configSchema.txPinMustBeA', { join: validGpioText() }),
       }),
     baudRate: z
       .number()
@@ -395,12 +395,25 @@ export const configSchema = z
 export type ConfigSchema = z.infer<typeof configSchema>;
 export type ValidationErrors = Record<string, string>;
 
-export const getConfigValidationErrors = (candidate: unknown): ValidationErrors => {
-  const result = configSchema.safeParse(candidate);
-  if (result.success) return {};
+export interface ValidationContext {
+  // The device's pins from /api/status (board); without them any pin a
+  // supported board can use passes, and the device checks on save.
+  board?: BoardPins | null;
+  // The network the device has saved. The device refuses a blank network only
+  // while one is saved (spec 011 FR-009), so a wired board with no WiFi set
+  // up can still save its other settings.
+  savedSsid?: string;
+}
 
-  return Object.fromEntries(result.error.issues.map((issue) => [issue.path.join('.') || 'config', issue.message]));
-};
+export const getConfigValidationErrors = (candidate: unknown, context: ValidationContext = {}): ValidationErrors =>
+  // Messages are built inside withBoardPins so they name this board's pins.
+  withBoardPins(context.board, () => {
+    const result = configSchema.safeParse(candidate);
+    if (result.success) return {};
+    const blankAllowed = context.savedSsid !== undefined && context.savedSsid.trim() === '';
+    const issues = result.error.issues.filter((issue) => !(blankAllowed && issue.path.join('.') === 'wifi.ssid'));
+    return Object.fromEntries(issues.map((issue) => [issue.path.join('.') || 'config', issue.message]));
+  });
 
 export const hasConfigValidationErrors = (errors: ValidationErrors): boolean => Object.keys(errors).length > 0;
 

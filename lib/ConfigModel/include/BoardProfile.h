@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <string>
 
 // The board a firmware build is for, and that board's default pins and usable
 // GPIOs. The build picks one with -DSQM_BOARD_ESP32S3_ETH or
@@ -149,6 +150,29 @@ namespace SQM
     inline constexpr BoardProfile ESP32_DEV_PROFILE = BoardDetail::esp32Dev();
     inline constexpr BoardProfile ESP32S3_ETH_PROFILE = BoardDetail::esp32S3Eth();
     inline constexpr BoardProfile ESP32S3_ZERO_PROFILE = BoardDetail::esp32S3Zero();
+
+    // The build's board name in /api/status (`board.id`), as its PlatformIO env.
+    constexpr const char *boardId(Board board)
+    {
+        return board == Board::Esp32S3Eth ? "esp32s3-eth" : board == Board::Esp32S3Zero ? "esp32s3-zero" : "esp32dev";
+    }
+
+    // A pin set as ranges, e.g. "0-8,15-18,38-48" (/api/status board.gpios).
+    inline std::string pinRanges(uint64_t pins)
+    {
+        std::string text;
+        for (int pin = 0; pin < 64; ++pin)
+        {
+            if (((pins >> pin) & 1ULL) == 0)
+                continue;
+            int last = pin;
+            while (last < 63 && ((pins >> (last + 1)) & 1ULL) != 0)
+                ++last;
+            text += (text.empty() ? "" : ",") + std::to_string(pin) + (last > pin ? "-" + std::to_string(last) : "");
+            pin = last;
+        }
+        return text;
+    }
 
     constexpr const BoardProfile &boardProfile(Board board)
     {

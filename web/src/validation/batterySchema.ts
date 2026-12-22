@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { t, type MessageKey } from '../i18n';
-import { validGPIOs } from './gpio';
+import { isValidGpio, isWakeGpio } from './gpio';
 
 // The battery (spec 032, contracts/config.md); pin clashes with the other
 // buses, the anemometer and the display button are checked on the whole
@@ -35,9 +35,6 @@ export const batteryConfigSchema = z
     path: ['shutdownPercent'],
   });
 
-// GPIOs that can wake the ESP32 from deep sleep (the device's isRtcGpio).
-const rtcGPIOs = [0, 2, 4, 12, 13, 14, 15, 25, 26, 27, 32, 33, 34, 35, 36, 37, 38, 39];
-
 interface BatteryPinInput {
   sensor: { i2cSDA: number; i2cSCL: number; i2c2SDA?: number; i2c2SCL?: number };
   gps: { enabled: boolean; rxPin: number; txPin: number };
@@ -65,7 +62,7 @@ export const batteryPinIssue = (data: BatteryPinInput): { message: string; field
   const set = fields.filter((f) => b[f] !== BATTERY_PIN_UNSET);
   for (const f of set) {
     const others = set.filter((o) => o !== f).map((o) => b[o]);
-    if (!validGPIOs.includes(b[f]) || others.includes(b[f])) return { message: t('validation.configSchema.batteryPinsInvalid'), field: f };
+    if (!isValidGpio(b[f]) || others.includes(b[f])) return { message: t('validation.configSchema.batteryPinsInvalid'), field: f };
   }
   const charger = set.filter((f) => f !== 'alertPin');
   if (charger.length !== 0 && charger.length !== 3)
@@ -76,7 +73,7 @@ export const batteryPinIssue = (data: BatteryPinInput): { message: string; field
   const used = batteryPinsInUse(data);
   const clash = set.find((f) => used.includes(b[f]));
   if (clash) return { message: t('validation.configSchema.batteryPinInUse'), field: clash };
-  if (b.pgPin !== BATTERY_PIN_UNSET && !rtcGPIOs.includes(b.pgPin))
+  if (b.pgPin !== BATTERY_PIN_UNSET && !isWakeGpio(b.pgPin))
     return { message: t('validation.configSchema.batteryPgPinCannotWake'), field: 'pgPin' };
   return null;
 };

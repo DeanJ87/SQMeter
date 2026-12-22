@@ -1,12 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import { getConfigValidationErrors } from '../validation/configSchema';
 import { mockConfig } from '../mocks/data';
+import { CLASSIC_GPIOS, CLASSIC_WAKE_GPIOS } from '../validation/gpio';
+
+// The mock is a classic ESP32: check pins against that board's lists.
+const classic = { board: { gpios: CLASSIC_GPIOS, wakeGpios: CLASSIC_WAKE_GPIOS } };
 import type { Config, DisplayConfig } from '../types';
 
 // Spec 031: the display settings, with the device's messages (D-45 for the wake button pin).
 describe('display settings', () => {
   const withDisplay = (display: Partial<DisplayConfig>, extra: Partial<Config> = {}) =>
-    getConfigValidationErrors({ ...mockConfig, ...extra, display: { ...mockConfig.display!, ...display } });
+    getConfigValidationErrors({ ...mockConfig, ...extra, display: { ...mockConfig.display!, ...display } }, classic);
 
   it('accepts the defaults and every page once', () => {
     expect(withDisplay({})).toEqual({});

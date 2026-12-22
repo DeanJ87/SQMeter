@@ -79,6 +79,7 @@ The rest of the document, for diagnostics:
 | `stackFree` | Stack never used (bytes) by the web server task (`asyncTcp`) and the main `loop` |
 | `ethernet` | Wired Ethernet on boards that have it (ESP32-S3-ETH): `present` (the chip answered), `link` (cable to a live port), `connected` (with an address), `ip`, `mac`, `speedMbps`, `fullDuplex`. `present` is `false` on other boards |
 | `chipModel`, `chipRevision` | The chip (`ESP32`, `ESP32-S3`) and its revision |
+| `board` | The board the firmware was built for: `id` (`esp32dev`, `esp32s3-eth`, `esp32s3-zero`) `gpios`, the pins that can carry a sensor, and `wakeGpios`, the pins that can wake it from deep sleep, as ranges (`0-8,15-18,38-48`); the settings page checks pins against them |
 | `psramSize`, `freePsram` | PSRAM size and free PSRAM (bytes); 0 on boards without PSRAM |
 | `cpuFreqMHz`, `flashSize`, `sketchSize`, `freeSketchSpace` | CPU clock, flash chip size, the running firmware's size and the space for the next one (bytes) |
 | `fsTotal`, `fsUsed` | The web UI filesystem (LittleFS), bytes |

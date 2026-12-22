@@ -71,6 +71,8 @@ const Settings: FunctionalComponent = () => {
   const [config, setConfig] = useState<Config | null>(null);
   const [saved, setSaved] = useState<Config | null>(null);
   const [status, setStatus] = useState<SystemStatus | null>(null);
+  // Validate as the device does: its board's pins, and a blank network only while none is saved.
+  const validationContext = { board: status?.board, savedSsid: saved?.wifi.ssid };
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
@@ -136,7 +138,7 @@ const Settings: FunctionalComponent = () => {
     setConfig((current) => {
       if (!current) return current;
       const next = toConfigPayload(changes.reduce((acc, [path, value]) => setPath(acc, path, value), current));
-      setValidationErrors(getConfigValidationErrors(next));
+      setValidationErrors(getConfigValidationErrors(next, validationContext));
       return next;
     });
   };
@@ -186,7 +188,7 @@ const Settings: FunctionalComponent = () => {
   const save = async () => {
     if (!config || !saved) return;
     const payload = toConfigPayload(config);
-    const errors = getConfigValidationErrors(payload);
+    const errors = getConfigValidationErrors(payload, validationContext);
     setValidationErrors(errors);
     if (hasConfigValidationErrors(errors)) {
       showToast({ message: getConfigValidationMessage(errors), tone: 'bad' });

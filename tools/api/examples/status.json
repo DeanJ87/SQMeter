@@ -103,6 +103,11 @@
   "cpuFreqMHz": 240,
   "chipModel": "ESP32",
   "chipRevision": 3,
+  "board": {
+    "id": "esp32dev",
+    "gpios": "0-5,12-19,21-23,25-27,32-36,39",
+    "wakeGpios": "0,2,4,12-15,25-27,32-39"
+  },
   "psramSize": 0,
   "freePsram": 0,
   "flashSize": 4194304,
