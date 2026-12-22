@@ -145,6 +145,15 @@
     "gpsTimeUTC": "2026-10-11T11:05:43.305Z",
     "gpsSatellites": 9
   },
+  "ethernet": {
+    "present": false,
+    "link": false,
+    "connected": false,
+    "ip": "",
+    "mac": "",
+    "speedMbps": 0,
+    "fullDuplex": false
+  },
   "wifi": {
     "connected": true,
     "ssid": "DarkSkyLab",

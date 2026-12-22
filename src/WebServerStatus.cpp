@@ -6,6 +6,7 @@
 #include "Logger.h"
 #include "version.h"
 #include <WiFi.h>
+#include "EthernetLink.h"
 #include <Update.h>
 #include <ArduinoJson.h>
 #include <LittleFS.h>
@@ -164,7 +165,7 @@ namespace SQM
         Deps::Facts facts;
         Core::sensorFacts(
             facts, snapshot, Core::buildReadings(snapshot, getConfigCallback(), millis(), static_cast<int64_t>(time(nullptr))));
-        facts.wifiConnected = WiFi.status() == WL_CONNECTED;
+        facts.wifiConnected = networkOnline(); // Wi-Fi or Ethernet
         facts.mqttConnected = mqttClient != nullptr && mqttClient->isConnected();
         facts.clockSet = static_cast<int64_t>(time(nullptr)) >= Core::CLOCK_VALID_EPOCH;
         facts.bluetoothBuild = BleService::available();
@@ -404,6 +405,15 @@ namespace SQM
             wifi["mdns"] = cfg.wifi.mdns;
         }
         Ipv6Network::appendStatus(wifi);
+
+        JsonObject ethernet = doc.createNestedObject("ethernet");
+        ethernet["present"] = EthernetLink::present();
+        ethernet["link"] = EthernetLink::linkUp();
+        ethernet["connected"] = EthernetLink::online();
+        ethernet["ip"] = EthernetLink::ip();
+        ethernet["mac"] = EthernetLink::mac();
+        ethernet["speedMbps"] = EthernetLink::speedMbps();
+        ethernet["fullDuplex"] = EthernetLink::fullDuplex();
     }
 
     void WebServer::appendMqttStatus(JsonDocument &doc) const

@@ -39,7 +39,7 @@ SQMeter is built around an ESP32 and a small set of I2C sensors. There are two w
 | Anemometer and wind vane (optional) | Wind speed, gust, direction | Pulse input + I²C (AS5600) | Optional — see [Wind](wind.md) |
 | Li-ion pack, charger and MAX17048 fuel gauge (travel board) | Battery power in the field | I2C `0x36` + charger STAT1/STAT2/PG | Optional — see [Travel board](#travel-board-battery) and [Battery](../user-guide/battery.md) |
 
-The ESP32 is the only component with WiFi; it is how every SQMeter joins the network today (the ETH-THT board's wired Ethernet isn't supported by the firmware yet). The core sensors talk to it over I²C; the optional GPS and RG-15 use serial (UART), and the wind sensors a pulse input (anemometer) and I²C (the AS5600 vane). The GPS module is optional — NTP can be used for time sync without it. See the [wiring overview](../getting-started/hardware.md) for the default pins.
+The ESP32 is the only component with WiFi. On the ETH-THT board (ESP32-S3-ETH) it also has wired Ethernet: plug in a cable and it takes an address by DHCP, and WiFi becomes the fallback (see [First setup](../getting-started/first-setup.md#wired-ethernet-eth-tht-board)). The core sensors talk to it over I²C; the optional GPS and RG-15 use serial (UART), and the wind sensors a pulse input (anemometer) and I²C (the AS5600 vane). The GPS module is optional — NTP can be used for time sync without it. See the [wiring overview](../getting-started/hardware.md) for the default pins.
 
 ---
 

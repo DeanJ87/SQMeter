@@ -240,6 +240,15 @@
                     "gpsTimeUTC": "2026-10-11T11:05:43.305Z",
                     "gpsSatellites": 9
                   },
+                  "ethernet": {
+                    "present": false,
+                    "link": false,
+                    "connected": false,
+                    "ip": "",
+                    "mac": "",
+                    "speedMbps": 0,
+                    "fullDuplex": false
+                  },
                   "wifi": {
                     "connected": true,
                     "ssid": "DarkSkyLab",
@@ -7042,6 +7051,43 @@
             ],
             "additionalProperties": false
           },
+          "ethernet": {
+            "type": "object",
+            "description": "Wired Ethernet (spec 039). present is false on boards without it.",
+            "properties": {
+              "present": {
+                "type": "boolean"
+              },
+              "link": {
+                "type": "boolean"
+              },
+              "connected": {
+                "type": "boolean"
+              },
+              "ip": {
+                "type": "string"
+              },
+              "mac": {
+                "type": "string"
+              },
+              "speedMbps": {
+                "type": "number"
+              },
+              "fullDuplex": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "present",
+              "link",
+              "connected",
+              "ip",
+              "mac",
+              "speedMbps",
+              "fullDuplex"
+            ],
+            "additionalProperties": false
+          },
           "firmware": {
             "type": "object",
             "properties": {
@@ -8135,6 +8181,7 @@
           "chipRevision",
           "cpuFreqMHz",
           "diagnostics",
+          "ethernet",
           "firmware",
           "flashSize",
           "freeHeap",

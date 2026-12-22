@@ -24,6 +24,7 @@
 #include "FirmwareMarker.h"
 #include "OledDisplay.h"
 #include "PowerManager.h"
+#include "EthernetLink.h"
 
 using namespace SQM;
 
@@ -270,6 +271,10 @@ void startWifi()
         delay(500);
         attempts++;
     }
+    // A cable that has a link gets a few seconds for its DHCP address, so
+    // time, OTA and mDNS start on it at boot.
+    for (int wait = 0; wait < 20 && EthernetLink::linkUp() && !EthernetLink::online(); ++wait)
+        delay(250);
     if (!wifiManager->isConnected() && !wifiManager->isInAPMode())
         Logger::warn("Main", "WiFi not joined yet; still trying");
     wifiManager->startMdns();
@@ -370,12 +375,23 @@ static void feedDisplay()
 }
 
 // Time (GPS/NTP priority), MQTT, then the web server, which needs them all.
+// NTP needs its servers set once a network is up. At boot that's usually
+// done here; a network that comes up later (a cable's DHCP lease, WiFi
+// joining late) starts it from the loop instead.
+static bool timeStarted = false;
+void startTimeOnceOnline()
+{
+    if (timeStarted || !timeManager || !wifiManager->isConnected())
+        return;
+    timeManager->begin();
+    timeStarted = true;
+}
+
 void startServices()
 {
     timeManager =
         std::make_unique<TimeManager>(config.ntp, config.gps, config.primaryTimeSource, config.secondaryTimeSource, gpsSensor.get());
-    if (wifiManager->isConnected())
-        timeManager->begin();
+    startTimeOnceOnline();
     HeapTrace::mark("ota + time");
 
     mqttClient = std::make_unique<MQTTClient>(config.mqtt);
@@ -423,6 +439,8 @@ void setup()
     setupI2C();
     // After a battery sleep woken by the hourly timer: back to sleep if still empty (spec 032).
     PowerManager::bootCheck(Wire, config.battery);
+    // Before the sensors, so the cable's link negotiates while they start.
+    EthernetLink::begin(config.wifi.hostname);
     setupSensors();
     setupBattery();
     setupDisplay();
@@ -484,6 +502,7 @@ void loop()
     // Handle time manager
     if (timeManager)
     {
+        startTimeOnceOnline();
         timeManager->handle();
     }
 
