@@ -137,6 +137,11 @@ export interface SystemStatus {
   sensorSnapshotBytes?: number;
   heapStages?: { stage: string; free: number; largest: number }[];
   cpuFreqMHz: number;
+  chipModel: string;
+  chipRevision: number;
+  /** 0 on boards without PSRAM. */
+  psramSize: number;
+  freePsram: number;
   flashSize: number;
   sketchSize: number;
   freeSketchSpace: number;

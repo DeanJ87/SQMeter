@@ -196,6 +196,10 @@
                     }
                   ],
                   "cpuFreqMHz": 240,
+                  "chipModel": "ESP32",
+                  "chipRevision": 3,
+                  "psramSize": 0,
+                  "freePsram": 0,
                   "flashSize": 4194304,
                   "sketchSize": 1529280,
                   "freeSketchSpace": 305728,
@@ -6801,6 +6805,12 @@
           "bootCount": {
             "type": "number"
           },
+          "chipModel": {
+            "type": "string"
+          },
+          "chipRevision": {
+            "type": "number"
+          },
           "cpuFreqMHz": {
             "type": "number"
           },
@@ -7071,6 +7081,9 @@
           "flashSize": {
             "type": "number"
           },
+          "freePsram": {
+            "type": "number"
+          },
           "freeHeap": {
             "type": "number"
           },
@@ -7283,6 +7296,9 @@
               "runningSlot"
             ],
             "additionalProperties": false
+          },
+          "psramSize": {
+            "type": "number"
           },
           "resetReason": {
             "type": "number"
@@ -8115,11 +8131,14 @@
           "alpaca",
           "ble",
           "bootCount",
+          "chipModel",
+          "chipRevision",
           "cpuFreqMHz",
           "diagnostics",
           "firmware",
           "flashSize",
           "freeHeap",
+          "freePsram",
           "freeSketchSpace",
           "fsTotal",
           "fsUsed",
@@ -8130,6 +8149,7 @@
           "mqtt",
           "ntp",
           "partitions",
+          "psramSize",
           "resetReason",
           "sensorSnapshotBytes",
           "sensors",

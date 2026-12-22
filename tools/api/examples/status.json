@@ -101,6 +101,10 @@
     }
   ],
   "cpuFreqMHz": 240,
+  "chipModel": "ESP32",
+  "chipRevision": 3,
+  "psramSize": 0,
+  "freePsram": 0,
   "flashSize": 4194304,
   "sketchSize": 1529280,
   "freeSketchSpace": 305728,

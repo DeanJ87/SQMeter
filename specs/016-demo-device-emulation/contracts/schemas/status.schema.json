@@ -203,6 +203,12 @@
     "bootCount": {
       "type": "number"
     },
+    "chipModel": {
+      "type": "string"
+    },
+    "chipRevision": {
+      "type": "number"
+    },
     "cpuFreqMHz": {
       "type": "number"
     },
@@ -473,6 +479,9 @@
     "flashSize": {
       "type": "number"
     },
+    "freePsram": {
+      "type": "number"
+    },
     "freeHeap": {
       "type": "number"
     },
@@ -685,6 +694,9 @@
         "runningSlot"
       ],
       "additionalProperties": false
+    },
+    "psramSize": {
+      "type": "number"
     },
     "resetReason": {
       "type": "number"
@@ -1511,11 +1523,14 @@
     "alpaca",
     "ble",
     "bootCount",
+    "chipModel",
+    "chipRevision",
     "cpuFreqMHz",
     "diagnostics",
     "firmware",
     "flashSize",
     "freeHeap",
+    "freePsram",
     "freeSketchSpace",
     "fsTotal",
     "fsUsed",
@@ -1526,6 +1541,7 @@
     "mqtt",
     "ntp",
     "partitions",
+    "psramSize",
     "resetReason",
     "sensorSnapshotBytes",
     "sensors",

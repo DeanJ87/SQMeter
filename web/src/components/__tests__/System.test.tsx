@@ -115,4 +115,21 @@ describe('System - battery rows (spec 032)', () => {
     show({ battery: { present: false } });
     expect(screen.queryByText('Battery gauge')).not.toBeInTheDocument();
   });
+  it('shows the chip, and PSRAM only on boards that have it', () => {
+    vi.mocked(useWebSocket<SystemStatus>).mockReturnValue({ data: mockStatus, connected: true, lastMessageAt: Date.now() });
+    const { unmount } = render(<System />);
+    expect(screen.getByText('ESP32 rev 3')).toBeInTheDocument();
+    expect(screen.queryByText('PSRAM')).not.toBeInTheDocument();
+    unmount();
+
+    vi.mocked(useWebSocket<SystemStatus>).mockReturnValue({
+      data: { ...mockStatus, chipModel: 'ESP32-S3', chipRevision: 2, psramSize: 8388608, freePsram: 8257524 },
+      connected: true,
+      lastMessageAt: Date.now(),
+    });
+    render(<System />);
+    expect(screen.getByText('ESP32-S3 rev 2')).toBeInTheDocument();
+    expect(screen.getByText('PSRAM')).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'Free PSRAM' })).toBeInTheDocument();
+  });
 });

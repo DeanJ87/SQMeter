@@ -125,6 +125,9 @@ namespace
               "maxAllocHeap",
               "heapSize",
               "cpuFreqMHz",
+              "chipRevision",
+              "psramSize",
+              "freePsram",
               "flashSize",
               "sketchSize",
               "freeSketchSpace",
@@ -133,6 +136,8 @@ namespace
               "fsTotal",
               "fsUsed"})
             doc[key] = 4294967295U;
+
+        doc["chipModel"] = "ESP32-S3"; // ESP.getChipModel(): a literal, referenced
 
         JsonObject partitions = doc.createNestedObject("partitions");
         for (const char *key : {"runningSlot", "bootSlot", "nextSlot"})

@@ -682,6 +682,26 @@
       "shownOn": "System"
     },
     {
+      "match": "status.chipModel",
+      "reason": "Device internals for troubleshooting",
+      "shownOn": "System"
+    },
+    {
+      "match": "status.chipRevision",
+      "reason": "Device internals for troubleshooting",
+      "shownOn": "System"
+    },
+    {
+      "match": "status.psramSize",
+      "reason": "Device internals for troubleshooting",
+      "shownOn": "System"
+    },
+    {
+      "match": "status.freePsram",
+      "reason": "Device internals for troubleshooting",
+      "shownOn": "System"
+    },
+    {
       "match": "status.cpuFreqMHz",
       "reason": "Device internals for troubleshooting",
       "shownOn": "System"

@@ -98,15 +98,28 @@ const RuntimeCard: FunctionalComponent<{ status: Status }> = ({ status }) => {
   const heapUsedPercent = usedPercent(status.heapSize - status.freeHeap, status.heapSize);
   const flashUsedPercent = usedPercent(status.sketchSize, status.flashSize);
   const fsUsedPercent = usedPercent(status.fsUsed, status.fsTotal);
+  const psramUsedPercent = usedPercent(status.psramSize - status.freePsram, status.psramSize);
   return (
     <Card title={t('system.runtimeStatus')} icon="cpu" tone="violet">
       <div class="system-row-grid">
         <InfoRow label={t('system.uptime')} value={formatUptime(status.uptime)} />
+        {status.chipModel && (
+          <InfoRow
+            label={t('system.chip')}
+            value={t('system.chipRevision', { chipModel: status.chipModel, chipRevision: status.chipRevision })}
+          />
+        )}
         <InfoRow label={t('system.cpuFrequency')} value={t('system.cpufreqmhzMhz', { cpuFreqMHz: status.cpuFreqMHz })} />
         <div class="system-metric">
           <InfoRow label={t('system.freeHeap')} value={`${formatBytes(status.freeHeap)} / ${formatBytes(status.heapSize)}`} />
           <ProgressMeter value={100 - heapUsedPercent} label={t('system.freeHeap2')} />
         </div>
+        {status.psramSize > 0 && (
+          <div class="system-metric">
+            <InfoRow label={t('system.psram')} value={`${formatBytes(status.freePsram)} / ${formatBytes(status.psramSize)}`} />
+            <ProgressMeter value={100 - psramUsedPercent} label={t('system.psramFree')} />
+          </div>
+        )}
         <div class="system-metric">
           <InfoRow label={t('system.flash')} value={`${formatBytes(status.sketchSize)} / ${formatBytes(status.flashSize)}`} />
           <ProgressMeter value={flashUsedPercent} label={t('system.flashUsed')} />
