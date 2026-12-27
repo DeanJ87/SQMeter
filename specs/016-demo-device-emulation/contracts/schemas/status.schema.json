@@ -220,9 +220,21 @@
         "wakeGpios": {
           "type": "string",
           "pattern": "^([0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*)?$"
+        },
+        "statusLed": {
+          "type": "string",
+          "enum": ["none", "off", "healthy", "sensorOffline", "fault"]
+        },
+        "i2c": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{1,2}(,[0-9a-f]{1,2})*)?$"
+        },
+        "i2c2": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{1,2}(,[0-9a-f]{1,2})*)?$"
         }
       },
-      "required": ["id", "gpios", "wakeGpios"]
+      "required": ["id", "gpios", "wakeGpios", "statusLed", "i2c", "i2c2"]
     },
     "chipRevision": {
       "type": "number"

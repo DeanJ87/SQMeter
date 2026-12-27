@@ -195,7 +195,7 @@ export const mockStatus: SystemStatus = {
   cpuFreqMHz: 240,
   chipModel: 'ESP32',
   chipRevision: 3,
-  board: { id: 'esp32dev', gpios: CLASSIC_GPIOS, wakeGpios: CLASSIC_WAKE_GPIOS },
+  board: { id: 'esp32dev', gpios: CLASSIC_GPIOS, wakeGpios: CLASSIC_WAKE_GPIOS, statusLed: 'none', i2c: '29,5a,76', i2c2: '' },
   psramSize: 0,
   freePsram: 0,
   flashSize: 4194304,

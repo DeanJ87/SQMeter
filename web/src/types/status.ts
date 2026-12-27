@@ -140,7 +140,14 @@ export interface SystemStatus {
   chipModel: string;
   chipRevision: number;
   /** The board the firmware is built for, and its sensor and wake pins as ranges ("0-8,15-18,38-48"). */
-  board?: { id: 'esp32dev' | 'esp32s3-eth' | 'esp32s3-zero'; gpios: string; wakeGpios: string };
+  board?: {
+    id: 'esp32dev' | 'esp32s3-eth' | 'esp32s3-zero';
+    gpios: string;
+    wakeGpios: string;
+    statusLed?: 'none' | 'off' | 'healthy' | 'sensorOffline' | 'fault';
+    i2c?: string;
+    i2c2?: string;
+  };
   /** 0 on boards without PSRAM. */
   psramSize: number;
   freePsram: number;
