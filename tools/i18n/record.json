@@ -1645,7 +1645,7 @@
     "validation.configSchema.sqmLNeedsTheSecondI2cBusPins": "acbd873725",
     "validation.configSchema.sqmOffsetIsTooHigh": "4c234cb544",
     "validation.configSchema.sqmOffsetIsTooLow": "a31c4fc8ed",
-    "validation.configSchema.statusLedBrightnessRange": "24b20b047c",
+    "validation.configSchema.statusLedBrightnessRange": "efb63aea1d",
     "validation.configSchema.syncIntervalCanBeAt": "a688e3732d",
     "validation.configSchema.syncIntervalMustBeAt": "4da123fbc2",
     "validation.configSchema.theAppTokenIsThe": "537fae7a30",
@@ -1681,7 +1681,9 @@
     "wifiSetup.theDeviceRefusedTheRequest": "5e3dbfd8bf",
     "wifiSetup.theSqmSetupHotspotTurns": "c7e3329d7e",
     "wifiSetup.wifiNetworks": "1e77b83a21",
-    "wifiSetup.wifiSetup": "67a10ecac8"
+    "wifiSetup.wifiSetup": "67a10ecac8",
+    "settings.statusLed.starting": "c42e7a7974",
+    "validation.configSchema.statusLedModeValues": "9b934e5312"
   },
   "languages": {
     "ar": {},

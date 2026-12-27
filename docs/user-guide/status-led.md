@@ -5,6 +5,7 @@ SQMeter is doing:
 
 | Colour | Meaning |
 |---|---|
+| Blue | Starting up: shown from power-on until the first sensor check, a few seconds later |
 | Green, slow pulse | Healthy: every sensor is reading |
 | Amber | A sensor is offline (not found, not answering or out of date) |
 | Red | Unsafe for the weather (rain, cloud, wind, humidity or dew point), or the last restart was a power loss (shown for 5 minutes after start-up) |
@@ -29,7 +30,7 @@ The card only appears on boards with the LED. If a sensor is set on GPIO38, the 
 
 ## Over the API
 
-- `GET /api/status` → `board.statusLed`: what the LED shows now (`off`, `healthy`, `sensorOffline`,
+- `GET /api/status` → `board.statusLed`: what the LED shows now (`off`, `starting`, `healthy`, `sensorOffline`,
   `fault`, or `none` on boards without one).
 - `POST /api/led/test` plays the test sequence ([REST API](../api/rest.md#post-apiledtest)).
 - The settings are the `statusLed` section ([Configuration](configuration.md#status-led)).

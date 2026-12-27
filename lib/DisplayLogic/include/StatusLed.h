@@ -6,7 +6,8 @@
 // It sits on the SQM mast, so any light it gives can leak into the sky
 // reading: in Auto it is only lit for a few minutes after boot and in
 // daylight, and it is dim by default.
-// Colours: green slow pulse = healthy, amber = a sensor offline,
+// Colours: blue = starting (until the first sensor check), green slow
+// pulse = healthy, amber = a sensor offline,
 // red = unsafe for the weather (rain, cloud, wind, humidity, dew point) or a
 // power-loss restart.
 
@@ -42,6 +43,7 @@ namespace SQM
         enum class Code : uint8_t
         {
             Off,
+            Starting, // booted, first sensor check not done yet
             Healthy,
             SensorOffline,
             Fault,
@@ -51,6 +53,7 @@ namespace SQM
         {
             Settings settings;
             uint32_t uptimeMs = 0;
+            bool ready = false; // the first sensor check has run since boot
             bool nightKnown = false;
             bool isNight = false;
             bool sensorsOk = false;
@@ -69,7 +72,7 @@ namespace SQM
         // at night or when it can't tell (no location set).
         bool visible(const Inputs &in);
         Code code(const Inputs &in);
-        const char *codeName(Code code); // "off", "healthy", "sensorOffline", "fault"
+        const char *codeName(Code code); // "off", "starting", "healthy", "sensorOffline", "fault"
         // The top channel level for a brightness in % (never 0 for 1 %).
         uint8_t level(uint8_t brightnessPercent);
         Rgb colour(Code code, uint32_t nowMs, uint8_t brightnessPercent);

@@ -1709,8 +1709,10 @@
   "settings.statusLed.sensorOffline": "Turuncu",
   "settings.statusLed.fault": "Kırmızı",
   "settings.statusLed.dark": "Karanlık",
-  "validation.configSchema.statusLedBrightnessRange": "Parlaklık %1 ile %100 arasında olmalı",
+  "validation.configSchema.statusLedBrightnessRange": "Durum LED’i: parlaklık %1 ile %100 arasında olmalı",
   "device.api.thisBoardHasNoStatusLed": "Bu kartta durum LED’i yok",
   "device.settings.statusLedBrightnessMustBe1": "Durum LED’i: parlaklık %1 ile %100 arasında olmalı",
-  "device.settings.statusLedModeMustBeAuto": "Durum LED’i: mod auto, on veya off olmalı"
+  "device.settings.statusLedModeMustBeAuto": "Durum LED’i: mod auto, on veya off olmalı",
+  "settings.statusLed.starting": "Mavi",
+  "validation.configSchema.statusLedModeValues": "Durum LED’i: mod auto, on veya off olmalı"
 }

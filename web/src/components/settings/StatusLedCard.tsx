@@ -9,9 +9,10 @@ import { t } from '../../i18n';
 
 // Settings -> Device -> Status LED: the ETH-THT carrier's WS2812 (spec 040).
 
-type Shown = 'off' | 'healthy' | 'sensorOffline' | 'fault';
+type Shown = 'off' | 'starting' | 'healthy' | 'sensorOffline' | 'fault';
 
 const SHOWN: Record<Shown, { tone: 'ok' | 'warn' | 'bad' | 'off'; label: () => string }> = {
+  starting: { tone: 'off', label: () => t('settings.statusLed.starting') },
   healthy: { tone: 'ok', label: () => t('settings.statusLed.healthy') },
   sensorOffline: { tone: 'warn', label: () => t('settings.statusLed.sensorOffline') },
   fault: { tone: 'bad', label: () => t('settings.statusLed.fault') },

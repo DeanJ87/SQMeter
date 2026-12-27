@@ -4,7 +4,7 @@ import { isValidGpio } from './gpio';
 
 // The status LED (specs/040).
 export const statusLedConfigSchema = z.object({
-  mode: z.enum(['auto', 'on', 'off']),
+  mode: z.enum(['auto', 'on', 'off'], { error: () => t('validation.configSchema.statusLedModeValues') }),
   brightness: z
     .number()
     .int()

@@ -1709,8 +1709,10 @@
   "settings.statusLed.sensorOffline": "Ambre",
   "settings.statusLed.fault": "Rouge",
   "settings.statusLed.dark": "Éteinte",
-  "validation.configSchema.statusLedBrightnessRange": "La luminosité doit être de 1 à 100 %",
+  "validation.configSchema.statusLedBrightnessRange": "LED d’état : la luminosité doit être de 1 à 100 %",
   "device.api.thisBoardHasNoStatusLed": "Cette carte n’a pas de LED d’état",
   "device.settings.statusLedBrightnessMustBe1": "LED d’état : la luminosité doit être de 1 à 100 %",
-  "device.settings.statusLedModeMustBeAuto": "LED d’état : le mode doit être auto, on ou off"
+  "device.settings.statusLedModeMustBeAuto": "LED d’état : le mode doit être auto, on ou off",
+  "settings.statusLed.starting": "Bleu",
+  "validation.configSchema.statusLedModeValues": "LED d’état : le mode doit être auto, on ou off"
 }

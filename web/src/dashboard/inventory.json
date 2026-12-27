@@ -1457,6 +1457,10 @@
       "reason": "Doesn't affect safety or alerts; shown on its Settings row"
     },
     {
+      "match": "deps.D-54",
+      "reason": "A save the device refuses; shown inline on the status LED fields in Settings"
+    },
+    {
       "match": "deps.D-45",
       "reason": "A save the device refuses; shown inline on the wake button pin field in Settings"
     },

@@ -1699,8 +1699,10 @@
   "settings.statusLed.sensorOffline": "주황",
   "settings.statusLed.fault": "빨강",
   "settings.statusLed.dark": "꺼짐",
-  "validation.configSchema.statusLedBrightnessRange": "밝기는 1~100%여야 합니다",
+  "validation.configSchema.statusLedBrightnessRange": "상태 LED: 밝기는 1~100%여야 합니다",
   "device.api.thisBoardHasNoStatusLed": "이 보드에는 상태 LED가 없습니다",
   "device.settings.statusLedBrightnessMustBe1": "상태 LED: 밝기는 1~100%여야 합니다",
-  "device.settings.statusLedModeMustBeAuto": "상태 LED: 모드는 auto, on 또는 off여야 합니다"
+  "device.settings.statusLedModeMustBeAuto": "상태 LED: 모드는 auto, on 또는 off여야 합니다",
+  "settings.statusLed.starting": "파랑",
+  "validation.configSchema.statusLedModeValues": "상태 LED: 모드는 auto, on 또는 off여야 합니다"
 }

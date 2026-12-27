@@ -1699,8 +1699,10 @@
   "settings.statusLed.sensorOffline": "Kuning",
   "settings.statusLed.fault": "Merah",
   "settings.statusLed.dark": "Gelap",
-  "validation.configSchema.statusLedBrightnessRange": "Kecerahan harus 1 hingga 100%",
+  "validation.configSchema.statusLedBrightnessRange": "LED status: kecerahan harus 1 hingga 100%",
   "device.api.thisBoardHasNoStatusLed": "Papan ini tidak memiliki LED status",
   "device.settings.statusLedBrightnessMustBe1": "LED status: kecerahan harus 1 hingga 100%",
-  "device.settings.statusLedModeMustBeAuto": "LED status: mode harus auto, on, atau off"
+  "device.settings.statusLedModeMustBeAuto": "LED status: mode harus auto, on, atau off",
+  "settings.statusLed.starting": "Biru",
+  "validation.configSchema.statusLedModeValues": "LED status: mode harus auto, on, atau off"
 }

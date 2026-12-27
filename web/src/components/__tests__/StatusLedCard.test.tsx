@@ -5,7 +5,7 @@ import Settings from '../Settings';
 import { mockStatus } from '../../mocks/data';
 import { server } from '../../test/mswServer';
 
-// Settings -> Device -> Status LED (specs/040).
+// Settings -> Device -> Status LED (specs/040); D-54 (brightness range).
 
 const withLed = (statusLed: string) =>
   server.use(http.get('/api/status', () => HttpResponse.json({ ...mockStatus, board: { ...mockStatus.board, statusLed } })));

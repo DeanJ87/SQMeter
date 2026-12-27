@@ -15,6 +15,7 @@ namespace
         in.nightKnown = true;
         in.isNight = false;
         in.sensorsOk = true;
+        in.ready = true;
         return in;
     }
 } // namespace
@@ -123,8 +124,22 @@ void test_led_test_sequence(void)
     TEST_ASSERT_FALSE(testColour(TEST_STEP_MS * 5, 100, c));
 }
 
+void test_led_starting_until_first_check(void)
+{
+    Inputs in = healthyDay();
+    in.uptimeMs = 500;
+    in.ready = false;
+    in.sensorsOk = false;
+    TEST_ASSERT_TRUE(code(in) == Code::Starting); // blue, never a false amber
+    const Rgb c = colour(Code::Starting, 0, 12);
+    TEST_ASSERT_TRUE(c.r == 0 && c.g == 0 && c.b == level(12));
+    in.settings.mode = Mode::Off;
+    TEST_ASSERT_TRUE(code(in) == Code::Off);
+}
+
 void test_led_code_names(void)
 {
+    TEST_ASSERT_EQUAL_STRING("starting", codeName(Code::Starting));
     TEST_ASSERT_EQUAL_STRING("off", codeName(Code::Off));
     TEST_ASSERT_EQUAL_STRING("healthy", codeName(Code::Healthy));
     TEST_ASSERT_EQUAL_STRING("sensorOffline", codeName(Code::SensorOffline));
@@ -134,6 +149,7 @@ void test_led_code_names(void)
 void run_status_led_tests(void)
 {
     RUN_TEST(test_led_code_names);
+    RUN_TEST(test_led_starting_until_first_check);
     RUN_TEST(test_led_lit_after_boot_even_at_night);
     RUN_TEST(test_led_off_when_night_unknown);
     RUN_TEST(test_led_modes);

@@ -1680,5 +1680,7 @@
   "wifiSetup.theDeviceRefusedTheRequest": "WiFi setup page (first setup from the device's hotspot).",
   "wifiSetup.theSqmSetupHotspotTurns": "WiFi setup page (first setup from the device's hotspot): a sentence in a note. SQM = sky quality in mag/arcsec² - keep 'SQM'.",
   "wifiSetup.wifiNetworks": "WiFi setup page (first setup from the device's hotspot): a field or control label; max 21 chars.",
-  "wifiSetup.wifiSetup": "WiFi setup page (first setup from the device's hotspot): a heading; max 16 chars."
+  "wifiSetup.wifiSetup": "WiFi setup page (first setup from the device's hotspot): a heading; max 16 chars.",
+  "settings.statusLed.starting": "Settings > Status LED: badge naming the colour the LED shows now (the board is starting up). Colour name only.",
+  "validation.configSchema.statusLedModeValues": "Settings: validation error for the status LED mode (only shown for an invalid saved value). Keep auto, on, off as they are."
 }

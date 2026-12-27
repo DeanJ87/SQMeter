@@ -54,6 +54,8 @@ namespace SQM
         {
             if (!visible(in))
                 return Code::Off;
+            if (!in.ready)
+                return Code::Starting;
             if (in.unsafeWeather || (in.powerLossBoot && in.uptimeMs < BOOT_SHOW_MS))
                 return Code::Fault;
             if (!in.sensorsOk)
@@ -65,6 +67,8 @@ namespace SQM
         {
             switch (code)
             {
+            case Code::Starting:
+                return "starting";
             case Code::Healthy:
                 return "healthy";
             case Code::SensorOffline:
@@ -91,6 +95,8 @@ namespace SQM
             {
             case Code::Fault:
                 return {top, 0, 0};
+            case Code::Starting:
+                return {0, 0, top};
             case Code::SensorOffline:
                 return {top, static_cast<uint8_t>(top / 3), 0};
             case Code::Healthy:

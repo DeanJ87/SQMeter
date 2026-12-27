@@ -12,6 +12,7 @@ The ETH-THT board carries an addressable RGB status LED (WS2812B on GPIO38, SQMe
 
 ### User Story 1 - See the board's health (P1)
 
+1. **Given** any ETH-THT board, **When** it powers on, **Then** the LED shows blue from the start of boot until the first sensor check (a few seconds), never a false amber.
 1. **Given** an ETH-THT board with every sensor reading, **When** it starts, **Then** the LED pulses green for 5 minutes, then stays dark at night and pulses green in daylight.
 2. **Given** a sensor that is missing, **Then** the LED shows amber while lit; missing data never shows red.
 3. **Given** rain, cloud, wind, humidity or dew point making it unsafe, **Then** the LED shows red while lit; a bright daytime sky alone does not.
@@ -33,7 +34,7 @@ The ETH-THT board carries an addressable RGB status LED (WS2812B on GPIO38, SQMe
 ## Requirements
 
 - **FR-001**: Settings `statusLed.mode` (`auto`, `on`, `off`; default `auto`) and `statusLed.brightness` (1-100 %, default 12). Older settings without the section load the defaults; an unknown mode is refused.
-- **FR-002**: `/api/status` `board.statusLed` reports what the LED shows (`none`, `off`, `healthy`, `sensorOffline`, `fault`); `board.i2c` and `board.i2c2` list the hex addresses found on each I2C bus at boot.
+- **FR-002**: `/api/status` `board.statusLed` reports what the LED shows (`none`, `off`, `starting`, `healthy`, `sensorOffline`, `fault`); `board.i2c` and `board.i2c2` list the hex addresses found on each I2C bus at boot.
 - **FR-003**: `POST /api/led/test` (auth when enabled) plays the test sequence from the loop task.
 - **FR-004**: The LED stays off if a sensor is set on its pin; the LED is driven low with an all-off frame at boot.
 

@@ -1676,7 +1676,7 @@
   "validation.configSchema.sqmLNeedsTheSecondI2cBusPins": "SQM-L needs the second I2C bus pins",
   "validation.configSchema.sqmOffsetIsTooHigh": "SQM offset is too high",
   "validation.configSchema.sqmOffsetIsTooLow": "SQM offset is too low",
-  "validation.configSchema.statusLedBrightnessRange": "Brightness must be 1 to 100%",
+  "validation.configSchema.statusLedBrightnessRange": "Status LED: brightness must be 1 to 100%",
   "validation.configSchema.syncIntervalCanBeAt": "Sync interval can be at most 24 hours",
   "validation.configSchema.syncIntervalMustBeAt": "Sync interval must be at least 10 minutes",
   "validation.configSchema.theAppTokenIsThe": "The app token is the 30-character API token of your Pushover application",
@@ -1712,5 +1712,7 @@
   "wifiSetup.theDeviceRefusedTheRequest": "The device refused the request",
   "wifiSetup.theSqmSetupHotspotTurns": "The SQM-Setup hotspot turns off after the restart.",
   "wifiSetup.wifiNetworks": "WiFi networks",
-  "wifiSetup.wifiSetup": "WiFi setup"
+  "wifiSetup.wifiSetup": "WiFi setup",
+  "settings.statusLed.starting": "Blue",
+  "validation.configSchema.statusLedModeValues": "Status LED: mode must be auto, on or off"
 }

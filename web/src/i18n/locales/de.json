@@ -1709,8 +1709,10 @@
   "settings.statusLed.sensorOffline": "Gelb",
   "settings.statusLed.fault": "Rot",
   "settings.statusLed.dark": "Dunkel",
-  "validation.configSchema.statusLedBrightnessRange": "Helligkeit muss 1 bis 100 % sein",
+  "validation.configSchema.statusLedBrightnessRange": "Status-LED: Helligkeit muss 1 bis 100 % sein",
   "device.api.thisBoardHasNoStatusLed": "Diese Platine hat keine Status-LED",
   "device.settings.statusLedBrightnessMustBe1": "Status-LED: Helligkeit muss 1 bis 100 % sein",
-  "device.settings.statusLedModeMustBeAuto": "Status-LED: Modus muss auto, on oder off sein"
+  "device.settings.statusLedModeMustBeAuto": "Status-LED: Modus muss auto, on oder off sein",
+  "settings.statusLed.starting": "Blau",
+  "validation.configSchema.statusLedModeValues": "Status-LED: Modus muss auto, on oder off sein"
 }

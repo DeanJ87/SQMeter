@@ -4,7 +4,7 @@
 
 #include "Config.h"
 
-// The status LED's settings (specs/040).
+// The status LED's settings (specs/040); D-54 (mode and brightness ranges).
 
 using namespace SQM;
 

@@ -1747,8 +1747,10 @@
   "settings.statusLed.sensorOffline": "كهرماني",
   "settings.statusLed.fault": "أحمر",
   "settings.statusLed.dark": "مطفأ",
-  "validation.configSchema.statusLedBrightnessRange": "يجب أن يكون السطوع من 1 إلى 100%",
+  "validation.configSchema.statusLedBrightnessRange": "مؤشر الحالة الضوئي: يجب أن يكون السطوع من 1 إلى 100%",
   "device.api.thisBoardHasNoStatusLed": "لا يحتوي هذا اللوح على مؤشر حالة ضوئي",
   "device.settings.statusLedBrightnessMustBe1": "مؤشر الحالة الضوئي: يجب أن يكون السطوع من 1 إلى 100%",
-  "device.settings.statusLedModeMustBeAuto": "مؤشر الحالة الضوئي: يجب أن يكون الوضع auto أو on أو off"
+  "device.settings.statusLedModeMustBeAuto": "مؤشر الحالة الضوئي: يجب أن يكون الوضع auto أو on أو off",
+  "settings.statusLed.starting": "أزرق",
+  "validation.configSchema.statusLedModeValues": "مؤشر الحالة الضوئي: يجب أن يكون الوضع auto أو on أو off"
 }

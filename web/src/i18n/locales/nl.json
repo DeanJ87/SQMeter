@@ -1709,8 +1709,10 @@
   "settings.statusLed.sensorOffline": "Oranje",
   "settings.statusLed.fault": "Rood",
   "settings.statusLed.dark": "Donker",
-  "validation.configSchema.statusLedBrightnessRange": "Helderheid moet 1 tot 100% zijn",
+  "validation.configSchema.statusLedBrightnessRange": "Status-led: helderheid moet 1 tot 100% zijn",
   "device.api.thisBoardHasNoStatusLed": "Dit bord heeft geen status-led",
   "device.settings.statusLedBrightnessMustBe1": "Status-led: helderheid moet 1 tot 100% zijn",
-  "device.settings.statusLedModeMustBeAuto": "Status-led: modus moet auto, on of off zijn"
+  "device.settings.statusLedModeMustBeAuto": "Status-led: modus moet auto, on of off zijn",
+  "settings.statusLed.starting": "Blauw",
+  "validation.configSchema.statusLedModeValues": "Status-led: modus moet auto, on of off zijn"
 }

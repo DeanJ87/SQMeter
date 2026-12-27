@@ -1,6 +1,7 @@
 #include "StatusLedDriver.h"
 
 #include <Arduino.h>
+#include <esp_system.h>
 
 #include "BoardProfile.h"
 #include "Logger.h"
@@ -33,15 +34,22 @@ namespace SQM
         return pin;
     }
 
-    void StatusLedDriver::begin(uint8_t ledPin)
+    void StatusLedDriver::begin(uint8_t ledPin, const StatusLed::Settings &settings)
     {
         if (ledPin == NONE_PIN)
             return;
         pin = ledPin;
+        health.powerLossBoot = esp_reset_reason() == ESP_RST_BROWNOUT;
         // The DIN pull-down holds the LED dark until now; send an all-off frame.
         pinMode(pin, OUTPUT);
         digitalWrite(pin, LOW);
         rgbLedWrite(pin, 0, 0, 0);
+        if (settings.mode != StatusLed::Mode::Off)
+        {
+            code = StatusLed::Code::Starting;
+            shown = StatusLed::colour(code, 0, settings.brightness);
+            rgbLedWrite(pin, shown.r, shown.g, shown.b);
+        }
         Logger::info("StatusLed", "Status LED on GPIO%u", pin);
     }
 
@@ -55,8 +63,21 @@ namespace SQM
         Logger::info("StatusLed", "Test sequence");
     }
 
-    void StatusLedDriver::tick(uint32_t nowMs, const StatusLed::Inputs &in)
+    void StatusLedDriver::refresh(const StatusLed::Inputs &fresh)
     {
+        const bool powerLossBoot = health.powerLossBoot;
+        health = fresh;
+        health.powerLossBoot = powerLossBoot;
+        health.ready = true;
+    }
+
+    void StatusLedDriver::tick(uint32_t nowMs, const StatusLed::Settings &settings, bool testRequested)
+    {
+        if (testRequested)
+            startTest(nowMs);
+        health.uptimeMs = nowMs;
+        health.settings = settings;
+        const StatusLed::Inputs &in = health;
         if (!active() || nowMs - lastFrameMs < FRAME_MS)
             return;
         lastFrameMs = nowMs;

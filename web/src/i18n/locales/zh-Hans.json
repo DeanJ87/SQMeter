@@ -1699,8 +1699,10 @@
   "settings.statusLed.sensorOffline": "琥珀色",
   "settings.statusLed.fault": "红色",
   "settings.statusLed.dark": "熄灭",
-  "validation.configSchema.statusLedBrightnessRange": "亮度必须为 1 到 100%",
+  "validation.configSchema.statusLedBrightnessRange": "状态指示灯：亮度必须为 1 到 100%",
   "device.api.thisBoardHasNoStatusLed": "此主板没有状态指示灯",
   "device.settings.statusLedBrightnessMustBe1": "状态指示灯：亮度必须为 1 到 100%",
-  "device.settings.statusLedModeMustBeAuto": "状态指示灯：模式必须为 auto、on 或 off"
+  "device.settings.statusLedModeMustBeAuto": "状态指示灯：模式必须为 auto、on 或 off",
+  "settings.statusLed.starting": "蓝色",
+  "validation.configSchema.statusLedModeValues": "状态指示灯：模式必须为 auto、on 或 off"
 }

@@ -1699,8 +1699,10 @@
   "settings.statusLed.sensorOffline": "黄",
   "settings.statusLed.fault": "赤",
   "settings.statusLed.dark": "消灯",
-  "validation.configSchema.statusLedBrightnessRange": "明るさは1〜100%にしてください",
+  "validation.configSchema.statusLedBrightnessRange": "ステータスLED：明るさは1〜100%にしてください",
   "device.api.thisBoardHasNoStatusLed": "このボードにはステータスLEDがありません",
   "device.settings.statusLedBrightnessMustBe1": "ステータスLED：明るさは1〜100%にしてください",
-  "device.settings.statusLedModeMustBeAuto": "ステータスLED：モードはauto、on、offのいずれかにしてください"
+  "device.settings.statusLedModeMustBeAuto": "ステータスLED：モードはauto、on、offのいずれかにしてください",
+  "settings.statusLed.starting": "青",
+  "validation.configSchema.statusLedModeValues": "ステータスLED：モードはauto、on、offのいずれかにしてください"
 }

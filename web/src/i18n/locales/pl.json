@@ -1729,8 +1729,10 @@
   "settings.statusLed.sensorOffline": "Bursztynowa",
   "settings.statusLed.fault": "Czerwona",
   "settings.statusLed.dark": "Ciemna",
-  "validation.configSchema.statusLedBrightnessRange": "Jasność musi wynosić od 1 do 100%",
+  "validation.configSchema.statusLedBrightnessRange": "Dioda stanu: jasność musi wynosić od 1 do 100%",
   "device.api.thisBoardHasNoStatusLed": "Ta płytka nie ma diody stanu",
   "device.settings.statusLedBrightnessMustBe1": "Dioda stanu: jasność musi wynosić od 1 do 100%",
-  "device.settings.statusLedModeMustBeAuto": "Dioda stanu: tryb musi być auto, on lub off"
+  "device.settings.statusLedModeMustBeAuto": "Dioda stanu: tryb musi być auto, on lub off",
+  "settings.statusLed.starting": "Niebieska",
+  "validation.configSchema.statusLedModeValues": "Dioda stanu: tryb musi być auto, on lub off"
 }

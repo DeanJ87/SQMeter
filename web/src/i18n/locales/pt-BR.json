@@ -1709,8 +1709,10 @@
   "settings.statusLed.sensorOffline": "Âmbar",
   "settings.statusLed.fault": "Vermelho",
   "settings.statusLed.dark": "Apagado",
-  "validation.configSchema.statusLedBrightnessRange": "O brilho deve ser de 1 a 100%",
+  "validation.configSchema.statusLedBrightnessRange": "LED de status: o brilho deve ser de 1 a 100%",
   "device.api.thisBoardHasNoStatusLed": "Esta placa não tem LED de status",
   "device.settings.statusLedBrightnessMustBe1": "LED de status: o brilho deve ser de 1 a 100%",
-  "device.settings.statusLedModeMustBeAuto": "LED de status: o modo deve ser auto, on ou off"
+  "device.settings.statusLedModeMustBeAuto": "LED de status: o modo deve ser auto, on ou off",
+  "settings.statusLed.starting": "Azul",
+  "validation.configSchema.statusLedModeValues": "LED de status: o modo deve ser auto, on ou off"
 }
