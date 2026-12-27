@@ -1604,6 +1604,46 @@
         }
       }
     },
+    "/api/led/test": {
+      "post": {
+        "operationId": "post_led_test",
+        "tags": [
+          "Device"
+        ],
+        "summary": "Test the status LED",
+        "description": "Plays the status LED's test sequence (green, amber, red, blue, white, 1.2 s each) at its set brightness, whatever its mode; applied within one loop pass. 409 on boards without a status LED, or when a sensor is set on its pin.\n\nNeeds the password when protection is on.",
+        "security": [
+          {
+            "deviceLogin": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The password is needed"
+          }
+        }
+      }
+    },
     "/api/mqtt/test": {
       "post": {
         "operationId": "post_mqtt_test",
@@ -4395,6 +4435,29 @@
             ],
             "additionalProperties": false
           },
+          "statusLed": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "on",
+                  "off"
+                ]
+              },
+              "brightness": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "brightness",
+              "mode"
+            ],
+            "additionalProperties": false
+          },
           "display": {
             "type": "object",
             "properties": {
@@ -5504,6 +5567,25 @@
               },
               "speedPin": {
                 "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "statusLed": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "on",
+                  "off"
+                ]
+              },
+              "brightness": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 100
               }
             },
             "additionalProperties": false

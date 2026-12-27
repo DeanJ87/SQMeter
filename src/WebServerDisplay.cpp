@@ -2,6 +2,8 @@
 
 #include "OledDisplay.h"
 
+#include <cstring>
+
 // The optional OLED (specs/031-oled-display): its view, its /api/status
 // section and the wake/blank routes. The handlers only set requests the loop
 // task applies (constitution IV).
@@ -49,6 +51,22 @@ namespace SQM
     {
         server.on("/api/display/wake", HTTP_POST, [this](AsyncWebServerRequest *request) { handleDisplayRequest(request, true); });
         server.on("/api/display/blank", HTTP_POST, [this](AsyncWebServerRequest *request) { handleDisplayRequest(request, false); });
+        // The status LED's test sequence (specs/040): the loop task plays it.
+        server.on(
+            "/api/led/test",
+            HTTP_POST,
+            [this](AsyncWebServerRequest *request)
+            {
+                if (!requireAuth(request))
+                    return;
+                if (std::strcmp(statusLedState.load(), "none") == 0)
+                {
+                    request->send(409, "application/json", createErrorJson("This board has no status LED").c_str());
+                    return;
+                }
+                ledTestRequested = true;
+                request->send(200, "application/json", "{\"success\":true}");
+            });
     }
 
     void WebServer::handleDisplayRequest(AsyncWebServerRequest *request, bool wake)

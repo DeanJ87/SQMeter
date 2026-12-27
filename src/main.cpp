@@ -579,6 +579,9 @@ void loop()
         statusLedHealth.powerLossBoot = powerLossBoot;
     }
     statusLedHealth.uptimeMs = now;
+    statusLedHealth.settings = config.statusLed;
+    if (webServer->takeLedTestRequest())
+        statusLed.startTest(now);
     statusLed.tick(now, statusLedHealth);
     if (statusLed.active())
         webServer->setStatusLedState(SQM::StatusLed::codeName(statusLed.shownCode()));

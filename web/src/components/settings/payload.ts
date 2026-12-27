@@ -7,6 +7,7 @@ import {
   defaultBleConfig,
   defaultCloudDetectionConfig,
   defaultDisplayConfig,
+  defaultStatusLedConfig,
   defaultLocationConfig,
   defaultRainConfig,
   defaultWindConfig,
@@ -100,6 +101,7 @@ export const toConfigPayload = (source: Config): Config => {
     wind: { ...defaultWindConfig, ...source.wind },
     location: { ...defaultLocationConfig, ...source.location },
     display: { ...defaultDisplayConfig, ...source.display, pages: [...(source.display?.pages ?? defaultDisplayConfig.pages)] },
+    statusLed: { ...defaultStatusLedConfig, ...source.statusLed },
     // Only to firmware that has it (spec 037).
     ...(source.sharing ? { sharing: { ...defaultSharingConfig, ...source.sharing } } : {}),
     // Only to firmware that has it (spec 032).

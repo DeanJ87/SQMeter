@@ -58,6 +58,18 @@ namespace SQM::ConfigDetail
         return true;
     }
 
+    bool applyStatusLed(const Section &led, StatusLed::Settings &s, std::string *error)
+    {
+        if (led.has("mode"))
+        {
+            JsonVariant value = led["mode"];
+            if (!StatusLed::parseMode(value.is<const char *>() ? value.as<const char *>() : nullptr, s.mode))
+                return setError(error, "Status LED: mode must be auto, on or off");
+        }
+        led.take("brightness", s.brightness);
+        return true;
+    }
+
     void applyBattery(const Section &battery, BatteryConfig &b)
     {
         battery.take("enabled", b.enabled);

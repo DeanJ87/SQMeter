@@ -1685,5 +1685,22 @@
   "wifiSetup.theDeviceRefusedTheRequest": "장치가 요청을 거부했습니다",
   "wifiSetup.theSqmSetupHotspotTurns": "SQM-Setup 핫스팟은 다시 시작한 후 꺼집니다.",
   "wifiSetup.wifiNetworks": "Wi-Fi 네트워크",
-  "wifiSetup.wifiSetup": "Wi-Fi 설정"
+  "wifiSetup.wifiSetup": "Wi-Fi 설정",
+  "settings.statusLed.title": "상태 LED",
+  "settings.statusLed.mode": "켜기",
+  "settings.statusLed.modeHint": "자동: 시작 후 5분 동안과 낮 시간",
+  "settings.statusLed.auto": "자동",
+  "settings.statusLed.alwaysOn": "항상 켜기",
+  "settings.statusLed.alwaysOff": "항상 끄기",
+  "settings.statusLed.brightness": "밝기",
+  "settings.statusLed.test": "LED 테스트",
+  "settings.statusLed.testing": "각 색상을 표시하는 중",
+  "settings.statusLed.healthy": "녹색",
+  "settings.statusLed.sensorOffline": "주황",
+  "settings.statusLed.fault": "빨강",
+  "settings.statusLed.dark": "꺼짐",
+  "validation.configSchema.statusLedBrightnessRange": "밝기는 1~100%여야 합니다",
+  "device.api.thisBoardHasNoStatusLed": "이 보드에는 상태 LED가 없습니다",
+  "device.settings.statusLedBrightnessMustBe1": "상태 LED: 밝기는 1~100%여야 합니다",
+  "device.settings.statusLedModeMustBeAuto": "상태 LED: 모드는 auto, on 또는 off여야 합니다"
 }

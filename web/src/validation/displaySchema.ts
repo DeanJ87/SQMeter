@@ -2,6 +2,16 @@ import { z } from 'zod';
 import { t } from '../i18n';
 import { isValidGpio } from './gpio';
 
+// The status LED (specs/040).
+export const statusLedConfigSchema = z.object({
+  mode: z.enum(['auto', 'on', 'off']),
+  brightness: z
+    .number()
+    .int()
+    .min(1, t('validation.configSchema.statusLedBrightnessRange'))
+    .max(100, t('validation.configSchema.statusLedBrightnessRange')),
+});
+
 // The OLED display (spec 031, contracts/config.md); the wake button's pin
 // clash is checked on the whole config below (D-45).
 const DISPLAY_BUTTON_UNSET = 255; // no wake button; also an unset I2C-2 pin

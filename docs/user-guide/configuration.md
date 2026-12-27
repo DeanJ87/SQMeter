@@ -13,7 +13,7 @@ All settings are stored in NVS (Non-Volatile Storage) and survive firmware and f
 Some settings only work when something else is on - MQTT alerts need MQTT, rain alerts need the rain sensor, night-only alerts need your location. Such a setting can't be switched on while what it needs is off, and if you switch the other thing off later the setting is kept exactly as it was but marked **Inactive** with the reason and a button that takes you to the fix. The device doesn't act on it until then, and nothing has to be set up again when you switch the other thing back on. Before you save, a note lists anything the change would make inactive. Every such setting is listed in [Settings dependencies](../reference/settings-dependencies.md).
 
 === "Device"
-    Name, language, password protection, password sharing, command-line uploads (ArduinoOTA), Bluetooth, the OLED display, the battery, backup and restore.
+    Name, language, password protection, password sharing, command-line uploads (ArduinoOTA), Bluetooth, the OLED display, the status LED, the battery, backup and restore.
 
     ![Device settings](../assets/screenshots/settings-device.png)
 
@@ -260,6 +260,10 @@ Some settings only work when something else is on - MQTT alerts need MQTT, rain 
     "rotate180": false,
     "buttonPin": 255
   },
+  "statusLed": {
+    "mode": "auto",
+    "brightness": 12
+  },
   "battery": {
     "enabled": true,
     "lowPercent": 20,
@@ -277,7 +281,7 @@ Some settings only work when something else is on - MQTT alerts need MQTT, rain 
 }
 ```
 
-In the web UI these live on **Settings** tabs: Device (name, language, security, Bluetooth, display, battery), Network (WiFi, MQTT), Time & Location, Sensors (sensors, rain, wind, calibration), Safety (`alpaca`) and Alerts.
+In the web UI these live on **Settings** tabs: Device (name, language, security, Bluetooth, display, status LED, battery), Network (WiFi, MQTT), Time & Location, Sensors (sensors, rain, wind, calibration), Safety (`alpaca`) and Alerts.
 
 The pins above are the classic ESP32 DevKit's defaults. A fresh ESP32-S3 device starts with its own board's wiring:
 
@@ -599,6 +603,19 @@ Messages when a value is refused: `Display: choose 1 to 7 different pages`, `Dis
 must be 2 to 60 seconds`, `Display: brightness must be low, medium or high`, `Display: timeout must be
 10 seconds to 30 minutes, or never`, `Display: wake button pin is not a valid GPIO`, `Display: wake
 button pin is already in use`.
+
+### Status LED
+
+The board's status LED (ETH-THT board). See [Status LED](status-led.md). Settings saved before the LED
+existed load with these defaults; boards without the LED keep them and ignore them.
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `mode` | string | `"auto"` | `auto` (5 minutes after start-up and in daylight), `on` (always) or `off` (never) |
+| `brightness` | int | `12` | 1 to 100 % of full brightness |
+
+Messages when a value is refused: `Status LED: mode must be auto, on or off`, `Status LED: brightness
+must be 1 to 100%`.
 
 ### Battery
 

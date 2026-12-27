@@ -1695,5 +1695,22 @@
   "wifiSetup.theDeviceRefusedTheRequest": "L'appareil a refusé la demande",
   "wifiSetup.theSqmSetupHotspotTurns": "Le point d'accès SQM-Setup s'éteint après le redémarrage.",
   "wifiSetup.wifiNetworks": "Réseaux WiFi",
-  "wifiSetup.wifiSetup": "Configuration WiFi"
+  "wifiSetup.wifiSetup": "Configuration WiFi",
+  "settings.statusLed.title": "LED d’état",
+  "settings.statusLed.mode": "Éclairage",
+  "settings.statusLed.modeHint": "Auto : 5 minutes après le démarrage et en plein jour",
+  "settings.statusLed.auto": "Auto",
+  "settings.statusLed.alwaysOn": "Toujours allumée",
+  "settings.statusLed.alwaysOff": "Toujours éteinte",
+  "settings.statusLed.brightness": "Luminosité",
+  "settings.statusLed.test": "Tester la LED",
+  "settings.statusLed.testing": "Affiche chaque couleur",
+  "settings.statusLed.healthy": "Vert",
+  "settings.statusLed.sensorOffline": "Ambre",
+  "settings.statusLed.fault": "Rouge",
+  "settings.statusLed.dark": "Éteinte",
+  "validation.configSchema.statusLedBrightnessRange": "La luminosité doit être de 1 à 100 %",
+  "device.api.thisBoardHasNoStatusLed": "Cette carte n’a pas de LED d’état",
+  "device.settings.statusLedBrightnessMustBe1": "LED d’état : la luminosité doit être de 1 à 100 %",
+  "device.settings.statusLedModeMustBeAuto": "LED d’état : le mode doit être auto, on ou off"
 }

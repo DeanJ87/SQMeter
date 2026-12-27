@@ -1715,5 +1715,22 @@
   "wifiSetup.theDeviceRefusedTheRequest": "Urządzenie odrzuciło żądanie",
   "wifiSetup.theSqmSetupHotspotTurns": "Hotspot SQM-Setup wyłączy się po ponownym uruchomieniu.",
   "wifiSetup.wifiNetworks": "Sieci Wi-Fi",
-  "wifiSetup.wifiSetup": "Konfiguracja Wi-Fi"
+  "wifiSetup.wifiSetup": "Konfiguracja Wi-Fi",
+  "settings.statusLed.title": "Dioda stanu",
+  "settings.statusLed.mode": "Świecenie",
+  "settings.statusLed.modeHint": "Auto: 5 minut po uruchomieniu i w ciągu dnia",
+  "settings.statusLed.auto": "Auto",
+  "settings.statusLed.alwaysOn": "Zawsze włączona",
+  "settings.statusLed.alwaysOff": "Zawsze wyłączona",
+  "settings.statusLed.brightness": "Jasność",
+  "settings.statusLed.test": "Testuj diodę",
+  "settings.statusLed.testing": "Pokazuje każdy kolor",
+  "settings.statusLed.healthy": "Zielona",
+  "settings.statusLed.sensorOffline": "Bursztynowa",
+  "settings.statusLed.fault": "Czerwona",
+  "settings.statusLed.dark": "Ciemna",
+  "validation.configSchema.statusLedBrightnessRange": "Jasność musi wynosić od 1 do 100%",
+  "device.api.thisBoardHasNoStatusLed": "Ta płytka nie ma diody stanu",
+  "device.settings.statusLedBrightnessMustBe1": "Dioda stanu: jasność musi wynosić od 1 do 100%",
+  "device.settings.statusLedModeMustBeAuto": "Dioda stanu: tryb musi być auto, on lub off"
 }

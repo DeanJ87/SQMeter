@@ -161,6 +161,12 @@ export interface DisplayConfig {
   buttonPin: number; // 255 = none
 }
 
+// The board's status LED (ETH-THT carrier, spec 040).
+export interface StatusLedConfig {
+  mode: 'auto' | 'on' | 'off'; // auto: after boot and in daylight
+  brightness: number; // 1..100 % of full
+}
+
 // Li-ion pack with a fuel gauge (spec 032, contracts/config.md); pins 255 = not wired.
 export const BATTERY_PIN_UNSET = 255;
 
@@ -205,6 +211,7 @@ export interface Config {
   wind?: WindConfig;
   location?: LocationConfig;
   display?: DisplayConfig; // older firmware has none
+  statusLed?: StatusLedConfig; // older firmware has none
   battery?: BatteryConfig; // older firmware has none
 }
 

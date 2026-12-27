@@ -444,6 +444,18 @@ curl -X POST http://sqmeter.local/api/display/wake
 
 ---
 
+### `POST /api/led/test`
+
+Play the board's status LED test sequence: green, amber, red, blue, white, 1.2 s each, at the set brightness and whatever the LED's mode. No body; answers `200 {"success": true}`. Requires HTTP auth when enabled.
+
+`409 {"error": "This board has no status LED"}` on boards without one, or when a sensor is set on its pin.
+
+```bash
+curl -X POST http://sqmeter.local/api/led/test
+```
+
+---
+
 ### `POST /api/update`
 
 OTA firmware update. Send a raw `.bin` file as `multipart/form-data`.

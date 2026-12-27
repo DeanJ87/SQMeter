@@ -3,7 +3,7 @@ import { t } from '../i18n';
 import { alertsConfigSchema } from './alertsSchema';
 import { isIpv6Literal, ntpIpv6Text, parseHost } from '../lib/netAddress';
 
-import { checkDisplayButton, displayConfigSchema } from './displaySchema';
+import { checkDisplayButton, displayConfigSchema, statusLedConfigSchema } from './displaySchema';
 import { checkSecondI2c } from './i2cSchema';
 import { batteryConfigSchema, batteryRuleFields, checkBatteryPins } from './batterySchema';
 import { isValidGpio, validGpioText, withBoardPins, type BoardPins } from './gpio';
@@ -350,6 +350,7 @@ export const configSchema = z
       })
       .optional(),
     display: displayConfigSchema.optional(),
+    statusLed: statusLedConfigSchema.optional(),
     battery: batteryConfigSchema.optional(),
   })
   .superRefine((data, ctx) => {

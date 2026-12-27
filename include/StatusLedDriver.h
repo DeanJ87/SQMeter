@@ -18,6 +18,8 @@ namespace SQM
         void begin(uint8_t ledPin);
         void tick(uint32_t nowMs, const StatusLed::Inputs &in);
         bool active() const { return pin != NONE_PIN; }
+        // Plays the test sequence (green, amber, red, blue, white) whatever the mode.
+        void startTest(uint32_t nowMs);
         StatusLed::Code shownCode() const { return code; }
 
     private:
@@ -27,5 +29,7 @@ namespace SQM
         uint32_t lastFrameMs = 0;
         StatusLed::Rgb shown;
         StatusLed::Code code = StatusLed::Code::Off;
+        bool testing = false;
+        uint32_t testStartMs = 0;
     };
 } // namespace SQM

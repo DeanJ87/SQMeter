@@ -1695,5 +1695,22 @@
   "wifiSetup.theDeviceRefusedTheRequest": "Cihaz isteği reddetti",
   "wifiSetup.theSqmSetupHotspotTurns": "SQM-Setup erişim noktası yeniden başlatmadan sonra kapanır.",
   "wifiSetup.wifiNetworks": "Wi-Fi ağları",
-  "wifiSetup.wifiSetup": "Wi-Fi kurulumu"
+  "wifiSetup.wifiSetup": "Wi-Fi kurulumu",
+  "settings.statusLed.title": "Durum LED’i",
+  "settings.statusLed.mode": "Işık",
+  "settings.statusLed.modeHint": "Otomatik: açılıştan sonra 5 dakika ve gün ışığında",
+  "settings.statusLed.auto": "Otomatik",
+  "settings.statusLed.alwaysOn": "Her zaman açık",
+  "settings.statusLed.alwaysOff": "Her zaman kapalı",
+  "settings.statusLed.brightness": "Parlaklık",
+  "settings.statusLed.test": "LED’i test et",
+  "settings.statusLed.testing": "Her renk gösteriliyor",
+  "settings.statusLed.healthy": "Yeşil",
+  "settings.statusLed.sensorOffline": "Turuncu",
+  "settings.statusLed.fault": "Kırmızı",
+  "settings.statusLed.dark": "Karanlık",
+  "validation.configSchema.statusLedBrightnessRange": "Parlaklık %1 ile %100 arasında olmalı",
+  "device.api.thisBoardHasNoStatusLed": "Bu kartta durum LED’i yok",
+  "device.settings.statusLedBrightnessMustBe1": "Durum LED’i: parlaklık %1 ile %100 arasında olmalı",
+  "device.settings.statusLedModeMustBeAuto": "Durum LED’i: mod auto, on veya off olmalı"
 }

@@ -1685,5 +1685,22 @@
   "wifiSetup.theDeviceRefusedTheRequest": "Perangkat menolak permintaan",
   "wifiSetup.theSqmSetupHotspotTurns": "Hotspot SQM-Setup mati setelah dimulai ulang.",
   "wifiSetup.wifiNetworks": "Jaringan Wi-Fi",
-  "wifiSetup.wifiSetup": "Penyiapan Wi-Fi"
+  "wifiSetup.wifiSetup": "Penyiapan Wi-Fi",
+  "settings.statusLed.title": "LED status",
+  "settings.statusLed.mode": "Cahaya",
+  "settings.statusLed.modeHint": "Otomatis: 5 menit setelah menyala dan saat siang hari",
+  "settings.statusLed.auto": "Otomatis",
+  "settings.statusLed.alwaysOn": "Selalu menyala",
+  "settings.statusLed.alwaysOff": "Selalu mati",
+  "settings.statusLed.brightness": "Kecerahan",
+  "settings.statusLed.test": "Uji LED",
+  "settings.statusLed.testing": "Menampilkan setiap warna",
+  "settings.statusLed.healthy": "Hijau",
+  "settings.statusLed.sensorOffline": "Kuning",
+  "settings.statusLed.fault": "Merah",
+  "settings.statusLed.dark": "Gelap",
+  "validation.configSchema.statusLedBrightnessRange": "Kecerahan harus 1 hingga 100%",
+  "device.api.thisBoardHasNoStatusLed": "Papan ini tidak memiliki LED status",
+  "device.settings.statusLedBrightnessMustBe1": "LED status: kecerahan harus 1 hingga 100%",
+  "device.settings.statusLedModeMustBeAuto": "LED status: mode harus auto, on, atau off"
 }

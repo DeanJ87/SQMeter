@@ -45,13 +45,28 @@ namespace SQM
         Logger::info("StatusLed", "Status LED on GPIO%u", pin);
     }
 
+    void StatusLedDriver::startTest(uint32_t nowMs)
+    {
+        if (!active())
+            return;
+        testing = true;
+        testStartMs = nowMs;
+        lastFrameMs = nowMs - FRAME_MS; // draw the first colour now
+        Logger::info("StatusLed", "Test sequence");
+    }
+
     void StatusLedDriver::tick(uint32_t nowMs, const StatusLed::Inputs &in)
     {
         if (!active() || nowMs - lastFrameMs < FRAME_MS)
             return;
         lastFrameMs = nowMs;
         code = StatusLed::code(in);
-        const StatusLed::Rgb next = StatusLed::colour(code, nowMs);
+        StatusLed::Rgb next;
+        // The test colour wins while the sequence runs.
+        if (testing)
+            testing = StatusLed::testColour(nowMs - testStartMs, in.settings.brightness, next);
+        if (!testing)
+            next = StatusLed::colour(code, nowMs, in.settings.brightness);
         if (next.r == shown.r && next.g == shown.g && next.b == shown.b)
             return;
         rgbLedWrite(pin, next.r, next.g, next.b);

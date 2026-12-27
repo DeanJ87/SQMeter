@@ -1695,5 +1695,22 @@
   "wifiSetup.theDeviceRefusedTheRequest": "El dispositivo rechazó la solicitud",
   "wifiSetup.theSqmSetupHotspotTurns": "El punto de acceso SQM-Setup se apaga tras el reinicio.",
   "wifiSetup.wifiNetworks": "Redes WiFi",
-  "wifiSetup.wifiSetup": "Configuración WiFi"
+  "wifiSetup.wifiSetup": "Configuración WiFi",
+  "settings.statusLed.title": "LED de estado",
+  "settings.statusLed.mode": "Luz",
+  "settings.statusLed.modeHint": "Auto: 5 minutos tras el arranque y con luz de día",
+  "settings.statusLed.auto": "Auto",
+  "settings.statusLed.alwaysOn": "Siempre encendido",
+  "settings.statusLed.alwaysOff": "Siempre apagado",
+  "settings.statusLed.brightness": "Brillo",
+  "settings.statusLed.test": "Probar LED",
+  "settings.statusLed.testing": "Mostrando cada color",
+  "settings.statusLed.healthy": "Verde",
+  "settings.statusLed.sensorOffline": "Ámbar",
+  "settings.statusLed.fault": "Rojo",
+  "settings.statusLed.dark": "Apagado",
+  "validation.configSchema.statusLedBrightnessRange": "El brillo debe ser de 1 a 100 %",
+  "device.api.thisBoardHasNoStatusLed": "Esta placa no tiene LED de estado",
+  "device.settings.statusLedBrightnessMustBe1": "LED de estado: el brillo debe ser de 1 a 100 %",
+  "device.settings.statusLedModeMustBeAuto": "LED de estado: el modo debe ser auto, on u off"
 }
