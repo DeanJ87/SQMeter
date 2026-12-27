@@ -86,9 +86,9 @@ void test_gcm_matches_nist_case_16_with_associated_data()
     uint8_t nonce[Backup::NONCE_BYTES];
     copyTo(key, fromHex("feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308"));
     copyTo(nonce, fromHex("cafebabefacedbaddecaf888"));
-    const std::string plain =
-        fromHex("d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa"
-                "0de657ba637b39");
+    const std::string plain = fromHex(
+        "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa"
+        "0de657ba637b39");
     const std::string aad = fromHex("feedfacedeadbeeffeedfacedeadbeefabaddad2");
     std::string sealed;
     TEST_ASSERT_TRUE(Backup::seal(key, nonce, aad, plain, sealed));

@@ -128,8 +128,9 @@ void test_display_page_validation()
 {
     TEST_ASSERT_EQUAL_STRING(
         "",
-        displayReject("{\"display\":{\"pages\":[\"sky\",\"environment\",\"cloud\",\"safety\",\"gps\","
-                      "\"battery\",\"network\"]}}")
+        displayReject(
+            "{\"display\":{\"pages\":[\"sky\",\"environment\",\"cloud\",\"safety\",\"gps\","
+            "\"battery\",\"network\"]}}")
             .c_str());
     TEST_ASSERT_EQUAL_STRING(PAGES_MSG, displayReject("{\"display\":{\"pages\":[]}}").c_str());
     TEST_ASSERT_EQUAL_STRING(PAGES_MSG, displayReject("{\"display\":{\"pages\":[\"sky\",\"sky\"]}}").c_str());
@@ -139,8 +140,9 @@ void test_display_page_validation()
     TEST_ASSERT_EQUAL_STRING(PAGES_MSG, displayReject("{\"display\":{\"pages\":\"sky\"}}").c_str());
     TEST_ASSERT_EQUAL_STRING(
         PAGES_MSG,
-        displayReject("{\"display\":{\"pages\":[\"sky\",\"environment\",\"cloud\",\"safety\","
-                      "\"gps\",\"battery\",\"network\",\"sky\"]}}")
+        displayReject(
+            "{\"display\":{\"pages\":[\"sky\",\"environment\",\"cloud\",\"safety\","
+            "\"gps\",\"battery\",\"network\",\"sky\"]}}")
             .c_str());
 
     // A config built in code is checked the same way.
