@@ -472,6 +472,10 @@ namespace SQM
         alerts["recentRevision"] = alertDispatcher ? alertDispatcher->recentRevision() : 0;
         Core::writeClientWatch(doc.createNestedObject("alpaca"), sharedClientWatch(), getConfigCallback(), millis());
         appendMemory(doc);
+        JsonObject board = doc["board"];
+        board["statusLed"] = statusLedState.load(); // a string literal: stored by reference
+        board["i2c"] = i2cDevices;                  // addresses found at boot, e.g. "29,5a,76"
+        board["i2c2"] = i2c2Devices;
         appendPartitions(doc);
         appendTime(doc);
         appendWifi(doc);

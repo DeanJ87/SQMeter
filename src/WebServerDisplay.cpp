@@ -19,6 +19,26 @@ namespace SQM
         display->setView(Core::displayView(snapshot, readings, getSafetyStatus(), cfg, network), {nightState.known, nightState.isNight});
     }
 
+    StatusLed::Inputs WebServer::statusLedInputs() const
+    {
+        const Config &cfg = getConfigCallback();
+        const SensorSnapshot snapshot = getSensorSnapshot();
+        const Readings::Snapshot readings = Core::buildReadings(snapshot, cfg, millis(), static_cast<int64_t>(time(nullptr)));
+        const Core::NightState night = computeNight(snapshot, cfg);
+        const SafetyStatus safety = getSafetyStatus();
+        StatusLed::Inputs in;
+        in.nightKnown = night.known;
+        in.isNight = night.isNight;
+        in.sensorsOk = readings.light.status == Readings::Status::Ok && readings.environment.status == Readings::Status::Ok &&
+                       readings.infrared.status == Readings::Status::Ok;
+        // Weather only: a bright sky makes it "unsafe" all day, and missing or
+        // faulty sensor data already shows as amber.
+        constexpr uint32_t WEATHER = Alpaca::UnsafeCloudCover | Alpaca::UnsafeHumidity | Alpaca::UnsafeDewpoint | Alpaca::UnsafeRain |
+                                     Alpaca::UnsafeWind | Alpaca::UnsafeWindGust;
+        in.unsafeWeather = safety.evaluatedAtMs != 0 && !safety.isSafe && (safety.reasonFlags & WEATHER) != 0;
+        return in;
+    }
+
     void WebServer::appendDisplayStatus(JsonDocument &doc) const
     {
         const Core::DisplayStatus state = display != nullptr ? display->status() : Core::DisplayStatus{};

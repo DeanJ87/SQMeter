@@ -25,6 +25,8 @@
 #include "OledDisplay.h"
 #include "PowerManager.h"
 #include "EthernetLink.h"
+#include "StatusLedDriver.h"
+#include "I2cScan.h"
 
 using namespace SQM;
 
@@ -44,7 +46,9 @@ static std::unique_ptr<PowerManager> powerManager;   // spec 032: power saving a
 static std::unique_ptr<TimeManager> timeManager;
 static std::unique_ptr<WebServer> webServer;
 static std::unique_ptr<MQTTClient> mqttClient;
-static std::unique_ptr<OledDisplay> oled; // spec 031; framebuffer and bus traffic only while enabled
+static std::unique_ptr<OledDisplay> oled;      // spec 031; framebuffer and bus traffic only while enabled
+static SQM::StatusLedDriver statusLed;         // the ETH-THT carrier's WS2812 (spare pins only)
+static SQM::StatusLed::Inputs statusLedHealth; // refreshed with the sensor snapshot
 static bool arduinoOTAEnabled = false;
 RTC_DATA_ATTR uint32_t bootCount = 0;
 
@@ -143,12 +147,16 @@ void setupWatchdog()
     esp_task_wdt_add(NULL);
 }
 
+static String i2cFound;
+static String i2c2Found;
+
 void setupI2C()
 {
     Logger::info("Main", "Initializing I2C (SDA:%d, SCL:%d, %dHz)", config.sensor.i2cSDA, config.sensor.i2cSCL, config.sensor.i2cFrequency);
 
     Wire.begin(config.sensor.i2cSDA, config.sensor.i2cSCL);
     Wire.setClock(config.sensor.i2cFrequency);
+    i2cFound = SQM::scanI2c(Wire, "I2C");
 
     // The second bus only carries the SQM-L: started when it is on and wired.
     if (config.sky.sqmlEnabled && config.sensor.i2c2Configured())
@@ -156,7 +164,10 @@ void setupI2C()
         Logger::info("Main", "Initializing I2C-2 (SDA:%d, SCL:%d)", config.sensor.i2c2SDA, config.sensor.i2c2SCL);
         i2c2Started = Wire1.begin(config.sensor.i2c2SDA, config.sensor.i2c2SCL);
         if (i2c2Started)
+        {
             Wire1.setClock(config.sensor.i2cFrequency);
+            i2c2Found = SQM::scanI2c(Wire1, "I2C-2");
+        }
         else
             Logger::error("Main", "I2C-2 failed to start");
     }
@@ -402,6 +413,7 @@ void startServices()
     webServer = std::make_unique<WebServer>(sensors, timeManager.get(), mqttClient.get(), getConfigCallback, saveConfigCallback);
     webServer->setDisplay(oled.get());
     webServer->setPowerManager(powerManager.get());
+    webServer->setI2cDevices(i2cFound, i2c2Found);
     // The manual safety hold set or cleared over the API (spec 035): just the
     // setting, saved without re-applying the rest.
     webServer->setManualOverrideCallback(
@@ -435,6 +447,8 @@ void setup()
 
     setupWatchdog();
     loadConfig();
+    statusLed.begin(SQM::StatusLedDriver::pinFor(config));
+    statusLedHealth.powerLossBoot = esp_reset_reason() == ESP_RST_BROWNOUT;
     mountFilesystem();
     setupI2C();
     // After a battery sleep woken by the hourly timer: back to sleep if still empty (spec 032).
@@ -560,7 +574,14 @@ void loop()
         lastSensorUpdate = now;
         webServer->refreshSensorSnapshot(lastSensorUpdate); // also feeds MQTT <base>/state
         feedDisplay();
+        const bool powerLossBoot = statusLedHealth.powerLossBoot;
+        statusLedHealth = webServer->statusLedInputs();
+        statusLedHealth.powerLossBoot = powerLossBoot;
     }
+    statusLedHealth.uptimeMs = now;
+    statusLed.tick(now, statusLedHealth);
+    if (statusLed.active())
+        webServer->setStatusLedState(SQM::StatusLed::codeName(statusLed.shownCode()));
 
     // At most one framebuffer page per pass (spec 031): the loop never waits on the display.
     oled->tick(now, config.display);

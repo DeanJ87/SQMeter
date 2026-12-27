@@ -1071,9 +1071,21 @@
       "shownOn": "Settings"
     },
     {
+      "match": "status.board.i2c",
+      "reason": "Hex addresses that answered on the main I2C bus at boot: a wiring check for the API and support, not a dashboard figure"
+    },
+    {
+      "match": "status.board.i2c2",
+      "reason": "Hex addresses that answered on the second I2C bus at boot (empty when it is off): a wiring check for the API and support"
+    },
+    {
       "match": "status.board.id",
       "reason": "The board the firmware is built for; the settings page checks its pins",
       "shownOn": "Settings"
+    },
+    {
+      "match": "status.board.statusLed",
+      "reason": "What the board's own status LED is showing; the LED itself is the display"
     },
     {
       "match": "status.board.wakeGpios",

@@ -40,7 +40,7 @@ namespace SQM
         uint8_t chargerStat1 = NONE;
         uint8_t chargerStat2 = NONE;
         uint8_t chargerPowerGood = NONE;
-        uint8_t statusLed = NONE; // on-board RGB LED (not driven yet)
+        uint8_t statusLed = NONE; // addressable status LED (WS2812), driven when set
         uint64_t validGpios = 0;  // bit n set = GPIO n can carry a sensor bus
         uint64_t rtcGpios = 0;    // bit n set = GPIO n can wake the chip from deep sleep (ext0)
         // The wind vane needs ADC1 (ADC2 can't be read while WiFi is on).
@@ -107,7 +107,7 @@ namespace SQM
             p.windSpeed = 2;
             p.aux1 = 39;
             p.aux2 = 40;
-            p.statusLed = 21;
+            p.statusLed = 38; // the ETH-THT carrier's WS2812B
             p.validGpios = S3_GPIOS & ~gpioRange(9, 14);
             p.rtcGpios = S3_RTC_GPIOS;
             p.adc1First = 1;

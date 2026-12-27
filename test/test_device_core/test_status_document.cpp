@@ -100,6 +100,9 @@ namespace
         board["id"] = "esp32s3-zero";                             // boardId(): a literal, referenced
         board["gpios"] = pinRanges(ESP32_DEV_PROFILE.validGpios); // the longest text: copied
         board["wakeGpios"] = pinRanges(ESP32_DEV_PROFILE.rtcGpios);
+        board["statusLed"] = "sensorOffline";            // a literal, referenced
+        board["i2c"] = std::string("29,36,3c,5a,76,77"); // a full bus: copied
+        board["i2c2"] = std::string("29,36");
     }
 
     // src/WebServerStatus.cpp appendFirmware, appendRuntime, appendMemory,

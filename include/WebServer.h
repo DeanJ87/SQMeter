@@ -23,6 +23,7 @@
 #include "AlertDispatcher.h"
 #include "AlertEngine.h"
 #include "SafetyStatus.h"
+#include "StatusLed.h"
 #include "BleService.h"
 #include "ConfigBackup.h"
 #include "SharedSecrets.h"
@@ -82,6 +83,13 @@ namespace SQM
         // The battery power policy (spec 032): its state for the snapshot and
         // its one-shots for the alerts. Set once at start-up.
         void setPowerManager(PowerManager *manager) { powerManager = manager; }
+        // The status LED's state ("none" without one) and the boot I2C scans, for /api/status.
+        void setStatusLedState(const char *state) { statusLedState = state; }
+        void setI2cDevices(const String &bus1, const String &bus2)
+        {
+            i2cDevices = bus1;
+            i2c2Devices = bus2;
+        }
         // Set once at start-up, before begin().
         void setManualOverrideCallback(ManualOverrideCallback callback) { manualOverrideCallback = std::move(callback); }
         // No alert queued or being delivered (the shutdown waits for it).
@@ -89,6 +97,8 @@ namespace SQM
         // The driver of a sky sensor (spec 030).
         TSL2591Sensor &skySensor(SkyRole role) const { return role == SkyRole::Sqml ? tslSensorL : tslSensor; }
         SafetyStatus getSafetyStatus() const;
+        // Night, sensor health and weather safety for the status LED (uptime left 0).
+        StatusLed::Inputs statusLedInputs() const;
 
         // Broadcast sensor data to Dashboard WebSocket clients
         void broadcastSensorData();
@@ -150,6 +160,9 @@ namespace SQM
         WindSensor &windSensor;
         MAX17048Sensor &batterySensor;
         PowerManager *powerManager = nullptr;
+        std::atomic<const char *> statusLedState{"none"};
+        String i2cDevices; // set once in setup, before the server starts
+        String i2c2Devices;
         TimeManager *timeManager;
         MQTTClient *mqttClient;
         GetConfigCallback getConfigCallback;
