@@ -27,7 +27,11 @@ export const displayConfigSchema = z.object({
     .int()
     .min(2, t('validation.configSchema.displayCycleRange'))
     .max(60, t('validation.configSchema.displayCycleRange')),
-  brightness: z.enum(['low', 'medium', 'high']),
+  brightness: z
+    .number()
+    .int()
+    .min(0, t('validation.configSchema.displayBrightnessRange'))
+    .max(100, t('validation.configSchema.displayBrightnessRange')),
   timeoutSeconds: z
     .number()
     .int()

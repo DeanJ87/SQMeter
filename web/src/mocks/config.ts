@@ -154,7 +154,7 @@ export const mockConfig: Config = {
     enabled: true,
     pages: ['sky', 'environment', 'safety'],
     cycleSeconds: 5,
-    brightness: 'medium',
+    brightness: 50,
     timeoutSeconds: 60,
     wakeOnBoot: true,
     stayOnAtNight: false,

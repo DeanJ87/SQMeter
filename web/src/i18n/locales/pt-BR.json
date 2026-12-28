@@ -410,7 +410,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "Detecção de nuvens: o limite de nublado deve estar entre -20 e 10 °C",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "Detecção de nuvens: a correção de umidade deve estar entre 0 e 2",
   "device.settings.deviceNameIsRequired": "O nome do dispositivo é obrigatório",
-  "device.settings.displayBrightnessMustBeLowMedium": "Tela: o brilho deve ser low, medium ou high",
   "device.settings.displayChoose1To7Different": "Tela: escolha de 1 a 7 páginas diferentes",
   "device.settings.displayCycleIntervalMustBe2": "Tela: o intervalo entre páginas deve ser de 2 a 60 segundos",
   "device.settings.displayTimeoutMustBe10Seconds": "Tela: o desligamento deve ser de 10 segundos a 30 minutos, ou nunca",
@@ -1029,14 +1028,11 @@
   "settings.device.wifiAndBluetoothShareOne": "O Wi-Fi e o Bluetooth compartilham um só rádio, então a interface web e o Alpaca respondem mais devagar enquanto ele está ligado.",
   "settings.discard": "Descartar",
   "settings.display.brightness": "Brilho",
-  "settings.display.brightnessHint": "À noite, sempre o mais baixo.",
+  "settings.display.brightnessHint": "0% desliga a tela. O mesmo nível de dia e de noite.",
   "settings.display.changePageEvery": "Trocar de página a cada",
   "settings.display.detected": "Detectada",
   "settings.display.displayOn": "Tela ligada.",
-  "settings.display.high": "Alto",
   "settings.display.lightUpAtStartUp": "Acender ao iniciar",
-  "settings.display.low": "Baixo",
-  "settings.display.medium": "Médio",
   "settings.display.minutesShort": "{value} min",
   "settings.display.moveDown": "Mover {page} para baixo",
   "settings.display.moveUp": "Mover {page} para cima",
@@ -1717,5 +1713,7 @@
   "validation.configSchema.statusLedModeValues": "LED de status: o modo deve ser auto, on ou off",
   "settings.statusLed.noNetwork": "Roxo",
   "settings.statusLed.powerLoss": "Vermelho piscando",
-  "settings.statusLed.legend": "Azul: iniciando. Verde: OK. Âmbar: sensor offline (1 céu, 2 temp., 3 nuvens, 4 chuva, 5 vento). Roxo: sem rede. Vermelho: inseguro; piscando: queda de energia."
+  "settings.statusLed.legend": "Azul: iniciando. Verde: OK. Âmbar: sensor offline (1 céu, 2 temp., 3 nuvens, 4 chuva, 5 vento). Roxo: sem rede. Vermelho: inseguro; piscando: queda de energia.",
+  "validation.configSchema.displayBrightnessRange": "De 0 a 100%",
+  "device.settings.displayBrightnessMustBe0To": "Tela: o brilho deve ser de 0 a 100%"
 }

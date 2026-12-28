@@ -81,8 +81,9 @@ namespace SQM::Display
     {
         bool on = false;
         Page page = Page::Sky; // when on
-        bool nightMode = true; // night layout, minimum brightness
-        uint8_t contrast = 0;  // SSD1306 contrast (0x81) value
+        bool nightMode = true; // night layout
+        uint8_t contrast = 0;  // SSD1306 contrast (0x81) value, from the brightness %
+        bool dim = false;      // lowest drive level too (brightness up to DIM_PERCENT)
         uint8_t shift = 0;     // burn-in shift position, 0..3
         bool rotate180 = false;
     };
@@ -92,10 +93,7 @@ namespace SQM::Display
     {
     public:
         static constexpr uint32_t NIGHT_TIMEOUT_MS = 60000; // "never" at night
-        static constexpr uint8_t CONTRAST_LOW = 0x10;
-        static constexpr uint8_t CONTRAST_MEDIUM = 0x7F;
-        static constexpr uint8_t CONTRAST_HIGH = 0xFF;
-        static constexpr uint8_t CONTRAST_NIGHT = 0x00;
+        static constexpr uint8_t DIM_PERCENT = 10;
 
         Output tick(const Settings &settings, const Inputs &in);
 

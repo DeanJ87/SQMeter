@@ -1338,12 +1338,9 @@
           "maximum": 60
         },
         "brightness": {
-          "type": "string",
-          "enum": [
-            "low",
-            "medium",
-            "high"
-          ]
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
         },
         "timeoutSeconds": {
           "type": "number",

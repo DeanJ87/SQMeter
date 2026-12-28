@@ -407,7 +407,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "Deteksi awan: ambang berawan harus antara -20 dan 10 °C",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "Deteksi awan: koreksi kelembapan harus antara 0 dan 2",
   "device.settings.deviceNameIsRequired": "Nama perangkat wajib diisi",
-  "device.settings.displayBrightnessMustBeLowMedium": "Layar: kecerahan harus low, medium, atau high",
   "device.settings.displayChoose1To7Different": "Layar: pilih 1 sampai 7 halaman yang berbeda",
   "device.settings.displayCycleIntervalMustBe2": "Layar: jeda halaman harus 2 sampai 60 detik",
   "device.settings.displayTimeoutMustBe10Seconds": "Layar: waktu mati harus 10 detik sampai 30 menit, atau tidak pernah",
@@ -1022,14 +1021,11 @@
   "settings.device.wifiAndBluetoothShareOne": "Wi-Fi dan Bluetooth berbagi satu radio, jadi antarmuka web dan Alpaca merespons lebih lambat saat Bluetooth aktif.",
   "settings.discard": "Buang",
   "settings.display.brightness": "Kecerahan",
-  "settings.display.brightnessHint": "Malam hari selalu yang terendah.",
+  "settings.display.brightnessHint": "0% mematikan layar. Tingkat yang sama siang dan malam.",
   "settings.display.changePageEvery": "Ganti halaman setiap",
   "settings.display.detected": "Terdeteksi",
   "settings.display.displayOn": "Layar menyala.",
-  "settings.display.high": "Tinggi",
   "settings.display.lightUpAtStartUp": "Nyalakan saat mulai",
-  "settings.display.low": "Rendah",
-  "settings.display.medium": "Sedang",
   "settings.display.minutesShort": "{value} mnt",
   "settings.display.moveDown": "Pindahkan {page} ke bawah",
   "settings.display.moveUp": "Pindahkan {page} ke atas",
@@ -1707,5 +1703,7 @@
   "validation.configSchema.statusLedModeValues": "LED status: mode harus auto, on, atau off",
   "settings.statusLed.noNetwork": "Ungu",
   "settings.statusLed.powerLoss": "Merah berkedip",
-  "settings.statusLed.legend": "Biru: menyala. Hijau: OK. Kuning: sensor offline (1 langit, 2 suhu, 3 awan, 4 hujan, 5 angin). Ungu: tanpa jaringan. Merah: tidak aman; berkedip: listrik padam."
+  "settings.statusLed.legend": "Biru: menyala. Hijau: OK. Kuning: sensor offline (1 langit, 2 suhu, 3 awan, 4 hujan, 5 angin). Ungu: tanpa jaringan. Merah: tidak aman; berkedip: listrik padam.",
+  "validation.configSchema.displayBrightnessRange": "0 hingga 100%",
+  "device.settings.displayBrightnessMustBe0To": "Layar: kecerahan harus 0 hingga 100%"
 }

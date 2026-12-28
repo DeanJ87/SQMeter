@@ -101,7 +101,7 @@ void test_unknown_night_behaves_as_night(void)
     Output out = c.tick(s, at(0, unknown()));
     TEST_ASSERT_TRUE(out.on);
     TEST_ASSERT_TRUE(out.nightMode);
-    TEST_ASSERT_EQUAL_HEX8(0x00, out.contrast);
+    TEST_ASSERT_EQUAL_HEX8(contrastFor(s.brightness), out.contrast); // the owner's level (spec 041)
     TEST_ASSERT_FALSE(c.tick(s, at(60000, unknown())).on);
 }
 
@@ -118,25 +118,39 @@ void test_stay_on_at_night_only_when_night_is_known(void)
     TEST_ASSERT_FALSE(c.tick(s, at(5 * 60 * 60 * 1000U + 10, day())).on);
 }
 
+// Spec 041: the owner's brightness day and night; 0 % is off.
 void test_contrast_by_brightness_and_night(void)
 {
     const struct
     {
-        Brightness b;
+        uint8_t percent;
         uint8_t contrast;
-    } cases[] = {{Brightness::Low, 0x10}, {Brightness::Medium, 0x7F}, {Brightness::High, 0xFF}};
+        bool dim;
+    } cases[] = {{6, 0x0F, true}, {10, 0x1A, true}, {50, 0x80, false}, {100, 0xFF, false}};
     for (const auto &k : cases)
     {
         Controller c;
         Settings s = on();
-        s.brightness = k.b;
+        s.brightness = k.percent;
         Output out = c.tick(s, at(0));
         TEST_ASSERT_FALSE(out.nightMode);
+        TEST_ASSERT_TRUE(out.on);
         TEST_ASSERT_EQUAL_HEX8(k.contrast, out.contrast);
+        TEST_ASSERT_EQUAL(k.dim, out.dim);
         out = c.tick(s, at(10, night()));
         TEST_ASSERT_TRUE(out.nightMode);
-        TEST_ASSERT_EQUAL_HEX8(0x00, out.contrast);
+        TEST_ASSERT_EQUAL_HEX8(k.contrast, out.contrast);
     }
+}
+
+void test_zero_brightness_is_off(void)
+{
+    Controller c;
+    Settings s = on();
+    s.brightness = 0;
+    TEST_ASSERT_FALSE(c.tick(s, at(0)).on);
+    s.brightness = 40;
+    TEST_ASSERT_TRUE(c.tick(s, at(10)).on);
 }
 
 void test_off_when_disabled_or_not_detected_or_forced_off(void)
@@ -343,6 +357,7 @@ void run_controller_tests(void)
     RUN_TEST(test_unknown_night_behaves_as_night);
     RUN_TEST(test_stay_on_at_night_only_when_night_is_known);
     RUN_TEST(test_contrast_by_brightness_and_night);
+    RUN_TEST(test_zero_brightness_is_off);
     RUN_TEST(test_off_when_disabled_or_not_detected_or_forced_off);
     RUN_TEST(test_rotation_passes_through);
     RUN_TEST(test_millis_wrap);

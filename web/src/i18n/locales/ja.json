@@ -407,7 +407,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "雲検出：曇りのしきい値は-20～10 °Cで指定してください",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "雲検出：湿度補正は0～2で指定してください",
   "device.settings.deviceNameIsRequired": "デバイス名は必須です",
-  "device.settings.displayBrightnessMustBeLowMedium": "ディスプレイ：明るさはlow、medium、highのいずれかにしてください",
   "device.settings.displayChoose1To7Different": "ディスプレイ：異なるページを1〜7個選んでください",
   "device.settings.displayCycleIntervalMustBe2": "ディスプレイ：ページの切り替え間隔は2〜60秒にしてください",
   "device.settings.displayTimeoutMustBe10Seconds": "ディスプレイ：消灯までの時間は10秒〜30分、またはなしにしてください",
@@ -1022,14 +1021,11 @@
   "settings.device.wifiAndBluetoothShareOne": "Wi-FiとBluetoothは無線を共有するため、オンの間はWeb UIとAlpacaの応答が遅くなります。",
   "settings.discard": "破棄",
   "settings.display.brightness": "明るさ",
-  "settings.display.brightnessHint": "夜間は常に最低になります。",
+  "settings.display.brightnessHint": "0%で画面がオフになります。昼も夜も同じ明るさです。",
   "settings.display.changePageEvery": "ページ切替の間隔",
   "settings.display.detected": "検出済み",
   "settings.display.displayOn": "ディスプレイをオンにしました。",
-  "settings.display.high": "高",
   "settings.display.lightUpAtStartUp": "起動時に点灯",
-  "settings.display.low": "低",
-  "settings.display.medium": "中",
   "settings.display.minutesShort": "{value}分",
   "settings.display.moveDown": "{page}を下へ",
   "settings.display.moveUp": "{page}を上へ",
@@ -1707,5 +1703,7 @@
   "validation.configSchema.statusLedModeValues": "ステータスLED：モードはauto、on、offのいずれかにしてください",
   "settings.statusLed.noNetwork": "紫",
   "settings.statusLed.powerLoss": "赤の点滅",
-  "settings.statusLed.legend": "青：起動中。緑：正常。黄の点滅：センサーがオフライン（1 空、2 温度、3 雲、4 雨、5 風）。紫：ネットワークなし。赤：危険。赤の点滅：停電後の再起動。"
+  "settings.statusLed.legend": "青：起動中。緑：正常。黄の点滅：センサーがオフライン（1 空、2 温度、3 雲、4 雨、5 風）。紫：ネットワークなし。赤：危険。赤の点滅：停電後の再起動。",
+  "validation.configSchema.displayBrightnessRange": "0〜100%",
+  "device.settings.displayBrightnessMustBe0To": "ディスプレイ：明るさは0〜100%にしてください"
 }

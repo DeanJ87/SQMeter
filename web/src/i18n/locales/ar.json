@@ -420,7 +420,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "كشف السحب: يجب أن يكون حد الغيوم بين -20 و10 °C",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "كشف السحب: يجب أن يكون تصحيح الرطوبة بين 0 و2",
   "device.settings.deviceNameIsRequired": "اسم الجهاز مطلوب",
-  "device.settings.displayBrightnessMustBeLowMedium": "الشاشة: يجب أن يكون السطوع low أو medium أو high",
   "device.settings.displayChoose1To7Different": "الشاشة: اختر من 1 إلى 7 صفحات مختلفة",
   "device.settings.displayCycleIntervalMustBe2": "الشاشة: يجب أن تكون مدة تبديل الصفحات من 2 إلى 60 ثانية",
   "device.settings.displayTimeoutMustBe10Seconds": "الشاشة: يجب أن تكون مدة الإطفاء من 10 ثوانٍ إلى 30 دقيقة، أو أبدًا",
@@ -1055,14 +1054,11 @@
   "settings.device.wifiAndBluetoothShareOne": "يتشارك Wi-Fi والبلوتوث راديو واحدًا، لذا تستجيب واجهة الويب وAlpaca أبطأ أثناء تشغيله.",
   "settings.discard": "تجاهل",
   "settings.display.brightness": "السطوع",
-  "settings.display.brightnessHint": "في الليل يُستخدم الأدنى دائمًا.",
+  "settings.display.brightnessHint": "0% يطفئ الشاشة. المستوى نفسه ليلًا ونهارًا.",
   "settings.display.changePageEvery": "تغيير الصفحة كل",
   "settings.display.detected": "مكتشفة",
   "settings.display.displayOn": "الشاشة مضاءة.",
-  "settings.display.high": "مرتفع",
   "settings.display.lightUpAtStartUp": "الإضاءة عند التشغيل",
-  "settings.display.low": "منخفض",
-  "settings.display.medium": "متوسط",
   "settings.display.minutesShort": "{value} د",
   "settings.display.moveDown": "نقل {page} للأسفل",
   "settings.display.moveUp": "نقل {page} للأعلى",
@@ -1755,5 +1751,7 @@
   "validation.configSchema.statusLedModeValues": "مؤشر الحالة الضوئي: يجب أن يكون الوضع auto أو on أو off",
   "settings.statusLed.noNetwork": "بنفسجي",
   "settings.statusLed.powerLoss": "أحمر وامض",
-  "settings.statusLed.legend": "أزرق: بدء التشغيل. أخضر: سليم. كهرماني: مستشعر غير متصل (1 السماء، 2 الحرارة، 3 الغيوم، 4 المطر، 5 الرياح). بنفسجي: لا شبكة. أحمر: غير آمن؛ وامض: انقطاع الكهرباء."
+  "settings.statusLed.legend": "أزرق: بدء التشغيل. أخضر: سليم. كهرماني: مستشعر غير متصل (1 السماء، 2 الحرارة، 3 الغيوم، 4 المطر، 5 الرياح). بنفسجي: لا شبكة. أحمر: غير آمن؛ وامض: انقطاع الكهرباء.",
+  "validation.configSchema.displayBrightnessRange": "من 0 إلى 100%",
+  "device.settings.displayBrightnessMustBe0To": "الشاشة: يجب أن يكون السطوع من 0 إلى 100%"
 }

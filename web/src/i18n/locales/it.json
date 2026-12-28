@@ -410,7 +410,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "Rilevamento nuvole: la soglia nuvoloso deve essere tra -20 e 10 °C",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "Rilevamento nuvole: la correzione dell’umidità deve essere tra 0 e 2",
   "device.settings.deviceNameIsRequired": "Il nome del dispositivo è obbligatorio",
-  "device.settings.displayBrightnessMustBeLowMedium": "Display: la luminosità deve essere low, medium o high",
   "device.settings.displayChoose1To7Different": "Display: scegli da 1 a 7 pagine diverse",
   "device.settings.displayCycleIntervalMustBe2": "Display: l'intervallo tra le pagine deve essere da 2 a 60 secondi",
   "device.settings.displayTimeoutMustBe10Seconds": "Display: lo spegnimento deve essere da 10 secondi a 30 minuti, o mai",
@@ -1029,14 +1028,11 @@
   "settings.device.wifiAndBluetoothShareOne": "WiFi e Bluetooth condividono una sola radio, quindi l'interfaccia web e Alpaca rispondono più lentamente quando è attivo.",
   "settings.discard": "Annulla modifiche",
   "settings.display.brightness": "Luminosità",
-  "settings.display.brightnessHint": "Di notte sempre la più bassa.",
+  "settings.display.brightnessHint": "0% spegne lo schermo. Lo stesso livello di giorno e di notte.",
   "settings.display.changePageEvery": "Cambia pagina ogni",
   "settings.display.detected": "Rilevato",
   "settings.display.displayOn": "Display acceso.",
-  "settings.display.high": "Alta",
   "settings.display.lightUpAtStartUp": "Accendi all'avvio",
-  "settings.display.low": "Bassa",
-  "settings.display.medium": "Media",
   "settings.display.minutesShort": "{value} min",
   "settings.display.moveDown": "Sposta {page} giù",
   "settings.display.moveUp": "Sposta {page} su",
@@ -1717,5 +1713,7 @@
   "validation.configSchema.statusLedModeValues": "LED di stato: la modalità deve essere auto, on o off",
   "settings.statusLed.noNetwork": "Viola",
   "settings.statusLed.powerLoss": "Rosso lampeggiante",
-  "settings.statusLed.legend": "Blu: avvio. Verde: OK. Ambra: sensore offline (1 cielo, 2 temp., 3 nuvole, 4 pioggia, 5 vento). Viola: nessuna rete. Rosso: non sicuro; lampeggiante: blackout."
+  "settings.statusLed.legend": "Blu: avvio. Verde: OK. Ambra: sensore offline (1 cielo, 2 temp., 3 nuvole, 4 pioggia, 5 vento). Viola: nessuna rete. Rosso: non sicuro; lampeggiante: blackout.",
+  "validation.configSchema.displayBrightnessRange": "Da 0 a 100%",
+  "device.settings.displayBrightnessMustBe0To": "Display: la luminosità deve essere da 0 a 100%"
 }

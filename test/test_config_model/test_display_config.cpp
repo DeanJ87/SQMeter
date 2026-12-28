@@ -10,7 +10,6 @@
 // OLED display settings (specs/031-oled-display, contracts/config.md).
 
 using namespace SQM;
-using SQM::Display::Brightness;
 using SQM::Display::Page;
 
 namespace
@@ -36,7 +35,7 @@ namespace
 
     const char *const PAGES_MSG = "Display: choose 1 to 7 different pages";
     const char *const CYCLE_MSG = "Display: cycle interval must be 2 to 60 seconds";
-    const char *const BRIGHTNESS_MSG = "Display: brightness must be low, medium or high";
+    const char *const BRIGHTNESS_MSG = "Display: brightness must be 0 to 100%";
     const char *const TIMEOUT_MSG = "Display: timeout must be 10 seconds to 30 minutes, or never";
     const char *const PIN_INVALID_MSG = "Display: wake button pin is not a valid GPIO";
     const char *const PIN_USED_MSG = "Display: wake button pin is already in use";
@@ -50,7 +49,7 @@ void test_display_defaults()
     TEST_ASSERT_EQUAL_UINT8(1, d.pageCount);
     TEST_ASSERT_TRUE(d.pages[0] == Page::Sky);
     TEST_ASSERT_EQUAL_UINT8(5, d.cycleSeconds);
-    TEST_ASSERT_TRUE(d.brightness == Brightness::Medium);
+    TEST_ASSERT_EQUAL_UINT8(50, d.brightness);
     TEST_ASSERT_EQUAL_UINT16(60, d.timeoutSeconds);
     TEST_ASSERT_TRUE(d.wakeOnBoot);
     TEST_ASSERT_FALSE(d.stayOnAtNight);
@@ -67,7 +66,7 @@ void test_display_defaults()
     TEST_ASSERT_EQUAL(1, display["pages"].size());
     TEST_ASSERT_EQUAL_STRING("sky", display["pages"][0]);
     TEST_ASSERT_EQUAL(5, display["cycleSeconds"].as<int>());
-    TEST_ASSERT_EQUAL_STRING("medium", display["brightness"]);
+    TEST_ASSERT_EQUAL(50, display["brightness"].as<int>());
     TEST_ASSERT_EQUAL(60, display["timeoutSeconds"].as<int>());
     TEST_ASSERT_TRUE(display["wakeOnBoot"].as<bool>());
     TEST_ASSERT_FALSE(display["stayOnAtNight"].as<bool>());
@@ -83,7 +82,7 @@ void test_display_json_round_trip()
     c.display.pages[1] = Page::Sky;
     c.display.pages[2] = Page::Safety;
     c.display.cycleSeconds = 12;
-    c.display.brightness = Brightness::High;
+    c.display.brightness = 0;
     c.display.timeoutSeconds = 0;
     c.display.wakeOnBoot = false;
     c.display.stayOnAtNight = true;
@@ -100,7 +99,7 @@ void test_display_json_round_trip()
     TEST_ASSERT_TRUE(d.pages[1] == Page::Sky);
     TEST_ASSERT_TRUE(d.pages[2] == Page::Safety);
     TEST_ASSERT_EQUAL_UINT8(12, d.cycleSeconds);
-    TEST_ASSERT_TRUE(d.brightness == Brightness::High);
+    TEST_ASSERT_EQUAL_UINT8(0, d.brightness);
     TEST_ASSERT_EQUAL_UINT16(0, d.timeoutSeconds);
     TEST_ASSERT_FALSE(d.wakeOnBoot);
     TEST_ASSERT_TRUE(d.stayOnAtNight);
@@ -167,7 +166,7 @@ void test_display_range_validation()
 
     TEST_ASSERT_EQUAL_STRING("", displayReject("{\"display\":{\"brightness\":\"low\"}}").c_str());
     TEST_ASSERT_EQUAL_STRING(BRIGHTNESS_MSG, displayReject("{\"display\":{\"brightness\":\"max\"}}").c_str());
-    TEST_ASSERT_EQUAL_STRING(BRIGHTNESS_MSG, displayReject("{\"display\":{\"brightness\":2}}").c_str());
+    TEST_ASSERT_EQUAL_STRING(BRIGHTNESS_MSG, displayReject("{\"display\":{\"brightness\":101}}").c_str());
 
     TEST_ASSERT_EQUAL_STRING("", displayReject("{\"display\":{\"timeoutSeconds\":0}}").c_str());
     TEST_ASSERT_EQUAL_STRING("", displayReject("{\"display\":{\"timeoutSeconds\":10}}").c_str());
@@ -247,7 +246,7 @@ void test_display_worst_case_config_fits()
     for (size_t i = 0; i < Display::PAGE_COUNT; ++i)
         c.display.pages[i] = static_cast<Page>(Display::PAGE_COUNT - 1 - i);
     c.display.cycleSeconds = 60;
-    c.display.brightness = Brightness::Medium;
+    c.display.brightness = 100;
     c.display.timeoutSeconds = 1800;
     c.display.buttonPin = 33;
 
@@ -257,4 +256,34 @@ void test_display_worst_case_config_fits()
     char message[64];
     snprintf(message, sizeof message, "persisted JSON %u bytes", static_cast<unsigned>(size));
     TEST_ASSERT_LESS_THAN_size_t_MESSAGE(Config::MAX_PERSISTED_JSON_BYTES, size, message);
+}
+
+// Spec 041: a % (0 = off); the old level names still load.
+void test_display_brightness_percent_and_legacy_names()
+{
+    const struct
+    {
+        const char *json;
+        uint8_t percent;
+    } cases[] = {
+        {"{\"display\":{\"brightness\":\"low\"}}", 6},
+        {"{\"display\":{\"brightness\":\"medium\"}}", 50},
+        {"{\"display\":{\"brightness\":\"high\"}}", 100},
+        {"{\"display\":{\"brightness\":0}}", 0},
+        {"{\"display\":{\"brightness\":73}}", 73}};
+    for (const auto &k : cases)
+    {
+        Config c = Config::createDefault();
+        std::string error;
+        TEST_ASSERT_TRUE_MESSAGE(Config::applyJson(k.json, c, false, &error), error.c_str());
+        TEST_ASSERT_EQUAL_UINT8(k.percent, c.display.brightness);
+        TEST_ASSERT_TRUE_MESSAGE(c.validate(&error), error.c_str());
+    }
+    Config c = Config::createDefault();
+    std::string error;
+    TEST_ASSERT_FALSE(Config::applyJson("{\"display\":{\"brightness\":\"max\"}}", c, false, &error));
+    TEST_ASSERT_EQUAL_STRING("Display: brightness must be 0 to 100%", error.c_str());
+    c.display.brightness = 101;
+    TEST_ASSERT_FALSE(c.validate(&error));
+    TEST_ASSERT_EQUAL_STRING("Display: brightness must be 0 to 100%", error.c_str());
 }

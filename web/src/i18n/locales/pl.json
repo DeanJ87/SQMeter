@@ -416,7 +416,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "Wykrywanie chmur: próg zachmurzenia musi wynosić od -20 do 10 °C",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "Wykrywanie chmur: korekta wilgotności musi wynosić od 0 do 2",
   "device.settings.deviceNameIsRequired": "Nazwa urządzenia jest wymagana",
-  "device.settings.displayBrightnessMustBeLowMedium": "Wyświetlacz: jasność musi być low, medium lub high",
   "device.settings.displayChoose1To7Different": "Wyświetlacz: wybierz od 1 do 7 różnych stron",
   "device.settings.displayCycleIntervalMustBe2": "Wyświetlacz: czas zmiany strony musi wynosić od 2 do 60 sekund",
   "device.settings.displayTimeoutMustBe10Seconds": "Wyświetlacz: czas wygaszenia musi wynosić od 10 sekund do 30 minut lub nigdy",
@@ -1043,14 +1042,11 @@
   "settings.device.wifiAndBluetoothShareOne": "Wi-Fi i Bluetooth korzystają z jednego radia, więc interfejs WWW i Alpaca odpowiadają wolniej, gdy jest włączony.",
   "settings.discard": "Odrzuć",
   "settings.display.brightness": "Jasność",
-  "settings.display.brightnessHint": "W nocy zawsze najniższa.",
+  "settings.display.brightnessHint": "0% wyłącza ekran. Ta sama jasność w dzień i w nocy.",
   "settings.display.changePageEvery": "Zmieniaj stronę co",
   "settings.display.detected": "Wykryto",
   "settings.display.displayOn": "Wyświetlacz włączony.",
-  "settings.display.high": "Wysoka",
   "settings.display.lightUpAtStartUp": "Włącz przy starcie",
-  "settings.display.low": "Niska",
-  "settings.display.medium": "Średnia",
   "settings.display.minutesShort": "{value} min",
   "settings.display.moveDown": "Przesuń {page} w dół",
   "settings.display.moveUp": "Przesuń {page} w górę",
@@ -1737,5 +1733,7 @@
   "validation.configSchema.statusLedModeValues": "Dioda stanu: tryb musi być auto, on lub off",
   "settings.statusLed.noNetwork": "Fioletowa",
   "settings.statusLed.powerLoss": "Migająca czerwona",
-  "settings.statusLed.legend": "Niebieska: start. Zielona: OK. Bursztyn: czujnik offline (1 niebo, 2 temp., 3 chmury, 4 deszcz, 5 wiatr). Fiolet: brak sieci. Czerwona: groźnie; miga: zanik prądu."
+  "settings.statusLed.legend": "Niebieska: start. Zielona: OK. Bursztyn: czujnik offline (1 niebo, 2 temp., 3 chmury, 4 deszcz, 5 wiatr). Fiolet: brak sieci. Czerwona: groźnie; miga: zanik prądu.",
+  "validation.configSchema.displayBrightnessRange": "Od 0 do 100%",
+  "device.settings.displayBrightnessMustBe0To": "Wyświetlacz: jasność musi wynosić od 0 do 100%"
 }

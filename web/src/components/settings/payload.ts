@@ -20,6 +20,15 @@ import {
   I2C2_PIN_UNSET,
 } from './defaults';
 
+// A % since spec 041; older firmware sends low, medium or high.
+const LEGACY_BRIGHTNESS: Record<string, number> = { low: 6, medium: 50, high: 100 };
+const displayBrightness = (value: unknown): number =>
+  typeof value === 'number'
+    ? value
+    : typeof value === 'string' && value in LEGACY_BRIGHTNESS
+      ? LEGACY_BRIGHTNESS[value]
+      : defaultDisplayConfig.brightness;
+
 // Normalises a config from the device (or the form) into the full shape the
 // UI edits and the firmware accepts, filling in fields that older firmware
 // didn't have.
@@ -100,7 +109,12 @@ export const toConfigPayload = (source: Config): Config => {
     ble: { ...defaultBleConfig, ...source.ble },
     wind: { ...defaultWindConfig, ...source.wind },
     location: { ...defaultLocationConfig, ...source.location },
-    display: { ...defaultDisplayConfig, ...source.display, pages: [...(source.display?.pages ?? defaultDisplayConfig.pages)] },
+    display: {
+      ...defaultDisplayConfig,
+      ...source.display,
+      pages: [...(source.display?.pages ?? defaultDisplayConfig.pages)],
+      brightness: displayBrightness(source.display?.brightness),
+    },
     statusLed: { ...defaultStatusLedConfig, ...source.statusLed },
     // Only to firmware that has it (spec 037).
     ...(source.sharing ? { sharing: { ...defaultSharingConfig, ...source.sharing } } : {}),

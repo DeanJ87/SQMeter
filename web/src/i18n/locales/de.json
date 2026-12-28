@@ -410,7 +410,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "Wolkenerkennung: Die Bewölkt-Schwelle muss zwischen -20 und 10 °C liegen",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "Wolkenerkennung: Die Feuchtekorrektur muss zwischen 0 und 2 liegen",
   "device.settings.deviceNameIsRequired": "Gerätename ist erforderlich",
-  "device.settings.displayBrightnessMustBeLowMedium": "Display: Die Helligkeit muss low, medium oder high sein",
   "device.settings.displayChoose1To7Different": "Display: Wählen Sie 1 bis 7 verschiedene Seiten",
   "device.settings.displayCycleIntervalMustBe2": "Display: Der Seitenwechsel muss 2 bis 60 Sekunden betragen",
   "device.settings.displayTimeoutMustBe10Seconds": "Display: Die Abschaltzeit muss 10 Sekunden bis 30 Minuten oder nie betragen",
@@ -1029,14 +1028,11 @@
   "settings.device.wifiAndBluetoothShareOne": "WLAN und Bluetooth teilen sich ein Funkmodul, daher reagieren Weboberfläche und Alpaca langsamer, solange es eingeschaltet ist.",
   "settings.discard": "Verwerfen",
   "settings.display.brightness": "Helligkeit",
-  "settings.display.brightnessHint": "Nachts immer die niedrigste.",
+  "settings.display.brightnessHint": "0 % schaltet den Bildschirm aus. Gleiche Helligkeit bei Tag und Nacht.",
   "settings.display.changePageEvery": "Seite wechseln alle",
   "settings.display.detected": "Erkannt",
   "settings.display.displayOn": "Display an.",
-  "settings.display.high": "Hoch",
   "settings.display.lightUpAtStartUp": "Beim Start einschalten",
-  "settings.display.low": "Niedrig",
-  "settings.display.medium": "Mittel",
   "settings.display.minutesShort": "{value} min",
   "settings.display.moveDown": "{page} nach unten",
   "settings.display.moveUp": "{page} nach oben",
@@ -1717,5 +1713,7 @@
   "validation.configSchema.statusLedModeValues": "Status-LED: Modus muss auto, on oder off sein",
   "settings.statusLed.noNetwork": "Lila",
   "settings.statusLed.powerLoss": "Rot blinkend",
-  "settings.statusLed.legend": "Blau: Start. Grün: OK. Gelbes Blinken: Sensor offline (1 Himmel, 2 Temp., 3 Wolken, 4 Regen, 5 Wind). Lila: kein Netz. Rot: unsicher; rot blinkend: Stromausfall."
+  "settings.statusLed.legend": "Blau: Start. Grün: OK. Gelbes Blinken: Sensor offline (1 Himmel, 2 Temp., 3 Wolken, 4 Regen, 5 Wind). Lila: kein Netz. Rot: unsicher; rot blinkend: Stromausfall.",
+  "validation.configSchema.displayBrightnessRange": "0 bis 100 %",
+  "device.settings.displayBrightnessMustBe0To": "Display: Helligkeit muss 0 bis 100 % sein"
 }

@@ -11,20 +11,6 @@ namespace SQM::Display
                     return true;
             return false;
         }
-
-        uint8_t dayContrast(Brightness brightness)
-        {
-            switch (brightness)
-            {
-            case Brightness::Low:
-                return Controller::CONTRAST_LOW;
-            case Brightness::High:
-                return Controller::CONTRAST_HIGH;
-            case Brightness::Medium:
-            default:
-                return Controller::CONTRAST_MEDIUM;
-            }
-        }
     } // namespace
 
     uint8_t visiblePages(const Settings &settings, uint8_t availableMask, Page (&out)[PAGE_COUNT])
@@ -133,7 +119,9 @@ namespace SQM::Display
     {
         Output out;
         out.nightMode = !in.night.known || in.night.isNight;
-        out.contrast = out.nightMode ? CONTRAST_NIGHT : dayContrast(settings.brightness);
+        // The owner's brightness, day and night (spec 041); 0 % is off.
+        out.contrast = contrastFor(settings.brightness);
+        out.dim = settings.brightness <= DIM_PERCENT;
         out.rotate180 = settings.rotate180;
         if (!settings.enabled)
             booted = false; // switching it on again counts as a boot
@@ -156,7 +144,7 @@ namespace SQM::Display
             lit = false;
         if (lit)
             cycle(settings, in);
-        out.on = lit;
+        out.on = lit && settings.brightness > 0;
         out.page = page;
         out.shift = shiftPos;
         return out;

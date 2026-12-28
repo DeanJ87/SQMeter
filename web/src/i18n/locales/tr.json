@@ -410,7 +410,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "Bulut algılama: bulutlu eşiği -20 ile 10 °C arasında olmalı",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "Bulut algılama: nem düzeltmesi 0 ile 2 arasında olmalı",
   "device.settings.deviceNameIsRequired": "Cihaz adı gerekli",
-  "device.settings.displayBrightnessMustBeLowMedium": "Ekran: parlaklık low, medium veya high olmalı",
   "device.settings.displayChoose1To7Different": "Ekran: 1 ile 7 arasında farklı sayfa seçin",
   "device.settings.displayCycleIntervalMustBe2": "Ekran: sayfa geçiş aralığı 2 ile 60 saniye arasında olmalı",
   "device.settings.displayTimeoutMustBe10Seconds": "Ekran: kapanma süresi 10 saniye ile 30 dakika arasında veya hiçbir zaman olmalı",
@@ -1029,14 +1028,11 @@
   "settings.device.wifiAndBluetoothShareOne": "Wi-Fi ve Bluetooth tek bir radyoyu paylaşır; bu yüzden açıkken web arayüzü ve Alpaca daha yavaş yanıt verir.",
   "settings.discard": "Vazgeç",
   "settings.display.brightness": "Parlaklık",
-  "settings.display.brightnessHint": "Gece her zaman en düşük kullanılır.",
+  "settings.display.brightnessHint": "%0 ekranı kapatır. Gece ve gündüz aynı seviye.",
   "settings.display.changePageEvery": "Sayfa değiştirme aralığı",
   "settings.display.detected": "Algılandı",
   "settings.display.displayOn": "Ekran açık.",
-  "settings.display.high": "Yüksek",
   "settings.display.lightUpAtStartUp": "Açılışta yan",
-  "settings.display.low": "Düşük",
-  "settings.display.medium": "Orta",
   "settings.display.minutesShort": "{value} dk",
   "settings.display.moveDown": "{page} aşağı taşı",
   "settings.display.moveUp": "{page} yukarı taşı",
@@ -1717,5 +1713,7 @@
   "validation.configSchema.statusLedModeValues": "Durum LED’i: mod auto, on veya off olmalı",
   "settings.statusLed.noNetwork": "Mor",
   "settings.statusLed.powerLoss": "Yanıp sönen kırmızı",
-  "settings.statusLed.legend": "Mavi: açılış. Yeşil: tamam. Turuncu: sensör yok (1 gök, 2 sıcaklık, 3 bulut, 4 yağmur, 5 rüzgâr). Mor: ağ yok. Kırmızı: güvensiz; yanıp sönen: elektrik kesildi."
+  "settings.statusLed.legend": "Mavi: açılış. Yeşil: tamam. Turuncu: sensör yok (1 gök, 2 sıcaklık, 3 bulut, 4 yağmur, 5 rüzgâr). Mor: ağ yok. Kırmızı: güvensiz; yanıp sönen: elektrik kesildi.",
+  "validation.configSchema.displayBrightnessRange": "%0 ile %100 arası",
+  "device.settings.displayBrightnessMustBe0To": "Ekran: parlaklık %0 ile %100 arasında olmalı"
 }

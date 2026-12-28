@@ -60,6 +60,8 @@ namespace
             // Dropped in v0.4.0: the vane is an AS5600 on I2C, not a
             // resistor ladder on an analog pin.
             ".wind.directionPin",
+            // Spec 041: a % now; "medium" loads as 50 (test_display_config).
+            ".display.brightness",
             ".wind.vanePullupOhms",
         };
         for (const char *p : PATHS)
@@ -178,7 +180,7 @@ void test_pre_031_config_gets_display_defaults()
         TEST_ASSERT_EQUAL_UINT8(1, loaded.display.pageCount);
         TEST_ASSERT_TRUE(loaded.display.pages[0] == Display::Page::Sky);
         TEST_ASSERT_EQUAL_UINT8(5, loaded.display.cycleSeconds);
-        TEST_ASSERT_TRUE(loaded.display.brightness == Display::Brightness::Medium);
+        TEST_ASSERT_EQUAL_UINT8(50, loaded.display.brightness);
         TEST_ASSERT_EQUAL_UINT16(60, loaded.display.timeoutSeconds);
         TEST_ASSERT_TRUE(loaded.display.wakeOnBoot);
         TEST_ASSERT_FALSE(loaded.display.stayOnAtNight);
