@@ -1734,5 +1734,8 @@
   "device.settings.statusLedBrightnessMustBe1": "Dioda stanu: jasność musi wynosić od 1 do 100%",
   "device.settings.statusLedModeMustBeAuto": "Dioda stanu: tryb musi być auto, on lub off",
   "settings.statusLed.starting": "Niebieska",
-  "validation.configSchema.statusLedModeValues": "Dioda stanu: tryb musi być auto, on lub off"
+  "validation.configSchema.statusLedModeValues": "Dioda stanu: tryb musi być auto, on lub off",
+  "settings.statusLed.noNetwork": "Fioletowa",
+  "settings.statusLed.powerLoss": "Migająca czerwona",
+  "settings.statusLed.legend": "Niebieska: uruchamianie. Zielona: wszystko w porządku. Bursztynowe mignięcia: czujnik offline (1 niebo, 2 temperatura, 3 chmury, 4 deszcz, 5 wiatr). Fioletowa: brak sieci. Czerwona: niebezpieczna pogoda; migająca czerwona: restart po zaniku zasilania."
 }

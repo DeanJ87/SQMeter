@@ -87,7 +87,7 @@ namespace SQM
         if (testing)
             testing = StatusLed::testColour(nowMs - testStartMs, in.settings.brightness, next);
         if (!testing)
-            next = StatusLed::colour(code, nowMs, in.settings.brightness);
+            next = StatusLed::colour(code, nowMs, in.settings.brightness, static_cast<uint8_t>(in.offline));
         if (next.r == shown.r && next.g == shown.g && next.b == shown.b)
             return;
         rgbLedWrite(pin, next.r, next.g, next.b);

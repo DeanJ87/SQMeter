@@ -1714,5 +1714,8 @@
   "device.settings.statusLedBrightnessMustBe1": "LED de status: o brilho deve ser de 1 a 100%",
   "device.settings.statusLedModeMustBeAuto": "LED de status: o modo deve ser auto, on ou off",
   "settings.statusLed.starting": "Azul",
-  "validation.configSchema.statusLedModeValues": "LED de status: o modo deve ser auto, on ou off"
+  "validation.configSchema.statusLedModeValues": "LED de status: o modo deve ser auto, on ou off",
+  "settings.statusLed.noNetwork": "Roxo",
+  "settings.statusLed.powerLoss": "Vermelho piscando",
+  "settings.statusLed.legend": "Azul: iniciando. Verde: tudo certo. Piscadas âmbar: um sensor offline (1 céu, 2 temperatura, 3 nuvens, 4 chuva, 5 vento). Roxo: sem rede. Vermelho: clima inseguro; vermelho piscando: reiniciou após queda de energia."
 }

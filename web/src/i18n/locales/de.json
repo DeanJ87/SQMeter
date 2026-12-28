@@ -1714,5 +1714,8 @@
   "device.settings.statusLedBrightnessMustBe1": "Status-LED: Helligkeit muss 1 bis 100 % sein",
   "device.settings.statusLedModeMustBeAuto": "Status-LED: Modus muss auto, on oder off sein",
   "settings.statusLed.starting": "Blau",
-  "validation.configSchema.statusLedModeValues": "Status-LED: Modus muss auto, on oder off sein"
+  "validation.configSchema.statusLedModeValues": "Status-LED: Modus muss auto, on oder off sein",
+  "settings.statusLed.noNetwork": "Lila",
+  "settings.statusLed.powerLoss": "Rot blinkend",
+  "settings.statusLed.legend": "Blau: Start. Grün: alles in Ordnung. Gelbes Blinken: ein Sensor offline (1 Himmel, 2 Temperatur, 3 Wolken, 4 Regen, 5 Wind). Lila: kein Netzwerk. Rot: unsicheres Wetter; rot blinkend: Neustart nach Stromausfall."
 }

@@ -1704,5 +1704,8 @@
   "device.settings.statusLedBrightnessMustBe1": "ステータスLED：明るさは1〜100%にしてください",
   "device.settings.statusLedModeMustBeAuto": "ステータスLED：モードはauto、on、offのいずれかにしてください",
   "settings.statusLed.starting": "青",
-  "validation.configSchema.statusLedModeValues": "ステータスLED：モードはauto、on、offのいずれかにしてください"
+  "validation.configSchema.statusLedModeValues": "ステータスLED：モードはauto、on、offのいずれかにしてください",
+  "settings.statusLed.noNetwork": "紫",
+  "settings.statusLed.powerLoss": "赤の点滅",
+  "settings.statusLed.legend": "青：起動中。緑：正常。黄の点滅：センサーがオフライン（1 空、2 温度、3 雲、4 雨、5 風）。紫：ネットワークなし。赤：危険な天候。赤の点滅：停電後に再起動。"
 }

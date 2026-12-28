@@ -1714,5 +1714,8 @@
   "device.settings.statusLedBrightnessMustBe1": "Durum LED’i: parlaklık %1 ile %100 arasında olmalı",
   "device.settings.statusLedModeMustBeAuto": "Durum LED’i: mod auto, on veya off olmalı",
   "settings.statusLed.starting": "Mavi",
-  "validation.configSchema.statusLedModeValues": "Durum LED’i: mod auto, on veya off olmalı"
+  "validation.configSchema.statusLedModeValues": "Durum LED’i: mod auto, on veya off olmalı",
+  "settings.statusLed.noNetwork": "Mor",
+  "settings.statusLed.powerLoss": "Yanıp sönen kırmızı",
+  "settings.statusLed.legend": "Mavi: açılıyor. Yeşil: sorun yok. Turuncu yanıp sönme: bir sensör çevrimdışı (1 gökyüzü, 2 sıcaklık, 3 bulut, 4 yağmur, 5 rüzgâr). Mor: ağ yok. Kırmızı: güvensiz hava; yanıp sönen kırmızı: elektrik kesintisinden sonra yeniden başladı."
 }

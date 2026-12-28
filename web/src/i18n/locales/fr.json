@@ -1714,5 +1714,8 @@
   "device.settings.statusLedBrightnessMustBe1": "LED d’état : la luminosité doit être de 1 à 100 %",
   "device.settings.statusLedModeMustBeAuto": "LED d’état : le mode doit être auto, on ou off",
   "settings.statusLed.starting": "Bleu",
-  "validation.configSchema.statusLedModeValues": "LED d’état : le mode doit être auto, on ou off"
+  "validation.configSchema.statusLedModeValues": "LED d’état : le mode doit être auto, on ou off",
+  "settings.statusLed.noNetwork": "Violet",
+  "settings.statusLed.powerLoss": "Rouge clignotant",
+  "settings.statusLed.legend": "Bleu : démarrage. Vert : tout va bien. Clignotements ambre : un capteur hors ligne (1 ciel, 2 température, 3 nuages, 4 pluie, 5 vent). Violet : pas de réseau. Rouge : météo dangereuse ; rouge clignotant : redémarrage après une coupure de courant."
 }

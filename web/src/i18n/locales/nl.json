@@ -1714,5 +1714,8 @@
   "device.settings.statusLedBrightnessMustBe1": "Status-led: helderheid moet 1 tot 100% zijn",
   "device.settings.statusLedModeMustBeAuto": "Status-led: modus moet auto, on of off zijn",
   "settings.statusLed.starting": "Blauw",
-  "validation.configSchema.statusLedModeValues": "Status-led: modus moet auto, on of off zijn"
+  "validation.configSchema.statusLedModeValues": "Status-led: modus moet auto, on of off zijn",
+  "settings.statusLed.noNetwork": "Paars",
+  "settings.statusLed.powerLoss": "Knipperend rood",
+  "settings.statusLed.legend": "Blauw: opstarten. Groen: in orde. Oranje knipperen: een sensor offline (1 hemel, 2 temperatuur, 3 bewolking, 4 regen, 5 wind). Paars: geen netwerk. Rood: onveilig weer; knipperend rood: herstart na stroomuitval."
 }

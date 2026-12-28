@@ -1,5 +1,6 @@
 #include "WebServer.h"
 
+#include "EthernetLink.h"
 #include "OledDisplay.h"
 
 #include <cstring>
@@ -31,8 +32,19 @@ namespace SQM
         StatusLed::Inputs in;
         in.nightKnown = night.known;
         in.isNight = night.isNight;
-        in.sensorsOk = readings.light.status == Readings::Status::Ok && readings.environment.status == Readings::Status::Ok &&
-                       readings.infrared.status == Readings::Status::Ok;
+        // The first sensor not reading, in blink-count order; rain and wind only when on.
+        const Readings::Status ok = Readings::Status::Ok;
+        if (readings.light.status != ok)
+            in.offline = StatusLed::Sensor::Sky;
+        else if (readings.environment.status != ok)
+            in.offline = StatusLed::Sensor::Environment;
+        else if (readings.infrared.status != ok)
+            in.offline = StatusLed::Sensor::Cloud;
+        else if (readings.rain.present && readings.rain.status != ok)
+            in.offline = StatusLed::Sensor::Rain;
+        else if (readings.wind.present && readings.wind.status != ok)
+            in.offline = StatusLed::Sensor::Wind;
+        in.networkUp = networkOnline();
         // Weather only: a bright sky makes it "unsafe" all day, and missing or
         // faulty sensor data already shows as amber.
         constexpr uint32_t WEATHER = Alpaca::UnsafeCloudCover | Alpaca::UnsafeHumidity | Alpaca::UnsafeDewpoint | Alpaca::UnsafeRain |

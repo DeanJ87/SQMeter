@@ -1682,5 +1682,8 @@
   "wifiSetup.wifiNetworks": "WiFi setup page (first setup from the device's hotspot): a field or control label; max 21 chars.",
   "wifiSetup.wifiSetup": "WiFi setup page (first setup from the device's hotspot): a heading; max 16 chars.",
   "settings.statusLed.starting": "Settings > Status LED: badge naming the colour the LED shows now (the board is starting up). Colour name only.",
-  "validation.configSchema.statusLedModeValues": "Settings: validation error for the status LED mode (only shown for an invalid saved value). Keep auto, on, off as they are."
+  "validation.configSchema.statusLedModeValues": "Settings: validation error for the status LED mode (only shown for an invalid saved value). Keep auto, on, off as they are.",
+  "settings.statusLed.noNetwork": "Settings > Status LED: badge naming the colour the LED shows now (no network). Colour name only.",
+  "settings.statusLed.powerLoss": "Settings > Status LED: badge naming what the LED shows now (fast red flashing after a power loss). Short.",
+  "settings.statusLed.legend": "Settings > Status LED: help text (? tip) on the card title listing what each LED colour and blink pattern means; the numbers are blink counts naming the offline sensor."
 }

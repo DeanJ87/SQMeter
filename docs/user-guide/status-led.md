@@ -3,12 +3,17 @@
 The ETH-THT board has a small RGB status LED beside the module (GPIO38). It tells you at a glance how the
 SQMeter is doing:
 
-| Colour | Meaning |
+| Pattern | Meaning |
 |---|---|
-| Blue | Starting up: shown from power-on until the first sensor check, a few seconds later |
+| Blue, fast pulse | Starting up: from power-on until the first sensor check, a few seconds later |
 | Green, slow pulse | Healthy: every sensor is reading |
-| Amber | A sensor is offline (not found, not answering or out of date) |
-| Red | Unsafe for the weather (rain, cloud, wind, humidity or dew point), or the last restart was a power loss (shown for 5 minutes after start-up) |
+| Amber, blinks then a pause | A sensor is offline (not found, not answering or out of date). The number of blinks says which: **1** sky (TSL2591), **2** temperature and humidity (BME280), **3** cloud (MLX90614), **4** rain (RG-15, when on), **5** wind (when on). With several offline it counts the first |
+| Purple, slow blink | No network: no WiFi and no cable |
+| Red, steady | Unsafe for the weather: rain, cloud, wind, humidity or dew point |
+| Red, fast blink | The last restart was a power loss (shown for 5 minutes after start-up) |
+
+When more than one applies it shows the most serious: power loss, then unsafe, then no network, then a
+sensor offline.
 
 A bright daytime sky never turns it red, and missing sensor data shows as amber rather than red.
 
@@ -31,6 +36,6 @@ The card only appears on boards with the LED. If a sensor is set on GPIO38, the 
 ## Over the API
 
 - `GET /api/status` → `board.statusLed`: what the LED shows now (`off`, `starting`, `healthy`, `sensorOffline`,
-  `fault`, or `none` on boards without one).
+  `noNetwork`, `unsafe`, `powerLoss`, or `none` on boards without one).
 - `POST /api/led/test` plays the test sequence ([REST API](../api/rest.md#post-apiledtest)).
 - The settings are the `statusLed` section ([Configuration](configuration.md#status-led)).

@@ -1714,5 +1714,8 @@
   "device.settings.statusLedBrightnessMustBe1": "LED di stato: la luminosità deve essere da 1 a 100%",
   "device.settings.statusLedModeMustBeAuto": "LED di stato: la modalità deve essere auto, on o off",
   "settings.statusLed.starting": "Blu",
-  "validation.configSchema.statusLedModeValues": "LED di stato: la modalità deve essere auto, on o off"
+  "validation.configSchema.statusLedModeValues": "LED di stato: la modalità deve essere auto, on o off",
+  "settings.statusLed.noNetwork": "Viola",
+  "settings.statusLed.powerLoss": "Rosso lampeggiante",
+  "settings.statusLed.legend": "Blu: avvio. Verde: tutto a posto. Lampeggi ambra: un sensore offline (1 cielo, 2 temperatura, 3 nuvole, 4 pioggia, 5 vento). Viola: nessuna rete. Rosso: meteo non sicuro; rosso lampeggiante: riavvio dopo un’interruzione di corrente."
 }

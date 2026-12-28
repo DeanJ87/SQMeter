@@ -144,7 +144,7 @@ export interface SystemStatus {
     id: 'esp32dev' | 'esp32s3-eth' | 'esp32s3-zero';
     gpios: string;
     wakeGpios: string;
-    statusLed?: 'none' | 'off' | 'starting' | 'healthy' | 'sensorOffline' | 'fault';
+    statusLed?: 'none' | 'off' | 'starting' | 'healthy' | 'sensorOffline' | 'noNetwork' | 'unsafe' | 'powerLoss';
     i2c?: string;
     i2c2?: string;
   };

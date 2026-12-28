@@ -1714,5 +1714,8 @@
   "wifiSetup.wifiNetworks": "WiFi networks",
   "wifiSetup.wifiSetup": "WiFi setup",
   "settings.statusLed.starting": "Blue",
-  "validation.configSchema.statusLedModeValues": "Status LED: mode must be auto, on or off"
+  "validation.configSchema.statusLedModeValues": "Status LED: mode must be auto, on or off",
+  "settings.statusLed.noNetwork": "Purple",
+  "settings.statusLed.powerLoss": "Flashing red",
+  "settings.statusLed.legend": "Blue: starting. Green: healthy. Amber blinks: a sensor offline (1 sky, 2 temperature, 3 cloud, 4 rain, 5 wind). Purple: no network. Red: unsafe weather; flashing red: restarted after a power loss."
 }

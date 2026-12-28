@@ -1714,5 +1714,8 @@
   "device.settings.statusLedBrightnessMustBe1": "LED de estado: el brillo debe ser de 1 a 100 %",
   "device.settings.statusLedModeMustBeAuto": "LED de estado: el modo debe ser auto, on u off",
   "settings.statusLed.starting": "Azul",
-  "validation.configSchema.statusLedModeValues": "LED de estado: el modo debe ser auto, on u off"
+  "validation.configSchema.statusLedModeValues": "LED de estado: el modo debe ser auto, on u off",
+  "settings.statusLed.noNetwork": "Morado",
+  "settings.statusLed.powerLoss": "Rojo intermitente",
+  "settings.statusLed.legend": "Azul: arrancando. Verde: todo bien. Parpadeos ámbar: un sensor sin conexión (1 cielo, 2 temperatura, 3 nubes, 4 lluvia, 5 viento). Morado: sin red. Rojo: tiempo inseguro; rojo intermitente: reinicio tras un corte de corriente."
 }

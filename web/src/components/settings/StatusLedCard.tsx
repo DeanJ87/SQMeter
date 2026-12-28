@@ -9,13 +9,15 @@ import { t } from '../../i18n';
 
 // Settings -> Device -> Status LED: the ETH-THT carrier's WS2812 (spec 040).
 
-type Shown = 'off' | 'starting' | 'healthy' | 'sensorOffline' | 'fault';
+type Shown = 'off' | 'starting' | 'healthy' | 'sensorOffline' | 'noNetwork' | 'unsafe' | 'powerLoss';
 
 const SHOWN: Record<Shown, { tone: 'ok' | 'warn' | 'bad' | 'off'; label: () => string }> = {
   starting: { tone: 'off', label: () => t('settings.statusLed.starting') },
   healthy: { tone: 'ok', label: () => t('settings.statusLed.healthy') },
   sensorOffline: { tone: 'warn', label: () => t('settings.statusLed.sensorOffline') },
-  fault: { tone: 'bad', label: () => t('settings.statusLed.fault') },
+  noNetwork: { tone: 'warn', label: () => t('settings.statusLed.noNetwork') },
+  unsafe: { tone: 'bad', label: () => t('settings.statusLed.fault') },
+  powerLoss: { tone: 'bad', label: () => t('settings.statusLed.powerLoss') },
   off: { tone: 'off', label: () => t('settings.statusLed.dark') },
 };
 
@@ -28,7 +30,12 @@ const StatusLedCard: FunctionalComponent<SettingsTabProps & { actions: DeviceAct
   const badge = SHOWN[shown];
 
   return (
-    <SettingsCard id="status-led" title={t('settings.statusLed.title')} badge={<StatusBadge tone={badge.tone} label={badge.label()} />}>
+    <SettingsCard
+      id="status-led"
+      title={t('settings.statusLed.title')}
+      hint={t('settings.statusLed.legend')}
+      badge={<StatusBadge tone={badge.tone} label={badge.label()} />}
+    >
       <div class="form-grid">
         <Field label={t('settings.statusLed.mode')} hint={t('settings.statusLed.modeHint')}>
           <SelectInput

@@ -1704,5 +1704,8 @@
   "device.settings.statusLedBrightnessMustBe1": "状态指示灯：亮度必须为 1 到 100%",
   "device.settings.statusLedModeMustBeAuto": "状态指示灯：模式必须为 auto、on 或 off",
   "settings.statusLed.starting": "蓝色",
-  "validation.configSchema.statusLedModeValues": "状态指示灯：模式必须为 auto、on 或 off"
+  "validation.configSchema.statusLedModeValues": "状态指示灯：模式必须为 auto、on 或 off",
+  "settings.statusLed.noNetwork": "紫色",
+  "settings.statusLed.powerLoss": "红色闪烁",
+  "settings.statusLed.legend": "蓝色：正在启动。绿色：正常。琥珀色闪烁：有传感器离线（1 天空、2 温度、3 云、4 雨、5 风）。紫色：无网络。红色：天气不安全；红色闪烁：断电后重启。"
 }

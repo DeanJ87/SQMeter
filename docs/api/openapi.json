@@ -6934,7 +6934,9 @@
                   "starting",
                   "healthy",
                   "sensorOffline",
-                  "fault"
+                  "noNetwork",
+                  "unsafe",
+                  "powerLoss"
                 ]
               },
               "i2c": {

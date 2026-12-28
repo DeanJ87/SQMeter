@@ -1683,7 +1683,10 @@
     "wifiSetup.wifiNetworks": "1e77b83a21",
     "wifiSetup.wifiSetup": "67a10ecac8",
     "settings.statusLed.starting": "c42e7a7974",
-    "validation.configSchema.statusLedModeValues": "9b934e5312"
+    "validation.configSchema.statusLedModeValues": "9b934e5312",
+    "settings.statusLed.noNetwork": "c4afb21624",
+    "settings.statusLed.powerLoss": "55a02137a8",
+    "settings.statusLed.legend": "b49cd7ae98"
   },
   "languages": {
     "ar": {},

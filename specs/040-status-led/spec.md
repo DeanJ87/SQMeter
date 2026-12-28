@@ -34,7 +34,7 @@ The ETH-THT board carries an addressable RGB status LED (WS2812B on GPIO38, SQMe
 ## Requirements
 
 - **FR-001**: Settings `statusLed.mode` (`auto`, `on`, `off`; default `auto`) and `statusLed.brightness` (1-100 %, default 12). Older settings without the section load the defaults; an unknown mode is refused.
-- **FR-002**: `/api/status` `board.statusLed` reports what the LED shows (`none`, `off`, `starting`, `healthy`, `sensorOffline`, `fault`); `board.i2c` and `board.i2c2` list the hex addresses found on each I2C bus at boot.
+- **FR-002**: `/api/status` `board.statusLed` reports what the LED shows (`none`, `off`, `starting`, `healthy`, `sensorOffline`, `noNetwork`, `unsafe`, `powerLoss`); `board.i2c` and `board.i2c2` list the hex addresses found on each I2C bus at boot.
 - **FR-003**: `POST /api/led/test` (auth when enabled) plays the test sequence from the loop task.
 - **FR-004**: The LED stays off if a sensor is set on its pin; the LED is driven low with an all-off frame at boot.
 

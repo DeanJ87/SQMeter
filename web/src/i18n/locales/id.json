@@ -1704,5 +1704,8 @@
   "device.settings.statusLedBrightnessMustBe1": "LED status: kecerahan harus 1 hingga 100%",
   "device.settings.statusLedModeMustBeAuto": "LED status: mode harus auto, on, atau off",
   "settings.statusLed.starting": "Biru",
-  "validation.configSchema.statusLedModeValues": "LED status: mode harus auto, on, atau off"
+  "validation.configSchema.statusLedModeValues": "LED status: mode harus auto, on, atau off",
+  "settings.statusLed.noNetwork": "Ungu",
+  "settings.statusLed.powerLoss": "Merah berkedip",
+  "settings.statusLed.legend": "Biru: menyala. Hijau: sehat. Kedipan kuning: sensor offline (1 langit, 2 suhu, 3 awan, 4 hujan, 5 angin). Ungu: tidak ada jaringan. Merah: cuaca tidak aman; merah berkedip: mulai ulang setelah listrik padam."
 }
