@@ -85,6 +85,8 @@ namespace SQM
         void setPowerManager(PowerManager *manager) { powerManager = manager; }
         // The status LED's state ("none" without one) and the boot I2C scans, for /api/status.
         void setStatusLedState(const char *state) { statusLedState = state; }
+        // POST /api/led/test, taken by the loop task.
+        bool takeLedTestRequest() { return ledTestRequested.exchange(false); }
         void setI2cDevices(const String &bus1, const String &bus2)
         {
             i2cDevices = bus1;
@@ -161,6 +163,7 @@ namespace SQM
         MAX17048Sensor &batterySensor;
         PowerManager *powerManager = nullptr;
         std::atomic<const char *> statusLedState{"none"};
+        std::atomic<bool> ledTestRequested{false};
         String i2cDevices; // set once in setup, before the server starts
         String i2c2Devices;
         TimeManager *timeManager;

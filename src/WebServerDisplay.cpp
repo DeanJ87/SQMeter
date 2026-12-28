@@ -1,6 +1,9 @@
 #include "WebServer.h"
 
+#include "EthernetLink.h"
 #include "OledDisplay.h"
+
+#include <cstring>
 
 // The optional OLED (specs/031-oled-display): its view, its /api/status
 // section and the wake/blank routes. The handlers only set requests the loop
@@ -29,8 +32,19 @@ namespace SQM
         StatusLed::Inputs in;
         in.nightKnown = night.known;
         in.isNight = night.isNight;
-        in.sensorsOk = readings.light.status == Readings::Status::Ok && readings.environment.status == Readings::Status::Ok &&
-                       readings.infrared.status == Readings::Status::Ok;
+        // The first sensor not reading, in blink-count order; rain and wind only when on.
+        const Readings::Status ok = Readings::Status::Ok;
+        if (readings.light.status != ok)
+            in.offline = StatusLed::Sensor::Sky;
+        else if (readings.environment.status != ok)
+            in.offline = StatusLed::Sensor::Environment;
+        else if (readings.infrared.status != ok)
+            in.offline = StatusLed::Sensor::Cloud;
+        else if (readings.rain.present && readings.rain.status != ok)
+            in.offline = StatusLed::Sensor::Rain;
+        else if (readings.wind.present && readings.wind.status != ok)
+            in.offline = StatusLed::Sensor::Wind;
+        in.networkUp = networkOnline();
         // Weather only: a bright sky makes it "unsafe" all day, and missing or
         // faulty sensor data already shows as amber.
         constexpr uint32_t WEATHER = Alpaca::UnsafeCloudCover | Alpaca::UnsafeHumidity | Alpaca::UnsafeDewpoint | Alpaca::UnsafeRain |
@@ -49,6 +63,22 @@ namespace SQM
     {
         server.on("/api/display/wake", HTTP_POST, [this](AsyncWebServerRequest *request) { handleDisplayRequest(request, true); });
         server.on("/api/display/blank", HTTP_POST, [this](AsyncWebServerRequest *request) { handleDisplayRequest(request, false); });
+        // The status LED's test sequence (specs/040): the loop task plays it.
+        server.on(
+            "/api/led/test",
+            HTTP_POST,
+            [this](AsyncWebServerRequest *request)
+            {
+                if (!requireAuth(request))
+                    return;
+                if (std::strcmp(statusLedState.load(), "none") == 0)
+                {
+                    request->send(409, "application/json", createErrorJson("This board has no status LED").c_str());
+                    return;
+                }
+                ledTestRequested = true;
+                request->send(200, "application/json", "{\"success\":true}");
+            });
     }
 
     void WebServer::handleDisplayRequest(AsyncWebServerRequest *request, bool wake)

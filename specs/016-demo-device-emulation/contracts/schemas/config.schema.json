@@ -1285,6 +1285,29 @@
       ],
       "additionalProperties": false
     },
+    "statusLed": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "on",
+            "off"
+          ]
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "brightness",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
     "display": {
       "type": "object",
       "properties": {

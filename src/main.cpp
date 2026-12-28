@@ -46,9 +46,8 @@ static std::unique_ptr<PowerManager> powerManager;   // spec 032: power saving a
 static std::unique_ptr<TimeManager> timeManager;
 static std::unique_ptr<WebServer> webServer;
 static std::unique_ptr<MQTTClient> mqttClient;
-static std::unique_ptr<OledDisplay> oled;      // spec 031; framebuffer and bus traffic only while enabled
-static SQM::StatusLedDriver statusLed;         // the ETH-THT carrier's WS2812 (spare pins only)
-static SQM::StatusLed::Inputs statusLedHealth; // refreshed with the sensor snapshot
+static std::unique_ptr<OledDisplay> oled; // spec 031; framebuffer and bus traffic only while enabled
+static SQM::StatusLedDriver statusLed;    // the ETH-THT carrier's WS2812 (spare pins only)
 static bool arduinoOTAEnabled = false;
 RTC_DATA_ATTR uint32_t bootCount = 0;
 
@@ -447,8 +446,7 @@ void setup()
 
     setupWatchdog();
     loadConfig();
-    statusLed.begin(SQM::StatusLedDriver::pinFor(config));
-    statusLedHealth.powerLossBoot = esp_reset_reason() == ESP_RST_BROWNOUT;
+    statusLed.begin(SQM::StatusLedDriver::pinFor(config), config.statusLed);
     mountFilesystem();
     setupI2C();
     // After a battery sleep woken by the hourly timer: back to sleep if still empty (spec 032).
@@ -574,12 +572,9 @@ void loop()
         lastSensorUpdate = now;
         webServer->refreshSensorSnapshot(lastSensorUpdate); // also feeds MQTT <base>/state
         feedDisplay();
-        const bool powerLossBoot = statusLedHealth.powerLossBoot;
-        statusLedHealth = webServer->statusLedInputs();
-        statusLedHealth.powerLossBoot = powerLossBoot;
+        statusLed.refresh(webServer->statusLedInputs());
     }
-    statusLedHealth.uptimeMs = now;
-    statusLed.tick(now, statusLedHealth);
+    statusLed.tick(now, config.statusLed, webServer->takeLedTestRequest());
     if (statusLed.active())
         webServer->setStatusLedState(SQM::StatusLed::codeName(statusLed.shownCode()));
 

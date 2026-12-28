@@ -8,6 +8,7 @@ import type {
   LocationConfig,
   WindConfig,
   MQTTPublishGroups,
+  StatusLedConfig,
 } from '../../types';
 
 // Defaults for every settings section - used to fill in fields that configs
@@ -88,6 +89,8 @@ export const defaultDisplayConfig: DisplayConfig = {
   rotate180: false,
   buttonPin: 255,
 };
+
+export const defaultStatusLedConfig: StatusLedConfig = { mode: 'auto', brightness: 12 };
 
 // The Li-ion pack (spec 032, contracts/config.md); pins 255 = not wired.
 export const defaultBatteryConfig: BatteryConfig = {

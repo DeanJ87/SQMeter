@@ -175,6 +175,8 @@ export const demoHandlers = [
   // The OLED display (spec 031)
   http.post('/api/display/wake', () => reply(demoDevice.displayRequest(true))),
   http.post('/api/display/blank', () => reply(demoDevice.displayRequest(false))),
+  // The demo board (a classic ESP32) has no status LED, like the device answers (specs/040).
+  http.post('/api/led/test', () => HttpResponse.json({ error: 'This board has no status LED' }, { status: 409 })),
 
   // Sensors
   http.post('/api/sensors/tsl2591/calibrate-dark', ({ request }) =>

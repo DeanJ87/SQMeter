@@ -286,6 +286,13 @@ namespace SQM
             display["buttonPin"] = d.buttonPin;
         }
 
+        void appendStatusLed(JsonDocument &doc, const StatusLed::Settings &s)
+        {
+            JsonObject led = doc.createNestedObject("statusLed");
+            led["mode"] = StatusLed::modeName(s.mode); // a static string, not copied
+            led["brightness"] = s.brightness;
+        }
+
         void appendBattery(JsonDocument &doc, const BatteryConfig &b)
         {
             JsonObject battery = doc.createNestedObject("battery");
@@ -316,8 +323,9 @@ namespace SQM
     std::string Config::toJson(bool redactSecrets, bool includeAlerts) const
     {
         // +512 for the second sky sensor's sections (spec 030), +512 for the
-        // display (spec 031), +512 for the battery (spec 032)
-        DynamicJsonDocument doc(9728);
+        // display (spec 031), +512 for the battery (spec 032), +128 for the
+        // status LED (specs/040)
+        DynamicJsonDocument doc(9856);
         doc["deviceName"] = deviceName;
         doc["language"] = language;
         doc["primaryTimeSource"] = static_cast<int>(primaryTimeSource);
@@ -328,6 +336,7 @@ namespace SQM
         appendAlpaca(doc, alpaca);
         appendPlace(doc, *this, redactSecrets);
         appendDisplay(doc, display);
+        appendStatusLed(doc, statusLed);
         appendBattery(doc, battery);
         if (includeAlerts)
             appendAlerts(doc.createNestedObject("alerts"), alerts, redactSecrets, AlertsPart::All);

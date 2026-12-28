@@ -223,7 +223,7 @@
         },
         "statusLed": {
           "type": "string",
-          "enum": ["none", "off", "healthy", "sensorOffline", "fault"]
+          "enum": ["none", "off", "starting", "healthy", "sensorOffline", "noNetwork", "unsafe", "powerLoss"]
         },
         "i2c": {
           "type": "string",

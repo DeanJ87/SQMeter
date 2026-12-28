@@ -450,6 +450,15 @@
         "409": "error"
       }
     },
+    "POST /api/led/test": {
+      "tag": "Device",
+      "summary": "Test the status LED",
+      "description": "Plays the status LED's test sequence (green, amber, red, blue, white, 1.2 s each) at its set brightness, whatever its mode; applied within one loop pass. 409 on boards without a status LED, or when a sensor is set on its pin.",
+      "responses": {
+        "200": "action",
+        "409": "error"
+      }
+    },
     "POST /api/sensors/tsl2591/calibrate-dark": {
       "tag": "Sensors",
       "summary": "Calibrate a sky sensor's dark offset",

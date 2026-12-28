@@ -528,7 +528,7 @@ namespace SQM
             // An out-of-range critical level is left to its own check's message.
             if (minFollowsCritical && cfg.battery.criticalPercent >= 2 && cfg.battery.criticalPercent <= 25)
                 cfg.alpaca.batteryMinPercent = cfg.battery.criticalPercent;
-            return applyDisplay(root.child("display"), cfg.display, error);
+            return applyDisplay(root.child("display"), cfg.display, error) && applyStatusLed(root.child("statusLed"), cfg.statusLed, error);
         }
     } // namespace
 
@@ -536,7 +536,7 @@ namespace SQM
     {
         // Parsing copies every string; custom alert texts can make the JSON
         // bigger than the old fixed 8 KB (+1 KB for the battery, spec 032).
-        DynamicJsonDocument doc(json.size() + 7168 > 9216 ? json.size() + 7168 : 9216);
+        DynamicJsonDocument doc(json.size() + 7296 > 9344 ? json.size() + 7296 : 9344); // +128 for the status LED (specs/040)
         const DeserializationError error = deserializeJson(doc, json);
         if (error)
             return setError(errorOut, std::string("Settings JSON couldn't be read: ") + error.c_str());

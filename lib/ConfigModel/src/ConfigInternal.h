@@ -216,5 +216,6 @@ namespace SQM::ConfigDetail
 
     // The optional devices' sections (ConfigJsonInDevices.cpp).
     bool applyDisplay(const Section &display, DisplayConfig &d, std::string *error);
+    bool applyStatusLed(const Section &led, StatusLed::Settings &s, std::string *error);
     void applyBattery(const Section &battery, BatteryConfig &b);
 } // namespace SQM::ConfigDetail

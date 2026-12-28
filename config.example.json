@@ -175,6 +175,10 @@
     "rotate180": false,
     "buttonPin": 255
   },
+  "statusLed": {
+    "mode": "auto",
+    "brightness": 12
+  },
   "battery": {
     "enabled": true,
     "lowPercent": 20,

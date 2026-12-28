@@ -57,6 +57,7 @@ HTTP Basic Auth can be enabled to require credentials on mutation endpoints. Thi
 | `/api/sensors/tsl2591/calibrate-dark` | POST | Store the light sensor dark offset |
 | `/api/sensors/rg15/test`, `/reset-total`, `/reboot` | POST | RG-15 commands |
 | `/api/display/wake`, `/api/display/blank` | POST | Wake or blank the OLED display |
+| `/api/led/test` | POST | Play the status LED's test sequence |
 | `/api/i18n/install`, `/api/i18n/upload` | POST | Install a language pack (from the release or a file) |
 
 ### Unprotected endpoints (always accessible)

@@ -7,6 +7,7 @@
 
 #include "BoardProfile.h"
 #include "DisplayTypes.h"
+#include "StatusLed.h"
 #include "SensorTypes.h"
 
 namespace SQM
@@ -387,6 +388,7 @@ namespace SQM
         WindConfig wind;
         LocationConfig location;
         DisplayConfig display;
+        StatusLed::Settings statusLed; // the board's status LED (specs/040)
         BatteryConfig battery;
         std::string deviceName;
         // "en" or a supported code (specs/023-i18n). A fixed array, not

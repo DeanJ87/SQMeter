@@ -355,6 +355,15 @@ namespace SQM
             return pinIn(busPins(c, true), d.buttonPin) || windSpeed || batteryPinIn(c, d.buttonPin);
         }
 
+        bool validateStatusLed(const StatusLed::Settings &s, std::string *error)
+        {
+            if (static_cast<uint8_t>(s.mode) > static_cast<uint8_t>(StatusLed::Mode::Off))
+                return setError(error, "Status LED: mode must be auto, on or off");
+            if (s.brightness < StatusLed::Settings::MIN_BRIGHTNESS || s.brightness > StatusLed::Settings::MAX_BRIGHTNESS)
+                return setError(error, "Status LED: brightness must be 1 to 100%");
+            return true;
+        }
+
         bool validateDisplay(const Config &c, const BoardProfile &board, std::string *error)
         {
             const DisplayConfig &d = c.display;
@@ -562,6 +571,7 @@ namespace SQM
             [](const Config &c, const BoardProfile &, std::string *e) { return validateAlpaca(c.alpaca, e); },
             validateWindAndBle,
             validateDisplay,
+            [](const Config &c, const BoardProfile &, std::string *e) { return validateStatusLed(c.statusLed, e); },
             validateBattery,
             [](const Config &c, const BoardProfile &, std::string *e) { return validateAlertThresholds(c, e); },
             [](const Config &c, const BoardProfile &, std::string *e) { return validateAlertEvents(c, e); },
