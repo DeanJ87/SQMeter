@@ -1707,5 +1707,5 @@
   "validation.configSchema.statusLedModeValues": "LED status: mode harus auto, on, atau off",
   "settings.statusLed.noNetwork": "Ungu",
   "settings.statusLed.powerLoss": "Merah berkedip",
-  "settings.statusLed.legend": "Biru: menyala. Hijau: sehat. Kedipan kuning: sensor offline (1 langit, 2 suhu, 3 awan, 4 hujan, 5 angin). Ungu: tidak ada jaringan. Merah: cuaca tidak aman; merah berkedip: mulai ulang setelah listrik padam."
+  "settings.statusLed.legend": "Biru: menyala. Hijau: OK. Kuning: sensor offline (1 langit, 2 suhu, 3 awan, 4 hujan, 5 angin). Ungu: tanpa jaringan. Merah: tidak aman; berkedip: listrik padam."
 }

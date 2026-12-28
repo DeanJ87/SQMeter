@@ -1717,5 +1717,5 @@
   "validation.configSchema.statusLedModeValues": "Status-LED: Modus muss auto, on oder off sein",
   "settings.statusLed.noNetwork": "Lila",
   "settings.statusLed.powerLoss": "Rot blinkend",
-  "settings.statusLed.legend": "Blau: Start. Grün: alles in Ordnung. Gelbes Blinken: ein Sensor offline (1 Himmel, 2 Temperatur, 3 Wolken, 4 Regen, 5 Wind). Lila: kein Netzwerk. Rot: unsicheres Wetter; rot blinkend: Neustart nach Stromausfall."
+  "settings.statusLed.legend": "Blau: Start. Grün: OK. Gelbes Blinken: Sensor offline (1 Himmel, 2 Temp., 3 Wolken, 4 Regen, 5 Wind). Lila: kein Netz. Rot: unsicher; rot blinkend: Stromausfall."
 }

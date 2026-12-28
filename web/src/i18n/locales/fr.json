@@ -1717,5 +1717,5 @@
   "validation.configSchema.statusLedModeValues": "LED d’état : le mode doit être auto, on ou off",
   "settings.statusLed.noNetwork": "Violet",
   "settings.statusLed.powerLoss": "Rouge clignotant",
-  "settings.statusLed.legend": "Bleu : démarrage. Vert : tout va bien. Clignotements ambre : un capteur hors ligne (1 ciel, 2 température, 3 nuages, 4 pluie, 5 vent). Violet : pas de réseau. Rouge : météo dangereuse ; rouge clignotant : redémarrage après une coupure de courant."
+  "settings.statusLed.legend": "Bleu : démarrage. Vert : OK. Ambre : capteur hors ligne (1 ciel, 2 temp., 3 nuages, 4 pluie, 5 vent). Violet : pas de réseau. Rouge : danger ; clignotant : coupure."
 }

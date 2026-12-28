@@ -1707,5 +1707,5 @@
   "validation.configSchema.statusLedModeValues": "상태 LED: 모드는 auto, on 또는 off여야 합니다",
   "settings.statusLed.noNetwork": "보라",
   "settings.statusLed.powerLoss": "빨강 깜박임",
-  "settings.statusLed.legend": "파랑: 시작 중. 녹색: 정상. 주황 깜박임: 센서 오프라인(1 하늘, 2 온도, 3 구름, 4 비, 5 바람). 보라: 네트워크 없음. 빨강: 위험한 날씨, 빨강 깜박임: 정전 후 다시 시작됨."
+  "settings.statusLed.legend": "파랑: 시작 중. 녹색: 정상. 주황 깜박임: 센서 오프라인(1 하늘, 2 온도, 3 구름, 4 비, 5 바람). 보라: 네트워크 없음. 빨강: 위험, 빨강 깜박임: 정전."
 }

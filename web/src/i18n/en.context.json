@@ -1249,9 +1249,13 @@
   "settings.statusLed.dark": "Settings > Status LED: badge when the LED is not lit right now.",
   "settings.statusLed.fault": "Settings > Status LED: badge naming the colour the LED shows now (unsafe or fault). Colour name only.",
   "settings.statusLed.healthy": "Settings > Status LED: badge naming the colour the LED shows now (healthy). Colour name only.",
+  "settings.statusLed.legend": "Settings > Status LED: help text (? tip) on the card title listing what each LED colour and blink pattern means; the numbers are blink counts naming the offline sensor.",
   "settings.statusLed.mode": "Settings > Status LED: label of the dropdown choosing when the LED lights (Auto, Always on, Always off).",
   "settings.statusLed.modeHint": "Settings > Status LED: help text for the Light dropdown explaining what Auto does.",
+  "settings.statusLed.noNetwork": "Settings > Status LED: badge naming the colour the LED shows now (no network). Colour name only.",
+  "settings.statusLed.powerLoss": "Settings > Status LED: badge naming what the LED shows now (fast red flashing after a power loss). Short.",
   "settings.statusLed.sensorOffline": "Settings > Status LED: badge naming the colour the LED shows now (a sensor is offline). Colour name only: amber/orange.",
+  "settings.statusLed.starting": "Settings > Status LED: badge naming the colour the LED shows now (the board is starting up). Colour name only.",
   "settings.statusLed.test": "Settings > Status LED: button that plays every LED colour for a few seconds.",
   "settings.statusLed.testing": "Settings > Status LED: short confirmation after pressing Test LED.",
   "settings.statusLed.title": "Settings > Device: card title for the board's small RGB status LED (an addressable light on the circuit board).",
@@ -1645,6 +1649,7 @@
   "validation.configSchema.sqmOffsetIsTooHigh": "Settings: validation error under a field. SQM = sky quality in mag/arcsec² - keep 'SQM'.",
   "validation.configSchema.sqmOffsetIsTooLow": "Settings: validation error under a field. SQM = sky quality in mag/arcsec² - keep 'SQM'.",
   "validation.configSchema.statusLedBrightnessRange": "Settings: validation error under the status LED brightness field (percent).",
+  "validation.configSchema.statusLedModeValues": "Settings: validation error for the status LED mode (only shown for an invalid saved value). Keep auto, on, off as they are.",
   "validation.configSchema.syncIntervalCanBeAt": "Settings: validation error under a field.",
   "validation.configSchema.syncIntervalMustBeAt": "Settings: validation error under a field.",
   "validation.configSchema.theAppTokenIsThe": "Settings: validation error under a field: a pop-up message. Pushover and ntfy are push-notification services - keep the names.",
@@ -1680,10 +1685,5 @@
   "wifiSetup.theDeviceRefusedTheRequest": "WiFi setup page (first setup from the device's hotspot).",
   "wifiSetup.theSqmSetupHotspotTurns": "WiFi setup page (first setup from the device's hotspot): a sentence in a note. SQM = sky quality in mag/arcsec² - keep 'SQM'.",
   "wifiSetup.wifiNetworks": "WiFi setup page (first setup from the device's hotspot): a field or control label; max 21 chars.",
-  "wifiSetup.wifiSetup": "WiFi setup page (first setup from the device's hotspot): a heading; max 16 chars.",
-  "settings.statusLed.starting": "Settings > Status LED: badge naming the colour the LED shows now (the board is starting up). Colour name only.",
-  "validation.configSchema.statusLedModeValues": "Settings: validation error for the status LED mode (only shown for an invalid saved value). Keep auto, on, off as they are.",
-  "settings.statusLed.noNetwork": "Settings > Status LED: badge naming the colour the LED shows now (no network). Colour name only.",
-  "settings.statusLed.powerLoss": "Settings > Status LED: badge naming what the LED shows now (fast red flashing after a power loss). Short.",
-  "settings.statusLed.legend": "Settings > Status LED: help text (? tip) on the card title listing what each LED colour and blink pattern means; the numbers are blink counts naming the offline sensor."
+  "wifiSetup.wifiSetup": "WiFi setup page (first setup from the device's hotspot): a heading; max 16 chars."
 }

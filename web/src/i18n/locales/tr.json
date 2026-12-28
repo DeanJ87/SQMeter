@@ -1717,5 +1717,5 @@
   "validation.configSchema.statusLedModeValues": "Durum LED’i: mod auto, on veya off olmalı",
   "settings.statusLed.noNetwork": "Mor",
   "settings.statusLed.powerLoss": "Yanıp sönen kırmızı",
-  "settings.statusLed.legend": "Mavi: açılıyor. Yeşil: sorun yok. Turuncu yanıp sönme: bir sensör çevrimdışı (1 gökyüzü, 2 sıcaklık, 3 bulut, 4 yağmur, 5 rüzgâr). Mor: ağ yok. Kırmızı: güvensiz hava; yanıp sönen kırmızı: elektrik kesintisinden sonra yeniden başladı."
+  "settings.statusLed.legend": "Mavi: açılış. Yeşil: tamam. Turuncu: sensör yok (1 gök, 2 sıcaklık, 3 bulut, 4 yağmur, 5 rüzgâr). Mor: ağ yok. Kırmızı: güvensiz; yanıp sönen: elektrik kesildi."
 }

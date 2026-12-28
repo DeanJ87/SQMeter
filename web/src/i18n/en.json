@@ -1278,9 +1278,13 @@
   "settings.statusLed.dark": "Dark",
   "settings.statusLed.fault": "Red",
   "settings.statusLed.healthy": "Green",
+  "settings.statusLed.legend": "Blue: starting. Green: OK. Amber blinks: sensor offline (1 sky, 2 temp, 3 cloud, 4 rain, 5 wind). Purple: no network. Red: unsafe; flashing red: power loss.",
   "settings.statusLed.mode": "Light",
   "settings.statusLed.modeHint": "Auto: 5 minutes after start-up and in daylight",
+  "settings.statusLed.noNetwork": "Purple",
+  "settings.statusLed.powerLoss": "Flashing red",
   "settings.statusLed.sensorOffline": "Amber",
+  "settings.statusLed.starting": "Blue",
   "settings.statusLed.test": "Test LED",
   "settings.statusLed.testing": "Showing each colour",
   "settings.statusLed.title": "Status LED",
@@ -1677,6 +1681,7 @@
   "validation.configSchema.sqmOffsetIsTooHigh": "SQM offset is too high",
   "validation.configSchema.sqmOffsetIsTooLow": "SQM offset is too low",
   "validation.configSchema.statusLedBrightnessRange": "Status LED: brightness must be 1 to 100%",
+  "validation.configSchema.statusLedModeValues": "Status LED: mode must be auto, on or off",
   "validation.configSchema.syncIntervalCanBeAt": "Sync interval can be at most 24 hours",
   "validation.configSchema.syncIntervalMustBeAt": "Sync interval must be at least 10 minutes",
   "validation.configSchema.theAppTokenIsThe": "The app token is the 30-character API token of your Pushover application",
@@ -1712,10 +1717,5 @@
   "wifiSetup.theDeviceRefusedTheRequest": "The device refused the request",
   "wifiSetup.theSqmSetupHotspotTurns": "The SQM-Setup hotspot turns off after the restart.",
   "wifiSetup.wifiNetworks": "WiFi networks",
-  "wifiSetup.wifiSetup": "WiFi setup",
-  "settings.statusLed.starting": "Blue",
-  "validation.configSchema.statusLedModeValues": "Status LED: mode must be auto, on or off",
-  "settings.statusLed.noNetwork": "Purple",
-  "settings.statusLed.powerLoss": "Flashing red",
-  "settings.statusLed.legend": "Blue: starting. Green: healthy. Amber blinks: a sensor offline (1 sky, 2 temperature, 3 cloud, 4 rain, 5 wind). Purple: no network. Red: unsafe weather; flashing red: restarted after a power loss."
+  "wifiSetup.wifiSetup": "WiFi setup"
 }

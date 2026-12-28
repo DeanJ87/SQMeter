@@ -1737,5 +1737,5 @@
   "validation.configSchema.statusLedModeValues": "Dioda stanu: tryb musi być auto, on lub off",
   "settings.statusLed.noNetwork": "Fioletowa",
   "settings.statusLed.powerLoss": "Migająca czerwona",
-  "settings.statusLed.legend": "Niebieska: uruchamianie. Zielona: wszystko w porządku. Bursztynowe mignięcia: czujnik offline (1 niebo, 2 temperatura, 3 chmury, 4 deszcz, 5 wiatr). Fioletowa: brak sieci. Czerwona: niebezpieczna pogoda; migająca czerwona: restart po zaniku zasilania."
+  "settings.statusLed.legend": "Niebieska: start. Zielona: OK. Bursztyn: czujnik offline (1 niebo, 2 temp., 3 chmury, 4 deszcz, 5 wiatr). Fiolet: brak sieci. Czerwona: groźnie; miga: zanik prądu."
 }
