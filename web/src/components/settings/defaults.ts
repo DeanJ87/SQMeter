@@ -82,7 +82,7 @@ export const defaultDisplayConfig: DisplayConfig = {
   enabled: false,
   pages: ['sky'],
   cycleSeconds: 5,
-  brightness: 'medium',
+  brightness: 50,
   timeoutSeconds: 60,
   wakeOnBoot: true,
   stayOnAtNight: false,

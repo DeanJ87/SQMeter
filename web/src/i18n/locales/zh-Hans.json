@@ -407,7 +407,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "云检测：多云阈值必须在-20到10 °C之间",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "云检测：湿度校正必须在0到2之间",
   "device.settings.deviceNameIsRequired": "设备名称为必填项",
-  "device.settings.displayBrightnessMustBeLowMedium": "显示屏：亮度必须为low、medium或high",
   "device.settings.displayChoose1To7Different": "显示屏：请选择1到7个不同的页面",
   "device.settings.displayCycleIntervalMustBe2": "显示屏：翻页间隔必须为2到60秒",
   "device.settings.displayTimeoutMustBe10Seconds": "显示屏：熄屏时间必须为10秒到30分钟，或从不",
@@ -1022,14 +1021,11 @@
   "settings.device.wifiAndBluetoothShareOne": "Wi-Fi和蓝牙共用一个无线模块，因此开启期间网页界面和Alpaca的响应会变慢。",
   "settings.discard": "放弃",
   "settings.display.brightness": "亮度",
-  "settings.display.brightnessHint": "夜间始终使用最低亮度。",
+  "settings.display.brightnessHint": "0% 关闭屏幕。白天和夜间亮度相同。",
   "settings.display.changePageEvery": "翻页间隔",
   "settings.display.detected": "已检测到",
   "settings.display.displayOn": "显示屏已点亮。",
-  "settings.display.high": "高",
   "settings.display.lightUpAtStartUp": "启动时点亮",
-  "settings.display.low": "低",
-  "settings.display.medium": "中",
   "settings.display.minutesShort": "{value} 分钟",
   "settings.display.moveDown": "下移{page}",
   "settings.display.moveUp": "上移{page}",
@@ -1707,5 +1703,7 @@
   "validation.configSchema.statusLedModeValues": "状态指示灯：模式必须为 auto、on 或 off",
   "settings.statusLed.noNetwork": "紫色",
   "settings.statusLed.powerLoss": "红色闪烁",
-  "settings.statusLed.legend": "蓝色：启动中。绿色：正常。琥珀色闪烁：传感器离线（1 天空、2 温度、3 云、4 雨、5 风）。紫色：无网络。红色：不安全；红色闪烁：断电。"
+  "settings.statusLed.legend": "蓝色：启动中。绿色：正常。琥珀色闪烁：传感器离线（1 天空、2 温度、3 云、4 雨、5 风）。紫色：无网络。红色：不安全；红色闪烁：断电。",
+  "validation.configSchema.displayBrightnessRange": "0 到 100%",
+  "device.settings.displayBrightnessMustBe0To": "显示屏：亮度必须为 0 到 100%"
 }

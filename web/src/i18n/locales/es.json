@@ -410,7 +410,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "Detección de nubes: el umbral nuboso debe estar entre -20 y 10 °C",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "Detección de nubes: la corrección de humedad debe estar entre 0 y 2",
   "device.settings.deviceNameIsRequired": "El nombre del dispositivo es obligatorio",
-  "device.settings.displayBrightnessMustBeLowMedium": "Pantalla: el brillo debe ser low, medium o high",
   "device.settings.displayChoose1To7Different": "Pantalla: elige de 1 a 7 páginas distintas",
   "device.settings.displayCycleIntervalMustBe2": "Pantalla: el intervalo entre páginas debe ser de 2 a 60 segundos",
   "device.settings.displayTimeoutMustBe10Seconds": "Pantalla: el apagado debe ser de 10 segundos a 30 minutos, o nunca",
@@ -1029,14 +1028,11 @@
   "settings.device.wifiAndBluetoothShareOne": "El WiFi y el Bluetooth comparten una radio, así que la interfaz web y Alpaca responden más despacio mientras está activado.",
   "settings.discard": "Descartar",
   "settings.display.brightness": "Brillo",
-  "settings.display.brightnessHint": "De noche, siempre el más bajo.",
+  "settings.display.brightnessHint": "0 % apaga la pantalla. El mismo nivel de día y de noche.",
   "settings.display.changePageEvery": "Cambiar de página cada",
   "settings.display.detected": "Detectada",
   "settings.display.displayOn": "Pantalla encendida.",
-  "settings.display.high": "Alto",
   "settings.display.lightUpAtStartUp": "Encender al arrancar",
-  "settings.display.low": "Bajo",
-  "settings.display.medium": "Medio",
   "settings.display.minutesShort": "{value} min",
   "settings.display.moveDown": "Bajar {page}",
   "settings.display.moveUp": "Subir {page}",
@@ -1717,5 +1713,7 @@
   "validation.configSchema.statusLedModeValues": "LED de estado: el modo debe ser auto, on u off",
   "settings.statusLed.noNetwork": "Morado",
   "settings.statusLed.powerLoss": "Rojo intermitente",
-  "settings.statusLed.legend": "Azul: arranque. Verde: bien. Ámbar: sensor sin conexión (1 cielo, 2 temp., 3 nubes, 4 lluvia, 5 viento). Morado: sin red. Rojo: inseguro; intermitente: corte."
+  "settings.statusLed.legend": "Azul: arranque. Verde: bien. Ámbar: sensor sin conexión (1 cielo, 2 temp., 3 nubes, 4 lluvia, 5 viento). Morado: sin red. Rojo: inseguro; intermitente: corte.",
+  "validation.configSchema.displayBrightnessRange": "De 0 a 100 %",
+  "device.settings.displayBrightnessMustBe0To": "Pantalla: el brillo debe ser de 0 a 100 %"
 }

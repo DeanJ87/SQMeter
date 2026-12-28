@@ -371,8 +371,8 @@ namespace SQM
                 return setError(error, "Display: choose 1 to 7 different pages");
             if (d.cycleSeconds < DisplayConfig::MIN_CYCLE_SECONDS || d.cycleSeconds > DisplayConfig::MAX_CYCLE_SECONDS)
                 return setError(error, "Display: cycle interval must be 2 to 60 seconds");
-            if (static_cast<uint8_t>(d.brightness) > static_cast<uint8_t>(Display::Brightness::High))
-                return setError(error, "Display: brightness must be low, medium or high");
+            if (d.brightness > DisplayConfig::MAX_BRIGHTNESS)
+                return setError(error, "Display: brightness must be 0 to 100%");
             const bool timeoutInRange =
                 d.timeoutSeconds >= DisplayConfig::MIN_TIMEOUT_SECONDS && d.timeoutSeconds <= DisplayConfig::MAX_TIMEOUT_SECONDS;
             if (d.timeoutSeconds != 0 && !timeoutInRange)

@@ -31,11 +31,11 @@ namespace SQM
         // ACK at 0x3C and a one-byte status read (research D3).
         bool probe();
         // The init sequence (display left off), rotation and contrast.
-        bool init(bool rotate180, uint8_t contrast, bool night);
+        bool init(bool rotate180, uint8_t contrast, bool dim);
         bool setPower(bool on);
         bool setRotation(bool rotate180);
         // Contrast, and VCOMH at its lowest at night: the dimmest the panel goes.
-        bool setContrast(uint8_t contrast, bool night);
+        bool setContrast(uint8_t contrast, bool dim);
         // One 128-byte framebuffer page, in chunks that fit Wire's buffer.
         bool writePage(int page, const uint8_t *data);
 

@@ -278,7 +278,7 @@ namespace SQM
             for (uint8_t i = 0; i < d.pageCount && i < Display::PAGE_COUNT; ++i)
                 pages.add(Display::pageName(d.pages[i])); // static strings, not copied
             display["cycleSeconds"] = d.cycleSeconds;
-            display["brightness"] = Display::brightnessName(d.brightness);
+            display["brightness"] = d.brightness;
             display["timeoutSeconds"] = d.timeoutSeconds;
             display["wakeOnBoot"] = d.wakeOnBoot;
             display["stayOnAtNight"] = d.stayOnAtNight;

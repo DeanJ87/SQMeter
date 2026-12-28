@@ -9,7 +9,7 @@ firmware ignores the section.
   "enabled": false,
   "pages": ["sky"],
   "cycleSeconds": 5,
-  "brightness": "medium",
+  "brightness": 50,
   "timeoutSeconds": 60,
   "wakeOnBoot": true,
   "stayOnAtNight": false,
@@ -22,7 +22,7 @@ firmware ignores the section.
 |---|---|---|
 | `pages` | 1..7 unique names from `sky`, `environment`, `cloud`, `safety`, `gps`, `battery`, `network`, in display order | `Display: choose 1 to 7 different pages` |
 | `cycleSeconds` | 2..60 | `Display: cycle interval must be 2 to 60 seconds` |
-| `brightness` | `low`, `medium`, `high` | `Display: brightness must be low, medium or high` |
+| `brightness` | 0 to 100 (%; `low`, `medium`, `high` load as 6, 50, 100: spec 041) | `Display: brightness must be 0 to 100%` |
 | `timeoutSeconds` | 0 (never) or 10..1800 | `Display: timeout must be 10 seconds to 30 minutes, or never` |
 | `buttonPin` | 255 (none) or a valid GPIO | `Display: wake button pin is not a valid GPIO` |
 | `buttonPin` | not an I2C-1/I2C-2, GPS, rain, wind or battery (spec 032) pin | `Display: wake button pin is already in use` |

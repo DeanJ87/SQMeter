@@ -31,15 +31,21 @@ void test_parse_page_exact_names_only(void)
 
 void test_brightness_names(void)
 {
-    TEST_ASSERT_EQUAL_STRING("low", brightnessName(Brightness::Low));
-    TEST_ASSERT_EQUAL_STRING("medium", brightnessName(Brightness::Medium));
-    TEST_ASSERT_EQUAL_STRING("high", brightnessName(Brightness::High));
-    Brightness b = Brightness::Low;
-    TEST_ASSERT_TRUE(parseBrightness("high", b));
-    TEST_ASSERT_EQUAL(static_cast<int>(Brightness::High), static_cast<int>(b));
-    TEST_ASSERT_FALSE(parseBrightness("max", b));
-    TEST_ASSERT_FALSE(parseBrightness("High", b));
-    TEST_ASSERT_EQUAL(static_cast<int>(Brightness::High), static_cast<int>(b));
+    uint8_t percent = 0;
+    TEST_ASSERT_TRUE(parseLegacyBrightness("low", percent));
+    TEST_ASSERT_EQUAL_UINT8(6, percent);
+    TEST_ASSERT_TRUE(parseLegacyBrightness("medium", percent));
+    TEST_ASSERT_EQUAL_UINT8(50, percent);
+    TEST_ASSERT_TRUE(parseLegacyBrightness("high", percent));
+    TEST_ASSERT_EQUAL_UINT8(100, percent);
+    TEST_ASSERT_FALSE(parseLegacyBrightness("max", percent));
+    TEST_ASSERT_FALSE(parseLegacyBrightness("High", percent));
+    TEST_ASSERT_FALSE(parseLegacyBrightness(nullptr, percent));
+    TEST_ASSERT_EQUAL_UINT8(100, percent);
+    TEST_ASSERT_EQUAL_UINT8(0, contrastFor(0));
+    TEST_ASSERT_EQUAL_UINT8(0x80, contrastFor(50));
+    TEST_ASSERT_EQUAL_UINT8(0xFF, contrastFor(100));
+    TEST_ASSERT_EQUAL_UINT8(0xFF, contrastFor(150));
 }
 
 void run_display_types_tests(void)

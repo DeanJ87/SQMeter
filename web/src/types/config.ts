@@ -153,7 +153,7 @@ export interface DisplayConfig {
   enabled: boolean;
   pages: DisplayPage[]; // 1..7, unique, in display order
   cycleSeconds: number; // 2..60
-  brightness: 'low' | 'medium' | 'high';
+  brightness: number; // 0..100 %, 0 = off (spec 041)
   timeoutSeconds: number; // 0 = never, or 10..1800
   wakeOnBoot: boolean;
   stayOnAtNight: boolean;

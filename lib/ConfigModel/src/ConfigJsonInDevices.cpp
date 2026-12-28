@@ -46,9 +46,15 @@ namespace SQM::ConfigDetail
         display.take("cycleSeconds", d.cycleSeconds);
         if (display.has("brightness"))
         {
+            // A % since spec 041; low, medium or high in older settings.
             JsonVariant value = display["brightness"];
-            if (!Display::parseBrightness(value.is<const char *>() ? value.as<const char *>() : nullptr, d.brightness))
-                return setError(error, "Display: brightness must be low, medium or high");
+            if (value.is<const char *>())
+            {
+                if (!Display::parseLegacyBrightness(value.as<const char *>(), d.brightness))
+                    return setError(error, "Display: brightness must be 0 to 100%");
+            }
+            else
+                display.take("brightness", d.brightness);
         }
         display.take("timeoutSeconds", d.timeoutSeconds);
         display.take("wakeOnBoot", d.wakeOnBoot);

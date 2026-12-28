@@ -1,5 +1,5 @@
 ---
-description: "An optional 128 x 64 OLED display on SQMeter: the sky reading and other pages at the pier, dim and short-lived at night, woken from the web UI, the API or a button."
+description: "An optional 128 x 64 OLED display on SQMeter: the sky reading and other pages at the pier, at the brightness you set, short-lived at night, woken from the web UI, the API or a button."
 ---
 
 # OLED display
@@ -33,7 +33,7 @@ off, so a device without one has no extra bus traffic. **System → Sensors** sh
 | Show on display | off | Uses the display at all |
 | Pages | Sky | Which pages to show, in order (1 to 7) |
 | Change page every | 5 s | 2 to 60 seconds; with one page it doesn't change |
-| Brightness | Medium | Low, Medium or High by day; night always uses the lowest |
+| Brightness | 50 % | 0 to 100 %, the same day and night. **0 %** turns the screen off |
 | Turn off after | 1 min | 10 s to 30 min, or Never (by day only, see below) |
 | Light up at start-up | on | Lights the display after a restart, for the switch-off time |
 | Stay on at night | off | Keeps it lit at night; needs your location |
@@ -64,18 +64,25 @@ as everywhere else on the device. The labels are always in English:
 
 Each page change moves the picture by one pixel (four positions in turn) so nothing burns in.
 
+## Brightness
+
+**Brightness** sets the screen from 0 to 100 %, by day and at night alike: a travel rig at a dark site
+can run it at a few percent, and **0 %** turns the screen off without turning the display feature off.
+At 10 % and below the panel also drops to its lowest drive level, so the dimmest settings really are
+dim. Settings saved before this was a percentage keep working: Low, Medium and High become 6, 50 and
+100 %.
+
 ## At night
 
 At night the display protects your dark adaptation:
 
 - it uses the **night layout**: one large value per page, no lit blocks;
-- it runs at the **lowest brightness** the panel has;
 - it **always turns off** after the switch-off time: **Never** becomes 1 minute at night.
 
 Night is the same as on the dashboard and for alerts: the sun below the **Darkness** limit
 (Settings → Alerts, `alerts.nightSunAltitudeDeg`), worked out from a GPS fix or your location and the clock. **Until the device
-knows both, it treats every hour as night**, so after a restart without a network the display is dim
-and turns off. **Stay on at night** keeps it lit through a night the device can work out; without a
+knows both, it treats every hour as night**, so after a restart without a network the display uses
+the night layout and turns off. **Stay on at night** keeps it lit through a night the device can work out; without a
 location it is kept as saved but has no effect (Settings says *Needs your location*).
 
 ## Waking it

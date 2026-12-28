@@ -253,7 +253,7 @@ Some settings only work when something else is on - MQTT alerts need MQTT, rain 
     "enabled": false,
     "pages": ["sky"],
     "cycleSeconds": 5,
-    "brightness": "medium",
+    "brightness": 50,
     "timeoutSeconds": 60,
     "wakeOnBoot": true,
     "stayOnAtNight": false,
@@ -592,7 +592,7 @@ existed load with it off.
 | `enabled` | bool | `false` | Use the display (**Show on display**); never probed while off |
 | `pages` | array | `["sky"]` | 1 to 7 different pages, in display order: `sky`, `environment`, `cloud`, `safety`, `gps`, `battery`, `network`. An unknown name is refused |
 | `cycleSeconds` | int | `5` | Seconds per page, 2 to 60 |
-| `brightness` | string | `"medium"` | `low`, `medium` or `high` by day; night always uses the lowest |
+| `brightness` | int | `50` | 0 to 100 %, the same day and night; `0` turns the screen off. Older settings with `low`, `medium` or `high` load as 6, 50 and 100 |
 | `timeoutSeconds` | int | `60` | Switch-off time, 10 to 1800, or `0` for never (by day only: at night never becomes 60 s) |
 | `wakeOnBoot` | bool | `true` | Light up after a restart |
 | `stayOnAtNight` | bool | `false` | Stay lit at night; needs a location or a GPS fix (D-44) |
@@ -600,7 +600,7 @@ existed load with it off.
 | `buttonPin` | int | `255` | Wake button GPIO, `255` for none. While the display is on it can't be an I2C, I2C-2, GPS, rain sensor or anemometer pin |
 
 Messages when a value is refused: `Display: choose 1 to 7 different pages`, `Display: cycle interval
-must be 2 to 60 seconds`, `Display: brightness must be low, medium or high`, `Display: timeout must be
+must be 2 to 60 seconds`, `Display: brightness must be 0 to 100%`, `Display: timeout must be
 10 seconds to 30 minutes, or never`, `Display: wake button pin is not a valid GPIO`, `Display: wake
 button pin is already in use`.
 

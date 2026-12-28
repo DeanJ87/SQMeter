@@ -22,13 +22,6 @@ namespace SQM::Display
     };
     constexpr size_t PAGE_COUNT = 7;
 
-    enum class Brightness : uint8_t
-    {
-        Low = 0,
-        Medium,
-        High,
-    };
-
     // The display settings (Config::display, contracts/config.md). Defined
     // here so the controller can read them without the config library.
     struct Settings
@@ -44,7 +37,9 @@ namespace SQM::Display
         Page pages[PAGE_COUNT] = {Page::Sky};
         uint8_t pageCount = 1;
         uint8_t cycleSeconds = 5;
-        Brightness brightness = Brightness::Medium;
+        // % of full contrast, day and night; 0 turns the screen off (spec 041).
+        static constexpr uint8_t MAX_BRIGHTNESS = 100;
+        uint8_t brightness = 50;
         uint16_t timeoutSeconds = 60; // 0 = never (by day; night always times out)
         bool wakeOnBoot = true;
         bool stayOnAtNight = false; // only counts when night is known
@@ -75,32 +70,30 @@ namespace SQM::Display
         return false;
     }
 
-    inline const char *brightnessName(Brightness brightness)
-    {
-        switch (brightness)
-        {
-        case Brightness::Low:
-            return "low";
-        case Brightness::High:
-            return "high";
-        case Brightness::Medium:
-        default:
-            return "medium";
-        }
-    }
-
-    inline bool parseBrightness(const char *name, Brightness &out)
+    // Settings saved before spec 041 named a level: low, medium or high.
+    inline bool parseLegacyBrightness(const char *name, uint8_t &percent)
     {
         if (name == nullptr)
             return false;
-        for (Brightness b : {Brightness::Low, Brightness::Medium, Brightness::High})
+        const struct
         {
-            if (std::strcmp(name, brightnessName(b)) == 0)
+            const char *name;
+            uint8_t percent;
+        } levels[] = {{"low", 6}, {"medium", 50}, {"high", 100}};
+        for (const auto &level : levels)
+        {
+            if (std::strcmp(name, level.name) == 0)
             {
-                out = b;
+                percent = level.percent;
                 return true;
             }
         }
         return false;
+    }
+
+    // The SSD1306 contrast value for a brightness in %.
+    constexpr uint8_t contrastFor(uint8_t percent)
+    {
+        return static_cast<uint8_t>((255U * (percent > 100 ? 100U : percent) + 50U) / 100U);
     }
 } // namespace SQM::Display

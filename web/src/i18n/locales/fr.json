@@ -410,7 +410,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "Détection des nuages : le seuil nuageux doit être compris entre -20 et 10 °C",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "Détection des nuages : la correction d’humidité doit être comprise entre 0 et 2",
   "device.settings.deviceNameIsRequired": "Le nom de l'appareil est obligatoire",
-  "device.settings.displayBrightnessMustBeLowMedium": "Écran : la luminosité doit être low, medium ou high",
   "device.settings.displayChoose1To7Different": "Écran : choisissez de 1 à 7 pages différentes",
   "device.settings.displayCycleIntervalMustBe2": "Écran : l'intervalle entre les pages doit être de 2 à 60 secondes",
   "device.settings.displayTimeoutMustBe10Seconds": "Écran : la mise en veille doit être de 10 secondes à 30 minutes, ou jamais",
@@ -1029,14 +1028,11 @@
   "settings.device.wifiAndBluetoothShareOne": "Le WiFi et le Bluetooth partagent une même radio : l'interface web et Alpaca répondent plus lentement quand il est activé.",
   "settings.discard": "Annuler les modifications",
   "settings.display.brightness": "Luminosité",
-  "settings.display.brightnessHint": "La nuit, toujours la plus faible.",
+  "settings.display.brightnessHint": "0 % éteint l’écran. Le même niveau de jour comme de nuit.",
   "settings.display.changePageEvery": "Changer de page toutes les",
   "settings.display.detected": "Détecté",
   "settings.display.displayOn": "Écran allumé.",
-  "settings.display.high": "Élevée",
   "settings.display.lightUpAtStartUp": "Allumer au démarrage",
-  "settings.display.low": "Faible",
-  "settings.display.medium": "Moyenne",
   "settings.display.minutesShort": "{value} min",
   "settings.display.moveDown": "Descendre {page}",
   "settings.display.moveUp": "Monter {page}",
@@ -1717,5 +1713,7 @@
   "validation.configSchema.statusLedModeValues": "LED d’état : le mode doit être auto, on ou off",
   "settings.statusLed.noNetwork": "Violet",
   "settings.statusLed.powerLoss": "Rouge clignotant",
-  "settings.statusLed.legend": "Bleu : démarrage. Vert : OK. Ambre : capteur hors ligne (1 ciel, 2 temp., 3 nuages, 4 pluie, 5 vent). Violet : pas de réseau. Rouge : danger ; clignotant : coupure."
+  "settings.statusLed.legend": "Bleu : démarrage. Vert : OK. Ambre : capteur hors ligne (1 ciel, 2 temp., 3 nuages, 4 pluie, 5 vent). Violet : pas de réseau. Rouge : danger ; clignotant : coupure.",
+  "validation.configSchema.displayBrightnessRange": "De 0 à 100 %",
+  "device.settings.displayBrightnessMustBe0To": "Écran : la luminosité doit être de 0 à 100 %"
 }

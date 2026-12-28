@@ -19,8 +19,8 @@ namespace SQM
         // Wire's buffer is 128 bytes: a page goes in four writes (the column
         // address advances by itself).
         constexpr size_t DATA_CHUNK = 32;
-        constexpr uint8_t VCOMH_DAY = 0x40;
-        constexpr uint8_t VCOMH_NIGHT = 0x00;
+        constexpr uint8_t VCOMH_NORMAL = 0x40;
+        constexpr uint8_t VCOMH_DIM = 0x00; // lowest drive: the dimmest settings
     } // namespace
 
     bool OledTransport::commands(const uint8_t *bytes, size_t count)
@@ -42,7 +42,7 @@ namespace SQM
         return true;
     }
 
-    bool OledTransport::init(bool rotate180, uint8_t contrast, bool night)
+    bool OledTransport::init(bool rotate180, uint8_t contrast, bool dim)
     {
         static const uint8_t SEQUENCE[] = {
             0xAE, // display off
@@ -64,7 +64,7 @@ namespace SQM
             0xA4, // show RAM
             0xA6, // not inverted
         };
-        return commands(SEQUENCE, sizeof SEQUENCE) && setRotation(rotate180) && setContrast(contrast, night);
+        return commands(SEQUENCE, sizeof SEQUENCE) && setRotation(rotate180) && setContrast(contrast, dim);
     }
 
     bool OledTransport::setPower(bool on)
@@ -79,9 +79,9 @@ namespace SQM
         return commands(remap, sizeof remap);
     }
 
-    bool OledTransport::setContrast(uint8_t contrast, bool night)
+    bool OledTransport::setContrast(uint8_t contrast, bool dim)
     {
-        const uint8_t cmd[] = {0x81, contrast, 0xDB, night ? VCOMH_NIGHT : VCOMH_DAY};
+        const uint8_t cmd[] = {0x81, contrast, 0xDB, dim ? VCOMH_DIM : VCOMH_NORMAL};
         return commands(cmd, sizeof cmd);
     }
 
@@ -171,22 +171,24 @@ namespace SQM
         if (!link.needsInit())
             return;
         const bool nightMode = !night.known || night.isNight;
-        const uint8_t contrast = nightMode ? Display::Controller::CONTRAST_NIGHT : Display::Controller::CONTRAST_MEDIUM;
-        if (!sent(transport.init(settings.rotate180, contrast, nightMode), nowMs))
+        const uint8_t contrast = Display::contrastFor(settings.brightness);
+        const bool dim = settings.brightness <= Display::Controller::DIM_PERCENT;
+        if (!sent(transport.init(settings.rotate180, contrast, dim), nowMs))
             return;
         link.initDone();
         shown = Display::Output{};
         shown.rotate180 = settings.rotate180;
         shown.contrast = contrast;
         shown.nightMode = nightMode;
+        shown.dim = dim;
         panelOn = rendered = false;
         frame->markAllDirty(); // the panel's memory is random after power-up
     }
 
     void OledDisplay::applyOutput(const Display::Output &out, uint32_t nowMs)
     {
-        if (out.contrast != shown.contrast || out.nightMode != shown.nightMode)
-            sent(transport.setContrast(out.contrast, out.nightMode), nowMs);
+        if (out.contrast != shown.contrast || out.dim != shown.dim)
+            sent(transport.setContrast(out.contrast, out.dim), nowMs);
         if (out.rotate180 != shown.rotate180 && sent(transport.setRotation(out.rotate180), nowMs))
         {
             frame->markAllDirty(); // the column remap applies to new writes

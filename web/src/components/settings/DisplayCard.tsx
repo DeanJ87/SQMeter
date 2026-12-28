@@ -167,17 +167,17 @@ const DisplayCard: FunctionalComponent<SettingsTabProps & { actions: DeviceActio
             onChange={(v) => set('cycleSeconds', v)}
           />
         </Field>
-        <Field label={t('settings.display.brightness')} hint={t('settings.display.brightnessHint')}>
-          <SelectInput
+        <Field label={t('settings.display.brightness')} hint={t('settings.display.brightnessHint')} error={error('display.brightness')}>
+          <NumberInput
             dataField="display.brightness"
+            integer
+            min={0}
+            max={100}
+            unit="%"
             value={display.brightness}
             disabled={locked}
+            error={error('display.brightness')}
             onChange={(v) => set('brightness', v)}
-            options={[
-              { value: 'low', label: t('settings.display.low') },
-              { value: 'medium', label: t('settings.display.medium') },
-              { value: 'high', label: t('settings.display.high') },
-            ]}
           />
         </Field>
         <Field label={t('settings.display.turnOffAfter')} error={error('display.timeoutSeconds')}>

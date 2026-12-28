@@ -44,6 +44,16 @@ describe('toConfigPayload', () => {
     expect(toConfigPayload({ ...mockConfig, language: 'ar' }).language).toBe('ar');
     expect(toConfigPayload({ ...mockConfig, language: undefined }).language).toBe('en');
   });
+
+  it('turns an older firmware display level into a percent (spec 041)', () => {
+    const withLevel = (level: unknown) =>
+      toConfigPayload({ ...mockConfig, display: { ...mockConfig.display!, brightness: level as number } }).display?.brightness;
+    expect(withLevel('low')).toBe(6);
+    expect(withLevel('medium')).toBe(50);
+    expect(withLevel('high')).toBe(100);
+    expect(withLevel(0)).toBe(0);
+    expect(withLevel(73)).toBe(73);
+  });
 });
 
 describe('deriveHardware', () => {

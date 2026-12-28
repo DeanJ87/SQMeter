@@ -433,6 +433,7 @@ void test_sky_json_round_trip();
 void test_sky_validation_messages();
 void test_sky_worst_case_config_fits();
 void test_display_defaults();
+void test_display_brightness_percent_and_legacy_names();
 void test_display_json_round_trip();
 void test_display_partial_update_keeps_other_keys();
 void test_display_page_validation();
@@ -491,6 +492,7 @@ int main()
     RUN_TEST(test_sky_validation_messages);
     RUN_TEST(test_sky_worst_case_config_fits);
     RUN_TEST(test_display_defaults);
+    RUN_TEST(test_display_brightness_percent_and_legacy_names);
     RUN_TEST(test_display_json_round_trip);
     RUN_TEST(test_display_partial_update_keeps_other_keys);
     RUN_TEST(test_display_page_validation);

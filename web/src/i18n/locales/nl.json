@@ -410,7 +410,6 @@
   "device.settings.cloudDetectionCloudyThresholdMustBe": "Wolkendetectie: de drempel voor bewolkt moet tussen -20 en 10 °C liggen",
   "device.settings.cloudDetectionHumidityCorrectionMustBe": "Wolkendetectie: de vochtcorrectie moet tussen 0 en 2 liggen",
   "device.settings.deviceNameIsRequired": "Apparaatnaam is verplicht",
-  "device.settings.displayBrightnessMustBeLowMedium": "Display: de helderheid moet low, medium of high zijn",
   "device.settings.displayChoose1To7Different": "Display: kies 1 tot 7 verschillende pagina's",
   "device.settings.displayCycleIntervalMustBe2": "Display: de wisseltijd moet 2 tot 60 seconden zijn",
   "device.settings.displayTimeoutMustBe10Seconds": "Display: de uitschakeltijd moet 10 seconden tot 30 minuten zijn, of nooit",
@@ -1029,14 +1028,11 @@
   "settings.device.wifiAndBluetoothShareOne": "Wifi en Bluetooth delen één radio, dus de webinterface en Alpaca reageren trager zolang het aan staat.",
   "settings.discard": "Verwerpen",
   "settings.display.brightness": "Helderheid",
-  "settings.display.brightnessHint": "'s Nachts altijd de laagste.",
+  "settings.display.brightnessHint": "0% zet het scherm uit. Dezelfde helderheid overdag en ’s nachts.",
   "settings.display.changePageEvery": "Wissel pagina elke",
   "settings.display.detected": "Gevonden",
   "settings.display.displayOn": "Display aan.",
-  "settings.display.high": "Hoog",
   "settings.display.lightUpAtStartUp": "Aan bij opstarten",
-  "settings.display.low": "Laag",
-  "settings.display.medium": "Middel",
   "settings.display.minutesShort": "{value} min",
   "settings.display.moveDown": "{page} omlaag",
   "settings.display.moveUp": "{page} omhoog",
@@ -1717,5 +1713,7 @@
   "validation.configSchema.statusLedModeValues": "Status-led: modus moet auto, on of off zijn",
   "settings.statusLed.noNetwork": "Paars",
   "settings.statusLed.powerLoss": "Knipperend rood",
-  "settings.statusLed.legend": "Blauw: opstarten. Groen: OK. Oranje: sensor offline (1 hemel, 2 temp., 3 wolken, 4 regen, 5 wind). Paars: geen netwerk. Rood: onveilig; knipperend: stroomuitval."
+  "settings.statusLed.legend": "Blauw: opstarten. Groen: OK. Oranje: sensor offline (1 hemel, 2 temp., 3 wolken, 4 regen, 5 wind). Paars: geen netwerk. Rood: onveilig; knipperend: stroomuitval.",
+  "validation.configSchema.displayBrightnessRange": "0 tot 100%",
+  "device.settings.displayBrightnessMustBe0To": "Scherm: helderheid moet 0 tot 100% zijn"
 }
